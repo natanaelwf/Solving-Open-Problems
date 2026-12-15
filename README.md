@@ -42,14 +42,6 @@ Keeping one agent responsible for the project's holistic view is also highly val
 
 Taken together, these practices already make it possible to build robust systems that tackle difficult problems and create meaningful projects. I have been exploring this gradually.
 
-More recently, I have been thinking about something different: how to build an auxiliary tool for LLMs. Computers are useful to humans, and LLMs can now operate them, but computers were designed for humans. What kind of tool designed specifically for LLMs could fundamentally change how they work?
-
-Because mathematics is a domain in which results are easier to verify, I began exploring the concept there. I am developing a tool that automatically searches for lemmas and theorems that may be relevant to an LLM during exploratory work. It is neither a search engine nor RAG. It is an attempt to identify bridges between different areas of mathematics, estimate the cost and potential payoff of each approach, and provide the LLM with information and insights it would be unlikely to explore on its own.
-
-The goal is not necessarily to give the LLM the answer to every obstacle it encounters, which would be extremely difficult, but to supply ideas that the LLM can evaluate and filter itself. The project is still at a very early stage, but I believe it is a promising direction to explore in the LLM era.
-
-Many things could be automated but have not yet been built because they required too much time, too many resources, or the coordination of people with different areas of expertise. AI helps remove many of those bottlenecks. This is one of the areas that interests me most: developing a powerful local system that increases both an LLM's capabilities and the final quality of its work.
-
 I am sharing all of this because some of the results documented in this repository may have been made possible by the techniques described above. Over time, I will share more details here about the experiments and methods that are producing the best results.
 
 [^prompt-engineering]: Prompt engineering still makes a major difference in many domains. I will soon publish results from using LLMs for prose, song lyrics, and other applications, showing that prompt engineering remains a decisive factor in output quality.
