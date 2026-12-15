@@ -40,8 +40,6 @@ One of my main approaches to using multiple agents in parallel is to keep each a
 
 Keeping one agent responsible for the project's holistic view is also highly valuable. LLMs quickly focus on narrow objectives and can lose sound judgment about which paths to pursue and where the research is heading overall. Part of the system needs to reason about the project's progress at a high level while specialized agents work at a low level.
 
-Another important factor in AI systems, and one that is better known, is the need for auditing. Every individual piece of work produced by one agent should be independently validated by another so that errors do not propagate.
-
 Taken together, these practices already make it possible to build robust systems that tackle difficult problems and create meaningful projects. I have been exploring this gradually.
 
 More recently, I have been thinking about something different: how to build an auxiliary tool for LLMs. Computers are useful to humans, and LLMs can now operate them, but computers were designed for humans. What kind of tool designed specifically for LLMs could fundamentally change how they work?
