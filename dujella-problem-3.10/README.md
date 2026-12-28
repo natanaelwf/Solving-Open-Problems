@@ -1,17 +1,18 @@
 # Elliptic Curves of Rank at Least Eleven Induced by Rational Diophantine Quadruples
 
-## A conditional affirmative answer to Dujella's Problem 3.10
+## An affirmative answer to Dujella's Problem 3.10
 
 **Author:** Natanael Wildner Fraga  
 **Date:** 30 October 2026  
-**Status:** Conditionally solved  
+**Status:** Unconditional existence, conditional infinitude for a fixed curve  
+**Revised:** 28 December 2026  
 **Field:** Number theory, rational Diophantine quadruples, elliptic curves
-
-> **Conditional status.** The solution depends on the validity of the proposed $`2`$-converse theorem for elliptic curves with rational $`2`$-torsion in OpenAI (2026), whose argument is specialized in the appendices. This input remains subject to independent verification. It supplies the passage from the established $`2^\infty`$-Selmer corank one to positive Mordell-Weil rank for the auxiliary curve $`F`$. A certified rational point of infinite order on $`F`$ would remove this dependence for Dujella's problem.
 
 ## Abstract
 
-Conditional on the proposed OpenAI (2026) $`2`$-converse theorem, we prove that infinitely many rational Diophantine quadruples induce elliptic curves over $`\mathbb{Q}`$ of rank at least eleven, answering Dujella's Problem 3.10. Starting from a curve of Dujella and Peral, an explicit genus-one construction reduces the question to positive rank of one auxiliary elliptic curve $`F`$. Complete local $`2`$‑descent and a Cassels-pairing calculation give $`\dim_{\mathbb{F}_2}\mathrm{Sel}_2(F/\mathbb{Q})=9`$, infinite-Selmer corank one, and finite two-primary Shafarevich-Tate quotient $`(\mathbb{Z}/2\mathbb{Z})^6`$. A specialized proof using the cyclotomic, ring-class, and coefficient constructions of OpenAI (2026) gives analytic rank and Mordell-Weil rank one for $`F`$ and finiteness of its Shafarevich-Tate group. The local comparisons, integral descent, determinant estimates, and finite graph arguments are supplied in the appendices. Given any nontorsion rational point on $`F`$, one of its first eight positive even multiples yields a valid quadruple. Every curve produced by this construction is $`\mathbb{Q}`$‑isomorphic to the source curve. The finite arithmetic certificates use exact integer and rational computations.
+We give a positive rational Diophantine quadruple whose induced curve has rank at least eleven over $`\mathbb Q`$. Thirteen additive characters distinguish eleven rational points and a basis of the rational two-torsion. This gives an unconditional answer to Dujella's Problem 3.10.
+
+For a different curve we prove a stronger assertion, conditional on the proposed OpenAI (2026) $`2`$-converse theorem. Infinitely many rational Diophantine quadruples then induce curves in a single isomorphism class of rank at least eleven. Starting from a curve of Dujella and Peral, an explicit genus-one construction reduces this infinitude assertion to positive rank of one auxiliary elliptic curve $`F`$. Complete local $`2`$‑descent and a Cassels-pairing calculation give $`\dim_{\mathbb{F}_2}\mathrm{Sel}_2(F/\mathbb{Q})=9`$, infinite-Selmer corank one, and finite two-primary Shafarevich-Tate quotient $`(\mathbb{Z}/2\mathbb{Z})^6`$. Under this hypothesis, the argument using the cyclotomic, ring-class, and coefficient constructions of OpenAI (2026) gives analytic rank and Mordell-Weil rank one for $`F`$ and finiteness of its Shafarevich-Tate group. The local comparisons, integral descent, determinant estimates, and finite graph arguments are supplied in the appendices. Given any nontorsion rational point on $`F`$, one of its first eight positive even multiples yields a valid quadruple. Every curve produced by this construction is $`\mathbb{Q}`$‑isomorphic to the source curve. The finite arithmetic certificates use exact integer and rational computations.
 
 **Keywords:** Diophantine quadruples; elliptic curves; $`2`$‑descent; Cassels pairing.  
 **2020 Mathematics Subject Classification:** 11D09, 11G05, 11Y50.
@@ -58,6 +59,23 @@ gives (1.1). The distinctness assumptions make both curves nonsingular. The two 
 
 Problem 3.10 in Dujella's list asks whether a curve of this kind can have rank greater than ten over $`\mathbb{Q}`$. The problem is an existence question about a curve; it does not require infinitely many isomorphism classes.
 
+**Theorem (Existence).** The quadruple
+
+```math
+\left(\frac{795}{1292},\ \frac{353133835}{36900812},
+\frac{142384964}{9225203},\ \frac{1822641387}{36900812}\right)
+```
+
+is a rational Diophantine quadruple for which the curve (1.1) has rank at least eleven over $`\mathbb Q`$.
+
+*Proof.* Specialize the family of Dujella and Soydan at $`t=169/646`$ and $`v=34/19`$. On the induced curve take the eleven points and two points of order two given in the [explicit certificate](unconditional-example.md). The matrix of their images under thirteen valuation characters is invertible over $`\mathbb F_2`$. In any integral relation among the eleven points the coefficients are therefore even. Halving the coefficients gives a sum killed by two. Its image belongs both to the span of the first eleven columns and to that of the last two. These spans meet trivially and the characters detect all rational two-torsion, so the halved relation is again zero. Repetition proves independence.
+
+The [direct Lean proof](../lean/dujella-3-10/Dujella310Direct.lean) establishes this descent on the rational point group of (1.1). A [second proof](../lean/dujella-3-10/alternative/Dujella310/Rank.lean) uses the reduction characters of Cremona, implemented in ECCompute by Bhavik Mehta and collaborators.
+
+### The fixed-curve construction
+
+We turn to the stronger question of producing infinitely many quadruples inducing a prescribed curve. For the Dujella and Peral curve below, the conditional step is the passage from Selmer corank one to positive Mordell-Weil rank on the auxiliary curve $`F`$.
+
 Set
 
 **Equation (1.2).**
@@ -97,9 +115,9 @@ The Selmer groups in this article use the usual local Kummer conditions at every
 3. $`\mathrm{ord}_{s=1}L(F,s)=\mathrm{rank}F(\mathbb{Q})=1`$, the group $`\mathrm{Sha}(F/\mathbb{Q})`$ is finite, and $`\mathrm{Sha}(F/\mathbb{Q})[2^\infty]\cong(\mathbb{Z}/2\mathbb{Z})^6`$.
 4. Infinitely many distinct rational Diophantine quadruples induce curves $`\mathbb{Q}`$‑isomorphic to $`E_0`$. For any given nontorsion rational point on $`F`$, the construction in Section 3 produces an admissible quadruple from at least one of its first eight positive even multiples.
 
-**Corollary 1.2 (conditional).** Assuming the proposed OpenAI (2026) $`2`$-converse theorem, there is an elliptic curve over $`\mathbb{Q}`$ induced by a rational Diophantine quadruple with rank greater than ten. Thus Dujella's Problem 3.10 has a conditional affirmative answer.
+**Corollary 1.2 (conditional).** Assuming the proposed OpenAI (2026) $`2`$-converse theorem, infinitely many distinct rational Diophantine quadruples induce curves $`\mathbb Q`$-isomorphic to $`E_0`$. Each of these curves has rank at least eleven.
 
-Sections 2 and 3 prove the source rank bound and the reconstruction. Sections 4 and 5 establish the finite Selmer and Cassels-pairing calculations. Section 6 applies the specialized positive-rank theorem proved in the appendices. The determinant and coefficient constructions used there are those of OpenAI (2026); their required local and integral comparisons are proved with the hypotheses of the auxiliary curve. The source curve and its eleven points are due to Dujella and Peral. The conclusion concerns infinitely many quadruples in one $`\mathbb{Q}`$‑isomorphism class of induced curves.
+Sections 2 and 3 prove the source rank bound and the reconstruction. Sections 4 and 5 establish the finite Selmer and Cassels-pairing calculations. Section 6 applies the proposed converse in the form specialized to the auxiliary curve in Appendix H. The determinant and coefficient constructions used there are those of OpenAI (2026); their required local and integral comparisons are proved with the hypotheses of the auxiliary curve. The source curve and its eleven points are due to Dujella and Peral. The conclusion concerns infinitely many quadruples in one $`\mathbb{Q}`$‑isomorphism class of induced curves.
 
 ## 2. A curve of rank at least eleven
 
@@ -692,9 +710,9 @@ The finite arithmetic calculation therefore leaves the following two alternative
 
 This proves the Selmer-corank assertion and the two-primary finite quotient in Theorem 1.1.
 
-## 6. Positive rank of the auxiliary and the answer
+## 6. Positive rank of the auxiliary and conditional infinitude
 
-**Theorem 6.1.** The auxiliary curve satisfies
+**Theorem 6.1 (conditional).** Assuming the proposed OpenAI (2026) $`2`$-converse theorem, the auxiliary curve satisfies
 
 ```math
 \mathrm{ord}_{s=1}L(F,s)=\mathrm{rank}F(\mathbb{Q})=1,
@@ -704,13 +722,13 @@ This proves the Selmer-corank assertion and the two-primary finite quotient in T
 
 Its full Shafarevich-Tate group is finite.
 
-*Proof.* Proposition 5.1 gives $`s_2(F)=1`$ with the usual local Kummer conditions. Lemma A.1 verifies full rational two-torsion, the non-CM hypothesis, the local reduction types, functional sign $`-1`$, and $`a_{19}(F)=0`$. Theorem H.5, proved in the appendices for precisely this curve and its indicated twisting classes, gives analytic order one. The forward Gross-Zagier-Kolyvagin theorem gives Mordell-Weil rank one and finiteness of $`\mathrm{Sha}`$. Thus $`\delta=0`$ in (5.6), proving the displayed two-primary group.
+*Proof.* Proposition 5.1 gives $`s_2(F)=1`$ with the usual local Kummer conditions. Lemma A.1 verifies full rational two-torsion, the non-CM hypothesis, the local reduction types, functional sign $`-1`$, and $`a_{19}(F)=0`$. Theorem H.5, the specialization of the assumed converse to this curve, gives analytic order one. The forward Gross-Zagier-Kolyvagin theorem gives Mordell-Weil rank one and finiteness of $`\mathrm{Sha}`$. Thus $`\delta=0`$ in (5.6), proving the displayed two-primary group.
 
 For clarity, the dependency order of the positive-rank proof is as follows. Classical nonvanishing supplies seeds with prescribed local classes. Cyclotomic determinants yield a uniform lower bound for normalized central values and a transfer statement for a binary family with one untested vertex. Even half-integral-weight coefficients and finite graph identities then bound suitable nonvanishing companions. The ring-class lower bound and an exact comparison of unaveraged Heegner sums give the lower bound required for the odd coefficient system. A fixed companion and simultaneous addressing produce arbitrarily large binary families with one uniform index bound. The ring-class transfer theorem makes the base Heegner point nontorsion. Each implication, including the treatment of a possibly divisible Shafarevich-Tate group at the base, is proved in the appendices.
 
 *Proof of Theorem 1.1 and Corollary 1.2.* Proposition 2.1 proves the first statement, and Proposition 5.1 proves the second. Theorem 6.1 proves the third. Choose a nontorsion point on $`F`$, whose existence follows from its rank one. Proposition 3.3 and the explicit exclusions in Lemma 3.2 give the fourth statement. Every curve produced by this construction is $`\mathbb{Q}`$‑isomorphic to $`E_0`$, so its rank is at least eleven. This proves the corollary.
 
-The problem asks for existence of an induced curve. The positive-rank proof supplies the required existence of a nontorsion auxiliary point; the rational formulas in Section 3 construct the quadruple from any such point. No explicit generator or saturation assertion is required.
+For the fixed-curve construction, any nontorsion rational point on $`F`$ suffices. The existence theorem in Section 1 uses a different quadruple and is independent of $`F`$.
 
 ## 7. Exact arithmetic certificates
 
@@ -731,7 +749,7 @@ The data are organized as follows.
 
 The verifier recomputes the derived data. It checks all eleven source points, the thirteen independent Kummer classes, the source double, the auxiliary scaling, the nondegeneracy conditions, and the six polynomial identities (3.8). It reconstructs the local Selmer images and the global matrix of rank 51. It checks the conic equations, primitivity, tangent contents, exact Hensel inequalities, tangent precision bounds and real intervals, and recomputes all 7,290 local Hilbert symbols contributing to (5.5). It also verifies the rank-six matrix, its indicated principal minor and the two torsion classes in its radical. The local-invariant checks verify the good model of the $`(-1)`$‑twist at two, the valuation proving that $`F`$ is non-CM, and all odd split and nonsplit reduction types.
 
-These finite checks establish the arithmetic inputs of Theorem 1.1. Proposition 5.1 additionally uses the classical Kummer sequences and Cassels-Tate duality. The positive-rank implication is proved in the mathematical appendices.
+These finite checks establish the arithmetic inputs of Theorem 1.1. Proposition 5.1 additionally uses the classical Kummer sequences and Cassels-Tate duality. The conditional step in Theorem 6.1 is discussed in the appendices. For the source curve $`E_0`$, `Dujella310.original_rank` certifies the rank lower bound of Proposition 2.1 independently of the auxiliary curve.
 
 ## Appendix A. Local invariants and conventions
 

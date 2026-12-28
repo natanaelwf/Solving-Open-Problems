@@ -1,0 +1,7 @@
+name = "Certificates"
+version = "1.0.0"
+defaultTargets = ["Certificates"]
+
+[[lean_lib]]
+name = "Certificates"
+roots = ["Boyer", "Pell", "Dujella", "Dujella58e59", "Dujella312", "Statements"]

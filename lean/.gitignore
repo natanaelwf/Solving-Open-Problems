@@ -1,0 +1,8 @@
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.export
+!bounds/logs/
+!bounds/logs/upstream-deps.tsv

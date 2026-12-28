@@ -1,0 +1,17 @@
+Mathlib.Algebra.Algebra.Rat
+Mathlib.Algebra.Field.ZMod
+Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+Mathlib.Data.Complex.Basic
+Mathlib.Data.Int.Interval
+Mathlib.FieldTheory.Finite.Basic
+Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+Mathlib.GroupTheory.Torsion
+Mathlib.LinearAlgebra.Matrix.Rank
+Mathlib.NumberTheory.Padics.PadicVal.Basic
+Mathlib.NumberTheory.Zsqrtd.GaussianInt
+Mathlib.RingTheory.EuclideanDomain
+Mathlib.Tactic.FieldSimp
+Mathlib.Tactic.IntervalCases
+Mathlib.Tactic.LinearCombination
+Mathlib.Tactic.NormNum
+Mathlib.Tactic.Ring

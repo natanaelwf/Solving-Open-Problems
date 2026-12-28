@@ -1,9 +1,10 @@
 # Counting Square-Parameter Diophantine Quadruples
 
-## A complete solution to Dujella's Problem 1.7(c), with partial results for 1.7(d)
+## A complete solution to Dujella's Problem 1.7(c), with counting bounds for 1.7(d)
 
 **Publication date:** 14 October 2026  
-**Status:** Complete solution to part (c); partial results for part (d)  
+**Status:** Complete solution to part (c), with a separate finiteness theorem of Agbanwa for part (d)  
+**Revised:** 28 December 2026  
 **Field:** Number theory, Diophantine tuples, asymptotic counting
 
 ## Abstract
@@ -26,8 +27,7 @@ where
 $\Delta$ is a positive rational-valued multiplicative function given by explicit finite local sums. A uniform Pell estimate and a triple invariant isolate the principal family. A primitive rank-one matrix parametrization then reduces its count to a periodic weighted lattice sum. For fixed nonsquare
 <var>n</var>, the same separation gives
 $D_{4,n}(N)\ll_{n,\varepsilon}N^{1/4+\varepsilon}$. An elementary divisibility identity improves this to
-$O_{n,\varepsilon}(N^{1/6+\varepsilon})$ for quadruples whose three smallest elements form an upper-regular triple. An appendix proves a cubic height bound when the three largest elements form an upper-regular triple. These bounds do not settle finiteness for general nonsquare
-<var>n</var>.
+$O_{n,\varepsilon}(N^{1/6+\varepsilon})$ for quadruples whose three smallest elements form an upper-regular triple. An appendix proves a cubic height bound when the three largest elements form an upper-regular triple. For nonsquare $n$, a subsequent finiteness theorem of Agbanwa implies that $D_{4,n}(N)$ is eventually constant.
 
 **Keywords:** Diophantine quadruples; asymptotic counting; Pell equations; local densities.  
 **2020 Mathematics Subject Classification:** 11D09, 11D45, 11N45.
@@ -143,7 +143,15 @@ R_n(N)\ll_{n,\varepsilon}N^{1/6+\varepsilon}.
 ```
 
 Sections 2-3 isolate the principal family with an
-$O_{n,\varepsilon}(N^{1/4+\varepsilon})$ error. Sections 4-7 count that family and prove Theorem 1.1. Section 8 proves the sharper regular-subfamily estimate. Appendix A treats the separate case of an upper-regular largest triple. The nonsquare finiteness question, also discussed by Dujella and Petričević (2019), remains unresolved here: none of the counting bounds is an absolute bound on the height of all quadruples.
+$O_{n,\varepsilon}(N^{1/4+\varepsilon})$ error. Sections 4-7 count that family and prove Theorem 1.1. Section 8 proves the sharper regular-subfamily estimate. Appendix A treats the separate case of an upper-regular largest triple.
+
+**Subsequent work on part (d).** The estimates (1.5) are the counting bounds of the October paper. In December 2026 Dražić proposed an effective bound for the nonsquare case, and Agbanwa gave two qualitative proofs of finiteness. By Agbanwa's theorem the family of increasing quadruples is finite for each fixed nonsquare $n$. Passing to the underlying four-element sets preserves cardinality, since increasing order is unique. Taking $N$ at least as large as every entry in this finite family gives
+
+```math
+D_{4,n}(N)=\#\{S:S\text{ is a positive integral }D(n)\text{-quadruple}\}.
+```
+
+The [proof for unordered sets](../lean/dujella-1-7/Dujella/Results.lean) uses `Dn.First.finite` from Agbanwa's first Lean proof. His files `FirstProof.lean`, `CheckFirst.lean` and `ProofAudit.lean` are imported unchanged. The passage to sets and the stabilization of the count are `Dujella.problem_1_7d_sets` and `Dujella.problem_1_7d_stabilizes`. The proof of (1.2) uses Agbanwa's quadruple structure and his elementary finiteness lemma for a fixed cutoff $N$. It is independent of the global finiteness theorem.
 
 ## 2. Uniform counting and the triple invariant
 
@@ -1370,6 +1378,25 @@ $\Delta(p)=(4p-2)/(p(p+1))$. Table 1 contains exact rational evaluations of the 
 | 5 | 1 | 3/5 | 1/5 | 9/125 | 19/625 |
 | 7 | 1 | 13/28 | 11/98 | 23/686 | 109/9604 |
 
+### The congruence factor in the formal proof
+
+The [Lean proof of Theorem 1.1](../lean/dujella-1-7/Dujella/Sharp.lean) organizes the pairs as a tree. For $r^2=ab+k^2$ and $c=a+b+2r$, its two steps are
+
+```math
+(a,b,r)\longmapsto (a,c,a+r),\qquad
+(a,b,r)\longmapsto (c,b,b+r).
+```
+
+Both preserve the square condition. The inverse descent gives a root and a word in the two steps. The principal family has $k^2d=4r(a+r)(b+r)$. Counting it amounts to imposing divisibility by $k^2$ and bounding the right side by $k^2N$, with $a<b$ fixing the orientation. The resulting cubic region, the periodic congruence condition and the estimate for the remaining quadruples give (1.2), including the error $O_k(N^{1/3})$.
+
+To compare the [finite sum defining `Dujella.delta`](../lean/dujella-1-7/Dujella/Delta.lean) with (7.2) and (7.3), take $t$ uniformly modulo $k^2$ and independently choose $(u,v)$ uniformly among pairs modulo $k^2$ with $\gcd(u,v,k^2)=1$. The test is $k^2\mid4t^3[uv(u+v)]^2$. For $p^e\parallel k$ put $\epsilon=1$ if $p=2$ and $\epsilon=0$ otherwise. In the stratum $j=v_p(t)<e+\epsilon$ this becomes
+
+```math
+v_p(uv(u+v))\ge e-\epsilon-\lfloor3j/2\rfloor .
+```
+
+At most one of $u,v,u+v$ is divisible by $p$. Thus the conditional proportion is $G_p(e-\epsilon-\lfloor3j/2\rfloor)$, with stratum weight $(1-p^{-1})p^{-j}$. The tail $p^{e+\epsilon}\mid t$ is always accepted and has weight $p^{-e-\epsilon}$. Summing and applying the Chinese remainder theorem gives precisely $\Delta(k)$, with the empty product equal to one.
+
 ## 8. The nonsquare regular subfamily
 
 The general nonsquare count already follows from Corollary 3.4. The additional result in this section is a stronger height gap for the upper-regular smallest triple.
@@ -1631,6 +1658,8 @@ $\alpha\lt 3$ can hold for this subfamily. Here
 <var>h</var>; this comparison makes no claim of infinitude at a fixed nonsquare parameter.
 
 ## References
+
+J. Agbanwa (2026). *Finiteness of D(n)-quadruples for nonsquare n*. Hexagon 2612.09508v1. [First Lean proof](https://github.com/JAgbanwa/DujellaProject/tree/79719911113ab26e43ba06aa70db5c001bdc607c).
 
 N. Adžaga, G. Dražić, A. Dujella and A. Pethő (2025). Asymptotics of D(q)-pairs and triples via L-functions of Dirichlet characters. *The Ramanujan Journal* **66**, Article 11. DOI: 10.1007/s11139-024-00979-3. Preprint: arXiv:2304.01775v2.
 

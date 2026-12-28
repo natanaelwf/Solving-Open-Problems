@@ -1191,6 +1191,12 @@ $(1,3,1)$. Homogeneity gives all nonprimitive solutions. If
 $z=0$, then
 $x=y=0$. This proves Theorem 1.1.
 
+### A determinant form of the local obstruction
+
+The [Lean proof of Theorem 1.1](../lean/fermat-82/Fermat82.lean) replaces the logarithmic functional in Section 7 by a [determinant at variable precision](determinant.md). At the two places above $2$, the normalized local parameters of $2^kW$ give a row of four $2$-adic integers. Adjoining this row to those of the three distinguished points gives a determinant. Generation modulo doubling and the addition law force divisibility by arbitrarily high powers of $2$ as the precision increases. For a putative nonzero parameter, the two relative sign patterns contradict this divisibility, the first at a precision depending on the valuation of the parameter and the second already modulo $128$.
+
+This gives the integer classification `F82.fermat82`. Restricting to primitive positive triples gives `F82.primitive_positive`, and clearing denominators gives the normalized rational statement `F82.rational82`.
+
 ## 9. Further arithmetic of the elliptic curve
 
 ### 9.1. Selmer and Tate–Shafarevich groups

@@ -4,11 +4,12 @@
 
 **Publication date:** 2 September 2026  
 **Status:** Complete solution  
+**Revised:** 28 December 2026  
 **Field:** Number theory, rational Diophantine tuples
 
 ## Abstract
 
-We construct five distinct nonzero rational functions in $\mathbb{Q}(z)$ whose pairwise products, increased by $z$, are squares in $\mathbb{Q}(z)$. The construction is nondegenerate at every rational specialization outside a finite set. For a fixed $q\ne0$, substituting $z=qu^2$ and dividing every entry by $u$ gives a rational $D(q)$-quintuple for all but finitely many $u\in\mathbb{Q}^{\times}$. One entry is unbounded along positive integral values of $u$, so infinitely many distinct quintuples result. The case $q=0$ is elementary. At $z=1579$ the same family gives an explicit positive rational $D(1579)$-quintuple. Consequently, Problems 5.7, 5.8, and 5.9 all have affirmative answers.
+We construct five distinct nonzero rational functions in $\mathbb{Q}(z)$ whose pairwise products, increased by $z$, are squares in $\mathbb{Q}(z)$. The construction is nondegenerate at every rational specialization outside a finite set. For a fixed $q\ne0$, substituting $z=qu^2$ and dividing every entry by $u$ gives a rational $D(q)$-quintuple for all but finitely many $u\in\mathbb{Q}^{\times}$. One entry is unbounded along positive integral values of $u$, so infinitely many distinct quintuples result. The case $q=0$ is elementary. At $z=1579$ the same family gives an explicit positive rational $D(1579)$-quintuple. In fact, for every rational $q$, the quintuples may be chosen pairwise disjoint. Consequently, Problems 5.7, 5.8, and 5.9 all have affirmative answers.
 
 ## 1. Introduction
 
@@ -336,6 +337,22 @@ is a rational $D(0)$-quintuple. Its five entries are distinct nonzero squares, s
 
 This proves Theorem 1 and gives affirmative answers to Problems 5.8 and 5.9.
 
+**Corollary 4.3.** For every $q\in\mathbb Q$ there are infinitely many pairwise disjoint rational $D(q)$-quintuples.
+
+*Proof.* Write the five entries of Section 3 over a common denominator as $P_i(z)/D(z)$. In the [polynomial certificate](../lean/std/Dujella58e59.lean), the common denominator has constant term $153055008$ and the five numerators have constant terms
+
+$$
+-4782969,\quad -43046721,\quad -76527504,\quad -19131876,\quad -8503056.
+$$
+
+For a prescribed $y\in\mathbb Q$, equality of the $i$-th scaled entry with $y$ would imply
+
+$$
+P_i(qu^2)-yuD(qu^2)=0.
+$$
+
+The constant term is nonzero. The same holds for the differences $P_i(qu^2)-P_j(qu^2)$ when $i\ne j$ and for $D(qu^2)$. This argument includes $q=0$. Excluding $u=0$, the roots of these polynomials and the finitely many coincidences with all entries already chosen leaves infinitely many choices for $u$. The ten square identities persist under the substitution and scaling. Induction gives the desired sequence, as in `Dujella.audit_5_9`.
+
 ## 5. The specialization $q=1579$
 
 At $z=1579$, the construction in Proposition 3.1 is defined. In particular,
@@ -361,6 +378,8 @@ $$
 Thus the five entries are positive, nonzero, and pairwise distinct. Proposition 3.1, specialized at $z=1579$, proves that every pairwise product plus $1579$ is a rational square. Appendix A also records a complete ten-pair square certificate.
 
 **Corollary 5.1.** The set $\{a_1,a_2,a_3,a_4,a_5\}$ listed in Appendix A is a positive rational $D(1579)$-quintuple. Hence Problem 5.7 has an affirmative answer.
+
+The [specialization in Lean](../lean/std/Dujella.lean), `Dujella.problem_5_7`, verifies the five positive entries and the ten square roots by exact rational arithmetic. The identity used for the general parameter is $P_iP_j+zD^2=R_{ij}^2$ in $\mathbb Z[z]$. Dividing by $u^2D(qu^2)^2$ after specialization gives the square condition in `Dujella.audit_5_8`.
 
 ## 6. Verification files
 

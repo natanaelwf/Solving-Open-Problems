@@ -1,0 +1,31 @@
+module -- shake: keep-all -- deprecated_module: ignore
+
+public import ECCompute.Certificate
+public import ECCompute.ForLean
+public import ECCompute.ForMathlib.ModuleTorsionQuotient
+public import ECCompute.ForMathlib.RatDenom
+public import ECCompute.ForMathlib.TwoTorsion
+public import ECCompute.ForMathlib.VariableChangePoint
+public import ECCompute.ForMathlib.WeierstrassCurve
+public import ECCompute.Kernel
+public import ECCompute.MainTheorem
+public import ECCompute.Soundness.DescentMatrix
+public import ECCompute.Soundness.F2Invert
+public import ECCompute.Soundness.Fold
+public import ECCompute.Soundness.JInvariant
+public import ECCompute.Soundness.Labels
+public import ECCompute.Soundness.LambdaCompute
+public import ECCompute.Soundness.Points
+public import ECCompute.Soundness.Primes
+public import ECCompute.Soundness.RootMod
+public import ECCompute.Soundness.Torsion
+public import ECCompute.Tactic.CertifyCurve
+public import ECCompute.Tactic.CertifyEval
+public import ECCompute.Theory.Descent.Additivity
+public import ECCompute.Theory.Descent.Character
+public import ECCompute.Theory.Descent.FiniteCharacter
+public import ECCompute.Theory.Descent.PointArith
+public import ECCompute.Theory.Descent.ReductionHom
+public import ECCompute.Theory.Descent.ReductionMap
+public import ECCompute.Theory.Model
+public import ECCompute.Theory.RankDeduction

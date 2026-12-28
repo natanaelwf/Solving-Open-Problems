@@ -494,6 +494,18 @@ and
 
 Every denominator is a square and all fifteen required products, increased by one, are squares. This proves Theorem 1 for every positive index, with no exceptional cases.
 
+### A selection argument for the common triple
+
+The [formal proof](../lean/std/Dujella312.lean) uses the same $a,b,c$ and chooses the three remaining entries by finite avoidance. Successive doublings give abscissas distinguished by their $2$-adic valuations after a fixed scaling. For each admissible abscissa $x$, the two secants through the point of abscissa $1$ and the points $(x,\pm y)$ give the two companion abscissas. The quadratic relation for a secant excludes only finitely many $x$ for each prescribed companion value. After division by $abc$ we can therefore avoid the initial triple and all entries added at earlier stages. This gives the intersections in `Sext.problem_3_12` and `Sext.infinite_pairs`.
+
+There is also a short denominator argument. If $az+1=r^2$ and $bz+1=t^2$, then
+
+```math
+526592z=345^2-(345r)^2,\qquad 12167z=132^2-(132t)^2.
+```
+
+Both right sides have square denominators in lowest terms. Since $223543\cdot12167-5165\cdot526592=1$, the least common multiple of these two denominators is the reduced denominator of $z$. It too is a square.
+
 ## 7. A rational recurrence and an explicit example
 
 The family can be calculated without specialized software for elliptic curves. Define

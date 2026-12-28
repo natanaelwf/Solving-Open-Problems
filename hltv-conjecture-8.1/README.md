@@ -4,6 +4,7 @@
 
 **Publication date:** 25 November 2026  
 **Status:** Complete counterexample  
+**Revised:** 28 December 2026  
 **Field:** Enumerative combinatorics, Ehrhart theory, generalized parking-function polytopes
 
 ## Abstract
@@ -14,7 +15,7 @@ For the 64-dimensional generalized parking-function polytope with alternating bi
 \mathbf{b}=(1,2,1,2,\ldots,1,2)=(1,2)^{32},
 ```
 
-we compute the quadratic ordinary Ehrhart coefficient $e_2$ and the quadratic coefficient $\mu_2$ in the magic basis. Both are negative rational numbers whose reduced numerators have 63 decimal digits. The inequality $\mu_2\lt0$ is an explicit counterexample to Conjecture 8.1 of Hill, Luo, Trinh, and Vindas-Meléndez, which proposes magic positivity for every positive parameter vector in every dimension at least three. The inequality $e_2\lt0$ also shows that this polytope is not Ehrhart positive. The calculation follows from their Theorem 5.9 and uses only finite sums and exact rational arithmetic. A standard-library Python verifier reproduces the coefficients by two independently organized computations.
+we compute the quadratic ordinary Ehrhart coefficient $e_2$ and the quadratic coefficient $\mu_2$ in the magic basis. Both are negative rational numbers whose reduced numerators have 63 decimal digits. The inequality $\mu_2\lt0$ is an explicit counterexample to Conjecture 8.1 of Hill, Luo, Trinh, and Vindas-Meléndez, which proposes magic positivity for every positive parameter vector in every dimension at least three. The inequality $e_2\lt0$ also shows that this polytope is not Ehrhart positive. The calculation follows from their Theorem 5.9 and uses only finite sums and exact rational arithmetic. A standard-library Python verifier reproduces the coefficients by two independently organized computations. A recurrence for the lattice-point count gives further counterexamples in dimensions $14$ and $19$, including a one-parameter family with different thresholds for the two signs.
 
 **Keywords:** parking functions; Ehrhart polynomials; magic positivity; generalized permutahedra; exact arithmetic.
 
@@ -374,11 +375,45 @@ gcd(|numerator(mu2)|, D) = 1
 
 The complete program is available in [`verify_counterexample.py`](verify_counterexample.py).
 
+### 6.1. Lower-dimensional counterexamples
+
+**Proposition.** For $h\in\mathbb Z_{>0}$ let $\mathbf b(h)=(1,1,1,1,1,h,1,1,1,h,1,1,1,1)$ and write $m=h-1$. The quadratic coefficients satisfy
+
+```math
+\begin{aligned}
+3880800\,\mu_2&=28340512200+10459123570m-36952721m^2,\\
+3880800\,e_2&=34873839000+11601547230m-36952721m^2.
+\end{aligned}
+```
+
+Consequently $\mu_2<0$ exactly for $h\ge287$ and $e_2<0$ exactly for $h\ge318$. The range $287\le h\le317$ distinguishes these two tests. There is also a binary example in dimension 19, consisting of nine copies of $(1,2)$ followed by $1$. Both quadratic coefficients are negative.
+
+**Verification by the signed simplex formula.** Both new vectors have full dimension since the translated polytope contains the origin and every standard basis vector. Each weight in Section 2 is affine in $m$, hence Formulas (3), (4) and (5) give polynomials of degree at most two for $e_2$ and $\mu_2$. It suffices to evaluate them at $m=0,1,2$. In that order the results are
+
+```math
+\begin{aligned}
+\big(3880800\,\mu_2(m)\big)_{m=0}^2&=(28340512200,\ 38762683049,\ 49110948456),\\
+\big(3880800\,e_2(m)\big)_{m=0}^2&=(34873839000,\ 46438433509,\ 57929122576).
+\end{aligned}
+```
+
+Interpolation gives the two polynomials above. Each has positive constant term and negative leading coefficient, hence a unique positive zero. At $m=285,286$ the first scaled polynomial takes values $7705966425,-2934913696$. At $m=316,317$ the second takes values $11011855504,-777669659$. This proves the integer thresholds. In dimension 19 the same formulas give
+
+```math
+e_2=-\frac{24279546136871}{482431950},\qquad
+\mu_2=-\frac{523920240444089}{9166207050}.
+```
+
+
+**A recurrence from the convex hull.** The [Lean proof](../lean/hltv/HLTV.lean) counts lattice points using the subset inequalities of the translated polytope. Mixed differences of the feasibility indicator are supported in a strip of width $k$ for supports of size $k$. Taking binomial moments gives an [integer recurrence](recurrence.md) for $n!E_{\mathbf b}(t)$. It suffices to evaluate this recurrence modulo $t^3$. The triangular change of basis gives $\mu_2=e_2-(n-1)e_1+\binom n2$.
+
+For the family above, the calculation in `HLTV.thresholds` uses $h=1,2,321$. The degree bound in $m$ shows that these three evaluations determine both quadratics. The same recurrence gives the binary example in dimension $19$ and the two reduced fractions of Theorem 1 in `HLTV.reduced64`.
+
 ## 7. Interpretation and scope
 
-The counterexample uses 64 parameters, each equal to either 1 or 2. The large signed weights in Formula (6) arise from finite differences of this simple vector. The 63-digit numerators appear only after the exact reciprocal sums are reduced.
+The example in Theorem 1 uses 64 parameters, each equal to either 1 or 2. The large signed weights in Formula (6) arise from finite differences of this simple vector. The 63-digit numerators appear only after the exact reciprocal sums are reduced.
 
-No claim is made that 64 is the minimum possible dimension for an alternating binary counterexample. The displayed integers are not discriminants and are not integer Ehrhart or magic coefficients. This argument also does not assert failure of real-rootedness of an Ehrhart $h^*$-polynomial. The complete obstruction used here is the negativity of $e_2$ and $\mu_2$.
+The minimum possible dimension is a separate question. The example with $19$ parameters is already alternating and binary. The displayed integers are not discriminants and are not integer Ehrhart or magic coefficients. This argument also does not assert failure of real-rootedness of an Ehrhart $h^*$-polynomial. The complete obstruction used here is the negativity of $e_2$ and $\mu_2$.
 
 ## Primary reference
 

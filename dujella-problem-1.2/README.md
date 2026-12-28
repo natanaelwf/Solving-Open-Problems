@@ -201,6 +201,8 @@ $$
 
 **Remark 1.** *The argument establishes the existence of at least two extensions; it does not attempt to determine all rational extensions of the quadruple at* $k=19$.
 
+In the [Lean proof of Theorem 1](../lean/std/Dujella.lean), `Dujella.problem_1_2` takes $k=19$ and the two fractions above. Each quintuple is checked separately by exhibiting the ten rational square roots in the order $12,13,14,15,23,24,25,34,35,45$. Positivity and distinctness are checked in $\mathbb Q$. The two extensions need only be distinct from one another.
+
 ## 5. How the additional extension was located
 
 This section is not needed for the proof above. It records a short elliptic-curve calculation that produces the candidate $132/1849$.

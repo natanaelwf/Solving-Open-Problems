@@ -511,7 +511,9 @@ h_x=\prod_q(q^*)^{\lambda_q(x)},\qquad h_0=1.
 
 The total type makes each $`h_x`$ positive with the prescribed local squareclasses. All active primes are split in the one fixed field $`K`$. The varying detector prime is a coefficient-label prime; it is not an additional ramified place of the ring-class interpolation over this fixed $`K`$.
 
-**Theorem H.5 (Rank one for the auxiliary curve).**
+**Theorem H.5 (Rank one for the auxiliary curve, conditional).**
+
+We use the proposed OpenAI (2026) $`2`$-converse theorem under the hypothesis of Theorem 6.1. The argument below specializes it to the auxiliary curve of (1.3).
 
 If $`s_2(E/\mathbb{Q})=1`$, then
 

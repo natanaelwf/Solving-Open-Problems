@@ -940,6 +940,12 @@ This proves Theorem 1.1.
 
 The proof combines the published inequalities and Pell classification with the residue comparison, two positive descents, and an estimate for the same even index in a fixed recurrence. It establishes the claimed uniqueness of a smaller extension without assuming the regularity of all Diophantine quadruples.
 
+## 7. A second proof by a height bound
+
+Suppose that $0\lt u\lt a\lt b\lt c\lt d$ and that each of $u,a$ extends $\{b,c,d\}$. In the [second proof](second-proof.md) the nine given square conditions force the tenth, $ua+1=r^2$. Writing $ub+1=s^2$ and $ab+1=t^2$ gives $c=u+a+b+2uab+2rst$. A common value of three Pell recurrences then supplies an index $i$ with $ub\lt i^2$. A height estimate gives $i\le380$, improved to $264$ for $c\ge2^{19}$. Together these inequalities force $r\lt s\le264$. The pair $(r,s)$ determines all the data needed for the final comparison of the recurrences.
+
+The [Lean theorem](../lean/bounds/Enunciado44.lean) `Dujella.problem_4_4` proves uniqueness from the nine conditions. The simultaneous approximation argument uses work of Franušić and Pejković. The height calculation adapts a cover of Bo He and uses the relative spectral inequality of the JSP-000300-Lean development. Uniqueness also gives `Dujella.no_quintuple` as a corollary.
+
 ## References
 
 1. M. Cipu, A. Dujella and Y. Fujita. *Extensions of a Diophantine Triple by Adjoining Smaller Elements*. Mediterranean Journal of Mathematics **19** (2022), Article 187, 20 pp. [DOI: 10.1007/s00009-022-02088-1](https://doi.org/10.1007/s00009-022-02088-1). The Main Theorem, Corollary 1.3 and Theorem 3.1 are used above.

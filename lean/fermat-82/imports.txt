@@ -1,0 +1,17 @@
+Mathlib.Algebra.QuadraticAlgebra.AlgHom
+Mathlib.Algebra.QuadraticAlgebra.Basic
+Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+Mathlib.Data.Nat.Factorization.Defs
+Mathlib.Data.ZMod.Basic
+Mathlib.NumberTheory.Padics.Complex
+Mathlib.NumberTheory.Padics.Hensel
+Mathlib.NumberTheory.Padics.RingHoms
+Mathlib.RingTheory.Coprime.Basic
+Mathlib.RingTheory.Int.Basic
+Mathlib.Tactic.FieldSimp
+Mathlib.Tactic.IntervalCases
+Mathlib.Tactic.Linarith
+Mathlib.Tactic.LinearCombination
+Mathlib.Tactic.NormNum
+Mathlib.Tactic.Positivity
+Mathlib.Tactic.Ring

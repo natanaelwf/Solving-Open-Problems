@@ -11,6 +11,8 @@
 We construct a 6 × 6 magic square whose 36 entries are cubes of distinct positive integers. All six rows, all six columns, and both main diagonals have the same sum. The proof is exact and finite. We explain how the product structure reduces the magic-square conditions to a rational cube-sum equation, why that equation leads to an elliptic curve, how descent was used to find a rational point, and how the resulting parameters are verified. We also discuss the limits of direct brute-force searches, the non-uniqueness of the construction, and the separate problem of minimizing the resulting square.
 
 
+The [Lean certificate](../lean/std/Boyer.lean) starts with the 36 integer roots obtained in Section 15. In `Boyer.enigma_4b` the common sum is the sum of the six cubes on the main diagonal. Exact integer arithmetic verifies positivity, pairwise distinctness and equality of the six row sums, the six column sums and the other diagonal sum to this value.
+
 ## Paper navigation
 
 1. **Part I: Product construction and cube-sum reduction** (this page)

@@ -4,6 +4,7 @@
 
 **Publication date:** 13 October 2026  
 **Status:** Complete solution  
+**Revised:** 28 December 2026  
 **Field:** Number theory, polynomial Diophantine tuples, polynomial rings
 
 ## Abstract
@@ -20,7 +21,7 @@ For $d=\deg n\ge1$, we prove
 +6d^2+4d+23.
 ```
 
-The final constant is $21$, rather than $23$, when $n$ is not a square in $\mathbb C[x]$. Pairing complementary factorization families further shows that every $D(n)$-set in $\mathbb Z[x]$ with cubic $n$ has at most $646$ elements, without a separate nondegeneracy assumption. This gives a degree-only bound for the polynomial formulation of Dujella's Problem 1.14. The proof combines an explicit polynomial separator for squares, two finite-dimensional rank arguments, a factorization analysis of the exceptional diagonal, and Dujella's uniform bound for large elements of integer Diophantine tuples. We also identify exactly why admitting polynomial scalings of integer tuples changes the question.
+The final constant is $21$, rather than $23$, when $n$ is not a square in $\mathbb C[x]$. Pairing complementary factorization families further shows that every $D(n)$-set in $\mathbb Z[x]$ with cubic $n$ has at most $646$ elements, without a separate nondegeneracy assumption. This gives a degree-only bound for the polynomial formulation of Dujella's Problem 1.14. The proof combines an explicit polynomial separator for squares, two finite-dimensional rank arguments, a factorization analysis of the exceptional diagonal, and Dujella's uniform bound for large elements of integer Diophantine tuples. A second proof works directly over the polynomial ring. It gives a bound of $12$ for constant parameters and $99$ for cubic parameters, and improves the bound in every positive degree. We also identify exactly why admitting polynomial scalings of integer tuples changes the question.
 
 **Keywords:** polynomial Diophantine tuples; degree-uniform bounds; polynomial method; squares in polynomial rings.
 
@@ -133,7 +134,17 @@ This conclusion requires neither Condition (ND) as an additional hypothesis nor 
 \end{aligned}
 ```
 
-Degree-only bounds for linear parameters were established by Dujella, Fuchs and Tichy and sharpened by Dujella, Fuchs and Walsh. Jurasić obtained the bound $98$ for quadratic parameters. The estimate $22$ for constant parameters already follows from Dujella's large-element theorem, as noted in the earlier polynomial work. Our purpose is uniformity in arbitrary degree, not an improvement of sharper bounds available in particular small degrees.
+Degree-only bounds for linear parameters were established by Dujella, Fuchs and Tichy and sharpened by Dujella, Fuchs and Walsh. Jurasić obtained the bound $98$ for quadratic parameters. The estimate $22$ for constant parameters already follows from Dujella's large-element theorem, as noted in the earlier polynomial work. The following refinement also gives $75$ in degree two.
+
+**Theorem 1.4 (Polynomial bound).** Under the hypotheses of Theorem 1.2, for $d\ge1$ we have
+
+```math
+|A|\le \binom{2d+2}{d+1}+2^{d+1}(d+1)+3d^2+3d+13.
+```
+
+For $d=0$ we have $|A|\le12$. For $d=3$ every $D(n)$-set satisfies $|A|\le99$.
+
+*Proof.* In the [second proof](improved-bounds.md), two differential identities bound the degree of a fourth element in terms of three distinct degrees. A gap estimate then permits at most eleven elements of degree greater than $3d$. A determinant of a matrix linear in the coefficients of the tested polynomial and a count by parity give the remaining terms. When $d=3$, the presence of an entry of degree three forces all positive degrees to be odd. This gives $99$ in that case and the complementary count gives $81$ when degree three is absent.
 
 The exclusion in Condition (ND) cannot be silently omitted. If $\lbrace b_1,\ldots,b_m\rbrace$ is an integer $D(N)$-tuple, then:
 
@@ -146,7 +157,7 @@ The exclusion in Condition (ND) cannot be silently omitted. If $\lbrace b_1,\ldo
 
 Thus the unrestricted degree-two question contains the problem of uniformly bounding integer $D(N)$-tuples independently of $N$. Section 7 makes this relationship exact. Theorem 1.2 answers Problem 1.14 with the standard polynomial convention. It does not assert a bound for the additional scalar-lift class. The cubic conclusion has no such qualification.
 
-### Structure of the proof
+### Structure of the proof of Theorem 1.2
 
 Dujella's integer theorem controls entries of degree greater than $3d$. A formal-square-root Gram matrix controls each fixed degree between $d+1$ and $3d$. For degrees at most $d$, a polynomial rank argument controls the entries for which $a^2+n$ is not a square over $\mathbb C$. The remaining entries satisfy a factorization of $n$ and belong to finitely many one-parameter families. We bound the intersection of each nonconstant family with the tuple and handle the only possible scalar family with a rational-function square-shift lemma.
 
@@ -923,11 +934,13 @@ The restriction $n\ne0$ is essential. For $n=0$, the sets
 
 have the pairwise square property for every $m$, and the usual degree of the zero polynomial is not a nonnegative integer.
 
-Thus the degree-uniform polynomial problem, with the convention used by Dujella, Fuchs and Tichy and by Dujella's research notes, has the explicit answer in Equation (1.2). Its cubic special case has the unconditional bound $646$ for all $D(n)$-sets. The additional unrestricted even-degree question is not claimed here. Proposition 7.1 identifies precisely the integer uniformity assertion that it would also settle.
+Thus the degree-uniform polynomial problem, with the convention used by Dujella, Fuchs and Tichy and by Dujella's research notes, has the explicit answer in Equation (1.2). Corollary 1.3 gives $646$ for all cubic $D(n)$-sets, improved to $99$ in Theorem 1.4. The additional unrestricted even-degree question is not claimed here. Proposition 7.1 identifies precisely the integer uniformity assertion that it would also settle.
 
 ## Dependencies and verification scope
 
-The proof uses Dujella's integer large-element theorem, stated as Theorem 2.1, and the classical Riemann-Hurwitz formula in Lemma 4.7. All other quantitative estimates used in Theorem 1.2 are proved here by interpolation, unique factorization, formal power series, and finite-dimensional linear algebra. No conjectural uniformity statement, numerical search, or computer calculation is used as a premise.
+The proof in Sections 2 through 6 uses Dujella's integer large-element theorem, stated as Theorem 2.1, and the classical Riemann-Hurwitz formula in Lemma 4.7. All other quantitative estimates used in Theorem 1.2 are proved here by interpolation, unique factorization, formal power series, and finite-dimensional linear algebra. No conjectural uniformity statement, numerical search, or computer calculation is used as a premise.
+
+The [Lean proof](../lean/dujella-1-14/Dujella114.lean) follows the polynomial argument of Theorem 1.4. The statements `D114.problem_1_14` and `D114.problem_1_14_cubic` give its two bounds. Theorem 1.2 and Corollary 1.3 follow by comparison, and `D114.proposition_7_1` gives the equivalence of Section 7 for each fixed even degree.
 
 ## References
 

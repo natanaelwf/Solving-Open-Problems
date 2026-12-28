@@ -4,11 +4,12 @@
 
 **Publication date:** 16 September 2026  
 **Status:** Complete solution  
+**Revised:** 28 December 2026  
 **Field:** Number theory, Diophantine tuples, algebraic number theory
 
 ## Abstract
 
-For every positive integer $d$, we give an explicit constant $C_d$ such that any set of distinct nonzero algebraic integers in a number field $K$ of degree $d$, whose pairwise products increased by $1$ are squares in $K$, has at most $C_d$ elements. The bound depends only on $d$, not on $K$ or on the heights of the elements. In degree $2$ it gives $C_2\lt 2^{233}$, uniformly for both real and imaginary quadratic fields. This answers Problems 1.12 and 1.13 in Dujella's problem list affirmatively. The proof combines an elementary nonvanishing determinant, a bound in each dyadic interval of logarithmic height, and an explicit specialization of the quantitative Subspace Theorem of Evertse and Ferretti.
+For every positive integer $d$, we give an explicit constant $C_d$ such that any set of distinct nonzero algebraic integers in a number field $K$ of degree $d$, whose pairwise products increased by $1$ are squares in $K$, has at most $C_d$ elements. The bound depends only on $d$, not on $K$ or on the heights of the elements. In degree $2$ it gives $C_2\lt 2^{233}$, uniformly for both real and imaginary quadratic fields. This answers Problems 1.12 and 1.13 in Dujella's problem list affirmatively. The proof combines an elementary nonvanishing determinant, a bound in each dyadic interval of logarithmic height, and an explicit specialization of the quantitative Subspace Theorem of Evertse and Ferretti. A second proof, using relative spectral estimates, gives the sharper bound $|A|\lt 2^{53}$ in degree two.
 
 ## 1. Statement and scope
 
@@ -70,7 +71,20 @@ C_2
 
 Problem 1.13 asks for a bound depending only on $[K:\mathbb Q]$, so Theorem 1.1 gives precisely the requested uniformity. Problem 1.12 asks for an absolute bound for real quadratic fields and is a special case of Corollary 1.2. There is no dependence on the discriminant of $K$, and no assumption that the elements are totally positive or that $K$ is totally real.
 
-If a convention permits $0$ as an element of the tuple, one may add $1$ to $C_d$. Infinite sets with the same pairwise property are also impossible: any such set would contain a finite subset with more than $C_d$ nonzero elements.
+**Theorem 1.3 (A second uniform bound).** Under the hypotheses of Theorem 1.1 we have
+
+```math
+\begin{aligned}
+|A|&\le U(d)\le C_d,\\
+U(d)&=2^{(12d+2)d}+(3+2\cdot 2^{3d})(4d+1)^d(2^{18}d^2+1)(d+4+d^2).
+\end{aligned}
+```
+
+In particular, $U(2)=4\,503\,710\,891\,875\,966\lt 2^{53}$.
+
+*Proof.* The [second proof](stronger-bound.md) uses the determinant of Section 3 with the maximum of the logarithmic heights at the individual embeddings. For each dyadic interval above the initial box this gives at most $(3+2\cdot 2^{3d})(4d+1)^d$ elements. To count the occupied intervals one partitions the embeddings by their restrictions to the elements of small height. Once the small box contains $d+3$ members of the tuple, a sufficiently large gap must separate two embeddings. The relative spectral inequality gives the required bound on the size of a gap. The [Lean proof](../lean/bounds/Dujella113.lean) gives $U(d)$ in `Dujella.bound_in_integers` and the comparison with $C_d$ in `Dujella.problem_1_13`. The [quadratic specialization](../lean/bounds/Dujella112.lean) applies to real and imaginary fields alike.
+
+If a convention permits $0$ as an element of the tuple, one may add $1$ to either bound. Infinite sets with the same pairwise property are also impossible: any such set would contain a finite subset with more than $C_d$ nonzero elements.
 
 ## 2. Heights and the small-height range
 

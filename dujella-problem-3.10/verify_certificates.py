@@ -8,9 +8,8 @@ approximation is used.  ``math.inf`` denotes an exact zero's infinite valuation.
 
 The finite certificates establish the source curve's rank lower bound, the
 reconstruction identities, the auxiliary 2-Selmer dimension, and its Cassels
-pairing.  The auxiliary Mordell-Weil rank-one conclusion also uses the
-global mathematical proof in the accompanying manuscript; this finite
-arithmetic verifier does not formalize that proof.
+pairing.  The auxiliary rank-one conclusion in Theorem 6.1 is conditional.
+The explicit example in Section 1 uses a separate rank certificate.
 
 All mathematical checks use explicit exceptions, so ``python -O`` cannot
 disable certificate verification.  Cached fields are checked against values
@@ -659,8 +658,8 @@ def main():
     print("rank F(Q) + corank(divisible Sha(F/Q)[2^infinity]) = 1,")
     print("and the finite quotient of Sha(F/Q)[2^infinity] is (Z/2Z)^6.")
     print("The finite arithmetic gives (rank, divisible corank) = (1,0) or (0,1).")
-    print("The manuscript's global arithmetic proof excludes the second alternative")
-    print("and proves rank F(Q) = 1 and finiteness of Sha(F/Q).")
+    print("Theorem 6.1 selects (1,0) under the stated 2-converse hypothesis.")
+    print("The explicit example in Section 1 is independent of F.")
     return 0
 
 

@@ -1,0 +1,129 @@
+{
+  "std": {
+    "imports": [
+      "Statements"
+    ],
+    "theorems": [
+      "Dujella.problem_1_2",
+      "Dujella.problem_5_7",
+      "Dujella.problem_5_8",
+      "Dujella.problem_5_9",
+      "Dujella.audit_5_8",
+      "Dujella.audit_5_9",
+      "Sext.problem_3_12",
+      "Sext.infinite_pairs",
+      "Boyer.enigma_4b",
+      "Pell.problem_4_3"
+    ]
+  },
+  "dujella-3-10": {
+    "imports": [
+      "Dujella310Direct",
+      "Dujella310"
+    ],
+    "theorems": [
+      "Dujella310.Direct.witness",
+      "Dujella310.Direct.increasing",
+      "Dujella310.Direct.witness_rank",
+      "Dujella310.Direct.witness_elliptic",
+      "Dujella310.Direct.Quartic.changeOfCoordinates",
+      "Dujella310.Direct.independent",
+      "Dujella310.Direct.dujella_3_10",
+      "Dujella310.model_rank",
+      "Dujella310.witness_rank",
+      "Dujella310.dujella_3_10",
+      "Dujella310.original_rank"
+    ]
+  },
+  "dujella-3-9": {
+    "imports": [
+      "Dujella39"
+    ],
+    "theorems": [
+      "D39.exact39",
+      "D39.torsionDone",
+      "D39.rankEight"
+    ]
+  },
+  "dujella-1-14": {
+    "imports": [
+      "Dujella114"
+    ],
+    "theorems": [
+      "D114.problem_1_14",
+      "D114.problem_1_14_cubic",
+      "D114.estimateStrong",
+      "D114.cubic99",
+      "D114.high11",
+      "D114.high13",
+      "D114.midPaired",
+      "D114.odd_estimate",
+      "D114.theorem_1_2",
+      "D114.equation_1_3",
+      "D114.corollary_1_3",
+      "D114.proposition_7_1",
+      "D114.degreeZeroStrong",
+      "D114.estimate",
+      "D114.cubic",
+      "D114.cubicTruncated",
+      "D114.Height.extension",
+      "D114.sequence_gap"
+    ]
+  },
+  "fermat-82": {
+    "imports": [
+      "Fermat82"
+    ],
+    "theorems": [
+      "F82.fermat82",
+      "F82.primitive_positive",
+      "F82.rational82"
+    ]
+  },
+  "hltv": {
+    "imports": [
+      "HLTV"
+    ],
+    "theorems": [
+      "HLTV.direct_disproof",
+      "HLTV.thresholds",
+      "HLTV.exact14",
+      "HLTV.exact19",
+      "HLTV.exact64",
+      "HLTV.reduced64",
+      "HLTV.original_count_and_coefficients"
+    ]
+  },
+  "bounds": {
+    "imports": [
+      "Dujella112",
+      "Enunciado44"
+    ],
+    "theorems": [
+      "Dujella.problem_1_12",
+      "Dujella.quadratic_bound",
+      "Dujella.problem_1_13",
+      "Dujella.uniform_degree",
+      "Dujella.bound_in_integers",
+      "Dujella.corollary_1_2",
+      "Dujella.problem_4_4",
+      "Dujella.no_quintuple"
+    ]
+  },
+  "dujella-1-7": {
+    "imports": [
+      "Dujella"
+    ],
+    "theorems": [
+      "Dujella.problem_1_7",
+      "Dujella.problem_1_7a",
+      "Dujella.problem_1_7b",
+      "Dujella.problem_1_7c_sharp",
+      "Dujella.problem_1_7d_sets",
+      "Dujella.problem_1_7d_stabilizes",
+      "Dujella.delta_lower",
+      "Dujella.delta_mul",
+      "Dujella.parameter_zero"
+    ]
+  }
+}

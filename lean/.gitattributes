@@ -1,0 +1,17 @@
+*.lean text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.tsv text eol=lf
+*.txt text eol=lf
+*.sha256 text eol=lf
+lean-toolchain text eol=lf
+LICENSE* text eol=lf
+
+bounds/JSP300/** linguist-vendored=true
+bounds/relative/** linguist-vendored=true
+bounds/vendor/** linguist-vendored=true
+dujella-3-10/alternative/ECCompute.lean linguist-vendored=true
+dujella-3-10/alternative/ECCompute/** linguist-vendored=true
+*/individual/** linguist-generated=true

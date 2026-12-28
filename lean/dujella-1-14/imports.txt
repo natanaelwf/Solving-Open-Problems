@@ -1,0 +1,16 @@
+Mathlib.Algebra.BigOperators.Group.Finset.Basic
+Mathlib.Algebra.Polynomial.Reverse
+Mathlib.Analysis.Complex.Polynomial.Basic
+Mathlib.Analysis.Polynomial.Basic
+Mathlib.Data.Fin.Tuple.Sort
+Mathlib.Data.Finset.Card
+Mathlib.Data.Sym.Card
+Mathlib.LinearAlgebra.Matrix.Rank
+Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+Mathlib.Tactic.FieldSimp
+Mathlib.Tactic.GCongr
+Mathlib.Tactic.Linarith
+Mathlib.Tactic.LinearCombination
+Mathlib.Tactic.NormNum
+Mathlib.Tactic.Positivity
+Mathlib.Tactic.Ring

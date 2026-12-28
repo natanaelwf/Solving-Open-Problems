@@ -572,6 +572,16 @@ we also have $d_n\to\infty$. The common largest elements are therefore unbounded
 
 This proves Theorem 1 and gives an affirmative answer to Dujella's Problem 4.3.
 
+The [Lean proof](../lean/std/Pell.lean) eliminates $x$ from the recurrence by writing $t=x-6w$. In these coordinates the initial pair is $(t,w)=(89,66)$ and the step is
+
+```math
+\binom{t'}{w'}=
+\begin{pmatrix}86329&1152360\\64020&854569\end{pmatrix}
+\binom{t}{w}.
+```
+
+It preserves $t^2+12tw-18w^2=1$ and the integrality of $(9w-6t)/4$. After $n$ steps we have $w\ge n+66$. Since $a=8w$ is smaller than the common maximum, `Pell.problem_4_3` gives a pair with distinct least elements and with common greatest element exceeding any prescribed bound.
+
 ## 7. Initial example
 
 For $n=0$,
