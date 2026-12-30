@@ -1,0 +1,1404 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+✔ [1785/1847] Built Flow21123.Words (7.1s)
+✔ [1786/1847] Built Flow21123.OneVar (7.3s)
+✔ [1787/1847] Built Flow21123.Formal (3.7s)
+✔ [1788/1847] Built Flow21123.ExpLog (2.5s)
+✔ [1789/1847] Built Flow21123.Eval (9.5s)
+✔ [1790/1847] Built Flow21123.Dynkin (7.7s)
+✔ [1791/1847] Built Flow21123.Lyndon (3.8s)
+✔ [1792/1847] Built Flow21123.Calculus (3.7s)
+✔ [1793/1847] Built Flow21123.Sandwich (5.0s)
+✔ [1794/1847] Built Flow21123.BCH (3.6s)
+✔ [1795/1847] Built Flow21123.LieToGroup (3.1s)
+✔ [1796/1847] Built Flow21123.Short (3.3s)
+✔ [1797/1847] Built Flow21123.GroupToLie (4.9s)
+✔ [1798/1847] Built Flow21123.Basic (2.7s)
+✔ [1799/1847] Built Flow21123.YangBaxter (2.3s)
+✔ [1800/1847] Built Flow21123.Affine (3.5s)
+✔ [1801/1847] Built Flow21123.Group (4.3s)
+✔ [1802/1847] Built Flow21123.Logarithm (4.2s)
+✔ [1803/1847] Built Flow21123.PowerDiff (2.3s)
+✔ [1804/1847] Built Flow21123.Correspondence (3.1s)
+✔ [1805/1847] Built Flow21123.Series (3.9s)
+✔ [1806/1847] Built Flow21123.Rank (4.0s)
+✔ [1807/1847] Built Flow21123.Structure (4.2s)
+✔ [1808/1847] Built Flow21123.Orbit (6.4s)
+✔ [1809/1847] Built Flow21123.Domain (8.7s)
+✔ [1810/1847] Built Flow21123.Model (9.2s)
+✔ [1811/1847] Built Flow21123.Source (7.7s)
+✔ [1812/1847] Built Flow21123.Pseudobrace (6.1s)
+✔ [1813/1847] Built Flow21123.Quotients (4.9s)
+✔ [1814/1847] Built Flow21123.TestRings (7.2s)
+✔ [1815/1847] Built Flow21123.Obstruction (7.0s)
+✔ [1816/1847] Built Flow21123.Lift (5.3s)
+✔ [1817/1847] Built Flow21123.Rigidity (7.0s)
+✔ [1818/1847] Built Flow21123.Levels (6.7s)
+✔ [1819/1847] Built Flow21123.Index (9.5s)
+✔ [1820/1847] Built Flow21123.Threshold (6.5s)
+✔ [1821/1847] Built Flow21123.Dual (3.9s)
+✔ [1822/1847] Built Flow21123.Card (4.1s)
+✔ [1823/1847] Built Flow21123.Main (4.3s)
+✔ [1824/1847] Built Flow21123.RankDomain (3.4s)
+✔ [1825/1847] Built Flow21123.Inverse (3.6s)
+✔ [1826/1847] Built Flow21123.Projection (4.9s)
+✔ [1827/1847] Built Flow21123.JointRank (2.4s)
+✔ [1828/1847] Built Flow21123.LogSeries (2.5s)
+✔ [1829/1847] Built Flow21123.Factors (2.3s)
+✔ [1830/1847] Built Flow21123.Pulls (2.5s)
+✔ [1831/1847] Built Flow21123.Readings (2.6s)
+✔ [1832/1847] Built Flow21123.Terms (2.6s)
+✔ [1833/1847] Built Flow21123.QuotientTest (2.8s)
+✔ [1834/1847] Built Flow21123.FirstLayer (3.5s)
+✔ [1835/1847] Built Flow21123.Gap (3.5s)
+✔ [1836/1847] Built Flow21123.FactorIndex (3.6s)
+✔ [1837/1847] Built Flow21123.FactorRigidity (3.5s)
+✔ [1838/1847] Built Flow21123.Weights (2.4s)
+✔ [1839/1847] Built Flow21123.Permutation (4.0s)
+✔ [1840/1847] Built Flow21123.MixedFactor (4.2s)
+✔ [1841/1847] Built Flow21123.Pairs (4.6s)
+✔ [1842/1847] Built Flow21123.PowerFactor (3.5s)
+✔ [1843/1847] Built Flow21123.Isometry (2.5s)
+✔ [1844/1847] Built Flow21123.BracePairs (2.9s)
+✔ [1845/1847] Built Flow21123.LogIsometry (2.4s)
+ℹ [1846/1847] Built Flow21123 (34s)
+info: Flow21123.lean:16:0: 'Flow.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:17:0: 'Flow.group_of_flows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:18:0: 'Flow.nilpotency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:19:0: 'Flow.consecutive_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:20:0: 'Flow.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:21:0: 'Flow.undefined' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:22:0: 'Flow.pseudobraces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:23:0: 'Flow.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:24:0: 'Flow.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:25:0: 'Flow.single_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:26:0: 'Flow.index_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:27:0: 'Flow.flowEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:28:0: 'Flow.flowEquiv_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:29:0: 'Flow.flow_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:30:0: 'Flow.small_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:31:0: 'Flow.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:32:0: 'Flow.standard_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:33:0: 'Flow.purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:34:0: 'Flow.Defined.all_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:35:0: 'Flow.log_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:36:0: 'Flow.log_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:37:0: 'Flow.log_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:38:0: 'Flow.log_graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:39:0: 'Flow.inverse_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:40:0: 'Flow.inverse_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:41:0: 'Flow.Obstruction.dual_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:42:0: 'Flow.Short.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:43:0: 'Flow.Defined.short_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:44:0: 'Flow.Defined.lift_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:45:0: 'Flow.Defined.lift_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:46:0: 'Flow.Obstruction.no_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:47:0: 'Flow.System.Room.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:48:0: 'Flow.rank_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:49:0: 'Flow.rank_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:50:0: 'Flow.Shift.no_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:51:0: 'Flow.mixed_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:52:0: 'Flow.nested_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:53:0: 'Flow.move_root' depends on axioms: [propext, Quot.sound]
+info: Flow21123.lean:54:0: 'Flow.Samples.teich' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:55:0: 'Flow.Samples.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:56:0: 'Flow.BraceSetup.factor_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:57:0: 'Flow.BraceSetup.factor_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:58:0: 'Flow.BraceSetup.factor_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:59:0: 'Flow.BraceSetup.scaled_recovery_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:60:0: 'Flow.factor_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:61:0: 'Flow.factor_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:62:0: 'Flow.Obstruction.order_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:63:0: 'Flow.Obstruction.order_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:64:0: 'Flow.Mixed.move_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:65:0: 'Flow.Defined.fixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:66:0: 'Flow.inverse_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:67:0: 'Flow.Obstruction.log_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:68:0: 'Flow.Obstruction.log_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:69:0: 'Flow.prime_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:70:0: 'Flow.Samples.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:71:0: 'Flow.BraceSetup.star_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:72:0: 'Flow.BraceSetup.star_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:73:0: 'Flow.BraceSetup.summand_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:74:0: 'Flow.BraceSetup.pulled_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:75:0: 'Flow.BraceSetup.raw_pulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:76:0: 'Flow.normalized_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:77:0: 'Flow.NormalizedFactor.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:78:0: 'Flow.test_as_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:79:0: 'Flow.factor_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:80:0: 'Flow.Defined.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:81:0: 'Flow.Pairs.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:82:0: 'Flow.Defined.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:83:0: 'Flow.orbit_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:84:0: 'Flow.orbit_pseudo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:85:0: 'Flow.LogInput.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:86:0: 'Flow.LogInput.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:87:0: 'Flow.LogInput.delta_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:88:0: 'Flow.LogInput.paired_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:89:0: 'Flow.LogInput.elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:90:0: 'Flow.LogInput.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:91:0: 'Flow.translation_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:92:0: 'Flow.System.Ends.divided' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:93:0: 'Flow.size_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:94:0: 'Flow.rank_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:95:0: 'Flow.rank_two_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:96:0: 'Flow.Mixed.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:97:0: 'Flow.Mixed.factor_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:98:0: 'Flow.Test.left_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:99:0: 'Flow.power_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:100:0: 'Flow.power_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow21123.lean:101:0: 'Flow.power_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1847 jobs).
+== Statements
+structure Flow.Product.{u_2} (A : Type u_2) [AddCommGroup A] : Type u_2
+number of parameters: 2
+fields:
+  Flow.Product.L : A →+ Module.End ℤ A
+  Flow.Product.lie : ∀ (a b : A), self.L ((self.L a) b - (self.L b) a) = self.L a * self.L b - self.L b * self.L a
+constructor:
+  Flow.Product.mk.{u_2} {A : Type u_2} [AddCommGroup A] (L : A →+ Module.End ℤ A)
+    (lie : ∀ (a b : A), L ((L a) b - (L b) a) = L a * L b - L b * L a) : Flow.Product A
+def Flow.word.{u_1} : {A : Type u_1} → [inst : AddCommGroup A] → (A → Module.End ℤ A) → List A → Module.End ℤ A :=
+fun {A} [AddCommGroup A] L w => (List.map L w).prod
+structure Flow.Bounds.{u_1} {A : Type u_1} [AddCommGroup A] (p m : ℕ) (L : A → Module.End ℤ A) : Prop
+number of parameters: 5
+fields:
+  Flow.Bounds.range : ∀ (w : List A) (x : A), w.length + 1 = m → ∃ y, p • y = (Flow.word L w) x
+  Flow.Bounds.torsion : ∀ (w : List A) (i : ℕ) (x : A),
+      w.length = m → 1 ≤ i → p ^ i • x = 0 → ∃ y, p ^ i • y = 0 ∧ p • y = (Flow.word L w) x
+constructor:
+  Flow.Bounds.mk.{u_1} {A : Type u_1} [AddCommGroup A] {p m : ℕ} {L : A → Module.End ℤ A}
+    (range : ∀ (w : List A) (x : A), w.length + 1 = m → ∃ y, p • y = (Flow.word L w) x)
+    (torsion :
+      ∀ (w : List A) (i : ℕ) (x : A),
+        w.length = m → 1 ≤ i → p ^ i • x = 0 → ∃ y, p ^ i • y = 0 ∧ p • y = (Flow.word L w) x) :
+    Flow.Bounds p m L
+def Flow.Property3.{u_1} : {A : Type u_1} → [inst : AddCommGroup A] → Flow.Product A → ℕ → Prop :=
+fun {A} [AddCommGroup A] P p => Flow.Bounds p ((p - 1) / 4) ⇑P.L
+def Flow.val : ℕ → ℕ → ℕ :=
+fun p j => padicValNat p j.factorial
+def Flow.Allowed.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → Flow.Product A → ℕ → ℕ → (ℕ → ℕ) → A → A → ℕ → A → Prop :=
+fun {A} [AddCommGroup A] P p m r a x j z =>
+  ∃ i y,
+    i + m * r j ≤ j - 1 ∧ p ^ r j • y = (P.L a ^ i) x ∧ (j.factorial / p ^ Flow.val p j) • z = (P.L a ^ (j - 1 - i)) y
+def Flow.Flexible.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → Flow.Product A → ℕ → ℕ → (ℕ → ℕ) → (ℕ → ℕ) → (A → A) → (A → A → A) → Prop :=
+fun {A} [AddCommGroup A] P p m r t W V =>
+  ∃ B C,
+    (∀ (a : A) (j : ℕ), 0 < j → Flow.Allowed P p m r a a j (B a j)) ∧
+      (∀ (a b : A) (j : ℕ), 0 < j → Flow.Allowed P p m t a ((P.L a) b) j (C a b j)) ∧
+        ∃ N, ∀ k ≥ N, ∀ (a b : A), ∑ i ∈ Finset.range k, B a (i + 1) = W a ∧ ∑ i ∈ Finset.range k, C a b (i + 1) = V a b
+def Flow.law.{u_1} : {A : Type u_1} → [AddCommGroup A] → (A → A) → (A → A → A) → A → A → A :=
+fun {A} [AddCommGroup A] Ω V a b => a + b + V (Ω a) b
+structure Flow.IsBrace.{u_1} {A : Type u_1} [AddCommGroup A] (op : A → A → A) : Prop
+number of parameters: 3
+fields:
+  Flow.IsBrace.assoc : ∀ (x y z : A), op (op x y) z = op x (op y z)
+  Flow.IsBrace.idL : ∀ (x : A), op 0 x = x
+  Flow.IsBrace.idR : ∀ (x : A), op x 0 = x
+  Flow.IsBrace.inverse : ∀ (x : A), ∃ y, op x y = 0 ∧ op y x = 0
+  Flow.IsBrace.brace : ∀ (x y z : A), op x (y + z) = op x y - x + op x z
+constructor:
+  Flow.IsBrace.mk.{u_1} {A : Type u_1} [AddCommGroup A] {op : A → A → A}
+    (assoc : ∀ (x y z : A), op (op x y) z = op x (op y z)) (idL : ∀ (x : A), op 0 x = x) (idR : ∀ (x : A), op x 0 = x)
+    (inverse : ∀ (x : A), ∃ y, op x y = 0 ∧ op y x = 0) (brace : ∀ (x y z : A), op x (y + z) = op x y - x + op x z) :
+    Flow.IsBrace op
+def Flow.IsBrace.star.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → {op : A → A → A} → Flow.IsBrace op → A → Module.End ℤ A :=
+fun {A} [AddCommGroup A] {op} B a => (AddMonoidHom.mk' (fun x => op a x - a - x) ⋯).toIntLinearMap
+structure Flow.Solution.{u_1} {A : Type u_1} (R : A × A → A × A) : Prop
+number of parameters: 2
+fields:
+  Flow.Solution.involutive : Function.Involutive R
+  Flow.Solution.left : ∀ (x : A), Function.Bijective fun y => (R (x, y)).1
+  Flow.Solution.right : ∀ (y : A), Function.Bijective fun x => (R (x, y)).2
+  Flow.Solution.braid : ∀ (w : A × A × A),
+      Flow.on12 R (Flow.on23 R (Flow.on12 R w)) = Flow.on23 R (Flow.on12 R (Flow.on23 R w))
+constructor:
+  Flow.Solution.mk.{u_1} {A : Type u_1} {R : A × A → A × A} (involutive : Function.Involutive R)
+    (left : ∀ (x : A), Function.Bijective fun y => (R (x, y)).1)
+    (right : ∀ (y : A), Function.Bijective fun x => (R (x, y)).2)
+    (braid : ∀ (w : A × A × A), Flow.on12 R (Flow.on23 R (Flow.on12 R w)) = Flow.on23 R (Flow.on12 R (Flow.on23 R w))) :
+    Flow.Solution R
+def Flow.IsBrace.braidMap.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → {op : A → A → A} → Flow.IsBrace op → A × A → A × A :=
+fun {A} [AddCommGroup A] {op} B w => (Flow.IsBrace.lam op w.1 w.2, B.rightMap w.1 w.2)
+structure Flow.Conclusions.{u_1} {A : Type u_1} [AddCommGroup A] (P : Flow.Product A) (p m : ℕ) (W : A → A)
+  (V : A → A → A) (Ω : A → A) : Prop
+number of parameters: 8
+fields:
+  Flow.Conclusions.series : ∀ (W' : A → A) (V' : A → A → A),
+      Flow.Flexible P p m (Flow.val p) (Flow.val p) W' V' ↔ W' = W ∧ V' = V
+  Flow.Conclusions.left : Function.LeftInverse Ω W
+  Flow.Conclusions.right : Function.RightInverse Ω W
+  Flow.Conclusions.brace : ∃ (B : Flow.IsBrace (Flow.law Ω V)),
+      Flow.Solution B.braidMap ∧
+        (∀ (i : ℕ) (x : A),
+            (∀ (w : List A), w.length = i → (Flow.word (⇑P.L) w) x = 0) ↔
+              ∀ (w : List A), w.length = i → (Flow.word B.star w) x = 0) ∧
+          Flow.Bounds p m B.star
+  Flow.Conclusions.powers : ∀ (a x : A) (k : ℕ), Flow.law Ω V (W (k • a)) x = (Flow.law Ω V (W a))^[k] x
+  Flow.Conclusions.cyclic : ∀ (a : A) (i j : ℕ), Flow.law Ω V (W (i • a)) (W (j • a)) = W ((i + j) • a)
+  Flow.Conclusions.orders : ∀ (x : A) (k : ℕ), (Flow.law Ω V x)^[k] 0 = 0 ↔ k • x = 0
+  Flow.Conclusions.socle : ∀ (a : A), (∀ (x : A), Flow.law Ω V a x = a + x) ↔ ∀ (x : A), (P.L a) x = 0
+constructor:
+  Flow.Conclusions.mk.{u_1} {A : Type u_1} [AddCommGroup A] {P : Flow.Product A} {p m : ℕ} {W : A → A} {V : A → A → A}
+    {Ω : A → A}
+    (series : ∀ (W' : A → A) (V' : A → A → A), Flow.Flexible P p m (Flow.val p) (Flow.val p) W' V' ↔ W' = W ∧ V' = V)
+    (left : Function.LeftInverse Ω W) (right : Function.RightInverse Ω W)
+    (brace :
+      ∃ (B : Flow.IsBrace (Flow.law Ω V)),
+        Flow.Solution B.braidMap ∧
+          (∀ (i : ℕ) (x : A),
+              (∀ (w : List A), w.length = i → (Flow.word (⇑P.L) w) x = 0) ↔
+                ∀ (w : List A), w.length = i → (Flow.word B.star w) x = 0) ∧
+            Flow.Bounds p m B.star)
+    (powers : ∀ (a x : A) (k : ℕ), Flow.law Ω V (W (k • a)) x = (Flow.law Ω V (W a))^[k] x)
+    (cyclic : ∀ (a : A) (i j : ℕ), Flow.law Ω V (W (i • a)) (W (j • a)) = W ((i + j) • a))
+    (orders : ∀ (x : A) (k : ℕ), (Flow.law Ω V x)^[k] 0 = 0 ↔ k • x = 0)
+    (socle : ∀ (a : A), (∀ (x : A), Flow.law Ω V a x = a + x) ↔ ∀ (x : A), (P.L a) x = 0) : Flow.Conclusions P p m W V Ω
+def Flow.Universal : ℕ → ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop :=
+fun p m r t =>
+  ∀ (A : Type) [inst : AddCommGroup A] [Finite A] (P : Flow.Product A),
+    (∃ n, ∀ (x : A), p ^ n • x = 0) →
+      Flow.Bounds p m ⇑P.L →
+        ∃ W V Ω,
+          Flow.Flexible P p m r t W V ∧
+            Function.RightInverse Ω W ∧
+              ∀ (a b c : A), Flow.law Ω V (Flow.law Ω V a b) c = Flow.law Ω V a (Flow.law Ω V b c)
+@[reducible] def Flow.Domain.{u_2} : ℕ → (A : Type u_2) → [AddCommGroup A] → Type (max 0 u_2) :=
+fun p A [AddCommGroup A] => { x // ∃ y, p • y = x }
+def Flow.Pullback.{u_1} : {A : Type u_1} → [inst : AddCommGroup A] → (p : ℕ) → (Flow.Domain p A → A) → Prop :=
+fun {A} [AddCommGroup A] p d => ∀ (x : Flow.Domain p A), p • d x = ↑x
+def Flow.Units : ℕ → ℕ → (ℕ → ℤ) → Prop :=
+fun p n z => ∀ (j : ℕ), 0 < j → ↑(z j) * ↑(j.factorial / p ^ Flow.val p j) = 1
+inductive Flow.Calc.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → {p : ℕ} → Module.End ℤ A → (Flow.Domain p A → A) → ℕ → ℕ → A → A → Prop
+number of parameters: 5
+constructors:
+Flow.Calc.start : ∀ {A : Type u_1} [inst : AddCommGroup A] {p : ℕ} {T : Module.End ℤ A} {d : Flow.Domain p A → A}
+  (x : A), Flow.Calc T d 0 0 x x
+Flow.Calc.mul : ∀ {A : Type u_1} [inst : AddCommGroup A] {p : ℕ} {T : Module.End ℤ A} {d : Flow.Domain p A → A}
+  {i s : ℕ} {x y : A}, Flow.Calc T d i s x y → Flow.Calc T d (i + 1) s x (T y)
+Flow.Calc.div : ∀ {A : Type u_1} [inst : AddCommGroup A] {p : ℕ} {T : Module.End ℤ A} {d : Flow.Domain p A → A}
+  {i s : ℕ} {x : A} (y : Flow.Domain p A), Flow.Calc T d i s x ↑y → Flow.Calc T d i (s + 1) x (d y)
+def Flow.Term.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → Flow.Product A → (p : ℕ) → ℕ → (Flow.Domain p A → A) → (ℕ → ℤ) → A → A → ℕ → A → Prop :=
+fun {A} [AddCommGroup A] P p m d z a x j v =>
+  ∃ i y, i + m * Flow.val p j ≤ j - 1 ∧ Flow.Calc (P.L a) d i (Flow.val p j) x y ∧ v = z j • (P.L a ^ (j - 1 - i)) y
+def Flow.initial.{u_1} : {A : Type u_1} → [inst : AddCommGroup A] → Flow.Product A → A → Option A → A :=
+fun {A} [AddCommGroup A] P a x =>
+  match x with
+  | none => a
+  | some b => (P.L a) b
+def Flow.Terms.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] →
+    Flow.Product A → (p : ℕ) → ℕ → (Flow.Domain p A → A) → (ℕ → ℤ) → (A → Option A → ℕ → A) → Prop :=
+fun {A} [AddCommGroup A] P p m d z T =>
+  ∀ (a : A) (b : Option A) (j : ℕ), 0 < j → Flow.Term P p m d z a (Flow.initial P a b) j (T a b j)
+def Flow.Literal.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → Flow.Product A → (p : ℕ) → ℕ → (Flow.Domain p A → A) → (ℕ → ℤ) → A → A → ℕ → A → Prop :=
+fun {A} [AddCommGroup A] P p m d z a x j v =>
+  if Flow.val p j = 0 then v = z j • (P.L a ^ (j - 1)) x
+  else
+    ∃ y,
+      Flow.Calc 0 d 0 (Flow.val p j) ((P.L a ^ (m * Flow.val p j - 1)) x) y ∧
+        v = z j • (P.L a ^ (j - m * Flow.val p j)) y
+def Flow.PreLieRings.{u_2} : (A : Type u_2) → [AddCommGroup A] → ℕ → ℕ → Type (max 0 u_2) :=
+fun A [AddCommGroup A] p m => { P // Flow.Bounds p m ⇑P.L }
+def Flow.Braces.{u_2} : (A : Type u_2) → [AddCommGroup A] → ℕ → ℕ → Type (max 0 u_2) :=
+fun A [AddCommGroup A] p m => { op // ∃ (B : Flow.IsBrace op), Flow.Bounds p m B.star }
+def Flow.AllowedLog.{u_1} : {A : Type u_1} → [inst : AddCommGroup A] → Module.End ℤ A → ℕ → ℕ → A → ℕ → A → Prop :=
+fun {A} [AddCommGroup A] T p m x j z =>
+  ∃ i y,
+    i + m * padicValNat p j ≤ j - 1 ∧
+      p ^ padicValNat p j • y = (T ^ i) x ∧ (j / p ^ padicValNat p j) • z = (-1) ^ (j - 1) • (T ^ (j - 1 - i)) y
+def Flow.LeftNil.{u_1} : {A : Type u_1} → [inst : AddCommGroup A] → (A → Module.End ℤ A) → Prop :=
+fun {A} [AddCommGroup A] L => ∃ k, ∀ (w : List A) (x : A), w.length = k → (Flow.word L w) x = 0
+def Flow.Test.idx : ℕ → ℕ → ℕ :=
+fun p j => if p ∣ j then Flow.val p j else 0
+def Flow.Test.act : {p N : ℕ} → Bool → Flow.Test.R p N → Flow.Test.A p N → Flow.Test.A p N :=
+fun {p N} b t x => (if b = true then t * x.1 else 0, t * x.2)
+@Flow.Test.L : ∀ {p N h : ℕ} {b : Bool} (x y : Flow.Test.A p N),
+  ((Flow.Test.prod p N h b).L x) y = Flow.Test.act b (↑p ^ h * x.1) y
+def Flow.PowerAt.{u_1} : {A : Type u_1} → [Zero A] → ℕ → (A → A → A) → A → A → Prop :=
+fun {A} [Zero A] k op x y => op ((op x)^[k] 0) y = (op x)^[k] y
+def Flow.PrimeTest : ℕ → ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop :=
+fun p m r t =>
+  ∀ (h N : ℕ),
+    2 ≤ h →
+      1 ≤ N →
+        ∀ (b : Bool),
+          ∃ W V Ω,
+            Flow.Flexible (Flow.Test.prod p N h b) p m r t W V ∧
+              Function.RightInverse Ω W ∧ Flow.PowerAt p (Flow.law Ω V) (W (1, 0)) (0, 1)
+structure Flow.IsPseudobrace.{u_1} {A : Type u_1} [AddCommGroup A] (p k : ℕ) (op : A → A → A) : Prop
+number of parameters: 5
+fields:
+  Flow.IsPseudobrace.card : Nat.card A = p ^ k
+  Flow.IsPseudobrace.powers : ∃ pw,
+      ∀ (a : A),
+        pw a 1 = a ∧
+          op a (pw a (-1)) = 0 ∧
+            (∀ (i : ℕ), 0 < i → pw a (↑i + 1) = op a (pw a ↑i) ∧ pw a (-(↑i + 1)) = op (pw a (-1)) (pw a (-↑i))) ∧
+              (∀ (i j : ℤ), op (pw a i) (pw a j) = pw a (i + j)) ∧
+                (∀ (i j : ℤ) (b : A), op (op (pw a i) (pw a j)) b = op (pw a (i + j)) b) ∧
+                  ∀ (i : ℕ) (b : A), 0 < i → op (pw a ↑i) b = (op a)^[i] b
+  Flow.IsPseudobrace.additive : ∀ (a b c : A), op a (b + c) - a - (b + c) = op a b - a - b + (op a c - a - c)
+  Flow.IsPseudobrace.nil : ∀ (w : List A) (x : A), w.length = k → List.foldr (fun a y => op a y - a - y) x w = 0
+constructor:
+  Flow.IsPseudobrace.mk.{u_1} {A : Type u_1} [AddCommGroup A] {p k : ℕ} {op : A → A → A} (card : Nat.card A = p ^ k)
+    (powers :
+      ∃ pw,
+        ∀ (a : A),
+          pw a 1 = a ∧
+            op a (pw a (-1)) = 0 ∧
+              (∀ (i : ℕ), 0 < i → pw a (↑i + 1) = op a (pw a ↑i) ∧ pw a (-(↑i + 1)) = op (pw a (-1)) (pw a (-↑i))) ∧
+                (∀ (i j : ℤ), op (pw a i) (pw a j) = pw a (i + j)) ∧
+                  (∀ (i j : ℤ) (b : A), op (op (pw a i) (pw a j)) b = op (pw a (i + j)) b) ∧
+                    ∀ (i : ℕ) (b : A), 0 < i → op (pw a ↑i) b = (op a)^[i] b)
+    (additive : ∀ (a b c : A), op a (b + c) - a - (b + c) = op a b - a - b + (op a c - a - c))
+    (nil : ∀ (w : List A) (x : A), w.length = k → List.foldr (fun a y => op a y - a - y) x w = 0) :
+    Flow.IsPseudobrace p k op
+def Flow.multiples.{u_2} : (A : Type u_2) → [inst : AddCommGroup A] → ℕ → ℕ → AddSubgroup A :=
+fun A [AddCommGroup A] p i => (nsmulAddMonoidHom (p ^ i)).range
+def Flow.torsion.{u_2} : (A : Type u_2) → [inst : AddCommGroup A] → ℕ → ℕ → AddSubgroup A :=
+fun A [AddCommGroup A] p i => (nsmulAddMonoidHom (p ^ i)).ker
+def Flow.Ideal.{u_1} : {A : Type u_1} → [inst : AddCommGroup A] → Flow.Product A → AddSubgroup A → Prop :=
+fun {A} [AddCommGroup A] P K => ∀ (a x : A), x ∈ K → (P.L x) a ∈ K ∧ (P.L a) x ∈ K
+@Flow.answer : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p n : ℕ},
+  Nat.Prime p →
+    3 < p →
+      Nat.card A = p ^ n →
+        Flow.Property3 P p →
+          (∃ W V Ω,
+              Flow.Conclusions P p ((p - 1) / 4) W V Ω ∧
+                ∀ (d : Flow.Domain p A → A) (z : ℕ → ℤ),
+                  Flow.Pullback p d →
+                    Flow.Units p n z →
+                      (∃ T, Flow.Terms P p ((p - 1) / 4) d z T) ∧
+                        ∀ (T : A → Option A → ℕ → A),
+                          Flow.Terms P p ((p - 1) / 4) d z T →
+                            ∀ k ≥ 2 * ((p - 1) / 4 * n),
+                              ∀ (a b : A),
+                                ∑ i ∈ Finset.range k, T a none (i + 1) = W a ∧
+                                  ∑ i ∈ Finset.range k, T a (some b) (i + 1) = V a b) ∧
+            (∃ z, Flow.Units p n z) ∧
+              (∃ d,
+                  Flow.Pullback p d ∧
+                    ∀ (z : ℕ → ℤ) (a x : A) (j : ℕ), ∃ v, Flow.Literal P p ((p - 1) / 4) d z a x j v) ∧
+                ∀ (d : Flow.Domain p A → A) (z : ℕ → ℤ) (a x v : A) (j : ℕ),
+                  0 < j → Flow.Literal P p ((p - 1) / 4) d z a x j v → Flow.Term P p ((p - 1) / 4) d z a x j v
+@Flow.group_of_flows : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n : ℕ},
+  Nat.Prime p →
+    2 < p →
+      1 ≤ m → 3 * m ≤ p + 1 → (∀ (x : A), p ^ n • x = 0) → Flow.Bounds p m ⇑P.L → ∃ W V Ω, Flow.Conclusions P p m W V Ω
+@Flow.obstruction : ∀ {p m : ℕ},
+  Nat.Prime p →
+    2 * m ≤ p - 1 →
+      p + 2 ≤ 3 * m →
+        ∃ A x P,
+          Finite A ∧
+            (∀ (x_1 : A), p ^ 5 • x_1 = 0) ∧
+              Flow.Bounds p m ⇑P.L ∧
+                ∃ W V,
+                  (∀ (W' : A → A) (V' : A → A → A),
+                      Flow.Flexible P p m (Flow.val p) (Flow.val p) W' V' ↔ W' = W ∧ V' = V) ∧
+                    Function.Bijective W ∧
+                      ∀ (Ω : A → A),
+                        Function.RightInverse Ω W →
+                          ¬∀ (a b c : A), Flow.law Ω V (Flow.law Ω V a b) c = Flow.law Ω V a (Flow.law Ω V b c)
+@Flow.undefined : ∀ {p m : ℕ},
+  Nat.Prime p →
+    2 ≤ m →
+      p + 1 ≤ 2 * m →
+        ∃ A x P,
+          Finite A ∧
+            (∀ (x_1 : A), p ^ 2 • x_1 = 0) ∧
+              Flow.Bounds p m ⇑P.L ∧
+                ∃ a,
+                  (∀ (z : A), ¬Flow.Allowed P p m (Flow.val p) a a p z) ∧
+                    ∀ i ≤ p - 1,
+                      ∀ (y : A),
+                        p • y = (P.L a ^ i) a →
+                          ∃ y', p • y' = (P.L a ^ i) a ∧ (P.L a ^ (p - 1 - i)) y' ≠ (P.L a ^ (p - 1 - i)) y
+@Flow.threshold : ∀ {p m : ℕ}, Nat.Prime p → 2 ≤ m → (Flow.Universal p m (Flow.val p) (Flow.val p) ↔ 3 * m ≤ p + 1)
+@Flow.flowEquiv : {A : Type u_1} →
+  [inst : AddCommGroup A] →
+    [Finite A] →
+      {p m n : ℕ} →
+        Nat.Prime p →
+          2 < p → 1 ≤ m → 3 * m ≤ p + 1 → (∀ (x : A), p ^ n • x = 0) → Flow.PreLieRings A p m ≃ Flow.Braces A p m
+@Flow.flowEquiv_spec : ∀ {A : Type u_1} [inst : AddCommGroup A] [inst_1 : Finite A] {p m n : ℕ} (hp : Nat.Prime p)
+  (h2 : 2 < p) (hm : 1 ≤ m) (h3 : 3 * m ≤ p + 1) (hA : ∀ (x : A), p ^ n • x = 0) (P : Flow.PreLieRings A p m),
+  have B := (Flow.flowEquiv hp h2 hm h3 hA) P;
+  (∀ (W : A → A) (V : A → A → A) (Ω : A → A),
+      Flow.Flexible (↑P) p m (Flow.val p) (Flow.val p) W V → Function.RightInverse Ω W → ↑B = Flow.law Ω V) ∧
+    ∀ (W : A → A) (V : A → A → A) (Ω : A → A),
+      Flow.Flexible (↑P) p m (Flow.val p) (Flow.val p) W V →
+        Function.RightInverse Ω W →
+          ∀ (C : Flow.IsBrace ↑B) (a b : A) (x y : ℕ → A),
+            (∀ (j : ℕ), 0 < j → Flow.AllowedLog (C.star a) p m a j (x j)) →
+              (∀ (j : ℕ), 0 < j → Flow.AllowedLog (C.star a) p m ((C.star a) b) j (y j)) →
+                ∀ N ≥ 2 * (m * n),
+                  ∑ i ∈ Finset.range N, x (i + 1) = Ω a ∧ ∑ i ∈ Finset.range N, y (i + 1) = ((↑P).L (Ω a)) b
+@Flow.flow_hom : ∀ {A : Type u_1} {A' : Type u_2} [inst : AddCommGroup A] [inst_1 : Finite A] [inst_2 : AddCommGroup A']
+  [inst_3 : Finite A'] {p m n n' : ℕ} (hp : Nat.Prime p) (h2 : 2 < p) (hm : 1 ≤ m) (h3 : 3 * m ≤ p + 1)
+  (hA : ∀ (x : A), p ^ n • x = 0) (hA' : ∀ (x : A'), p ^ n' • x = 0) (P : Flow.PreLieRings A p m)
+  (P' : Flow.PreLieRings A' p m) (f : A →+ A'),
+  (∀ (a b : A), f (((↑P).L a) b) = ((↑P').L (f a)) (f b)) ↔
+    ∀ (a b : A), f (↑((Flow.flowEquiv hp h2 hm h3 hA) P) a b) = ↑((Flow.flowEquiv hp h2 hm h3 hA') P') (f a) (f b)
+@Flow.small_rank : ∀ {A : Type u_1} [inst : AddCommGroup A] {p n r : ℕ},
+  Nat.Prime p →
+    2 < p →
+      Nat.card A = p ^ n →
+        Nat.card { x // p • x = 0 } = p ^ r →
+          3 * r + 1 ≤ p →
+            ∃ e,
+              ∀ (P : { P // Flow.LeftNil ⇑P.L }),
+                Flow.Bounds p (r + 1) ⇑(↑P).L ∧
+                  (∃ W V Ω,
+                      Flow.Flexible (↑P) p (r + 1) (Flow.val p) (Flow.val p) W V ∧
+                        Function.Bijective W ∧
+                          Function.LeftInverse Ω W ∧ Function.RightInverse Ω W ∧ ↑(e P) = Flow.law Ω V) ∧
+                    ∀ (W : A → A) (V : A → A → A) (Ω : A → A),
+                      Flow.Flexible (↑P) p (r + 1) (Flow.val p) (Flow.val p) W V →
+                        Function.RightInverse Ω W → ↑(e P) = Flow.law Ω V
+@Flow.classification : ∀ {p m : ℕ} {r t : ℕ → ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      2 ≤ m → (Flow.Universal p m r t ↔ (∀ (j : ℕ), 0 < j → r j = Flow.val p j ∧ t j = Flow.val p j) ∧ 3 * m ≤ p + 1)
+@Flow.index_rule : ∀ {p m : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      2 ≤ m →
+        2 * m ≤ p - 1 →
+          ∃ P,
+            (∀ (a b : ZMod (p ^ (p + 1)) × ZMod (p ^ (p + 1))), (P.L a) b = (0, ↑p * a.1 * b.2)) ∧
+              Flow.Bounds p m ⇑P.L ∧
+                (∃ W V, Flow.Flexible P p m (Flow.Test.idx p) (Flow.Test.idx p) W V ∧ Function.Bijective W) ∧
+                  ∀ (r : ℕ → ℕ) (W : ZMod (p ^ (p + 1)) × ZMod (p ^ (p + 1)) → ZMod (p ^ (p + 1)) × ZMod (p ^ (p + 1)))
+                    (V :
+                      ZMod (p ^ (p + 1)) × ZMod (p ^ (p + 1)) →
+                        ZMod (p ^ (p + 1)) × ZMod (p ^ (p + 1)) → ZMod (p ^ (p + 1)) × ZMod (p ^ (p + 1)))
+                    (Ω : ZMod (p ^ (p + 1)) × ZMod (p ^ (p + 1)) → ZMod (p ^ (p + 1)) × ZMod (p ^ (p + 1))),
+                    Flow.Flexible P p m r (Flow.Test.idx p) W V →
+                      Function.RightInverse Ω W →
+                        Flow.law Ω V (Flow.law Ω V (1, 0) (1, 0)) (0, 1) -
+                              Flow.law Ω V (1, 0) (Flow.law Ω V (1, 0) (0, 1)) =
+                            (0, 2 * ↑p ^ p) ∧
+                          (0, 2 * ↑p ^ p) ≠ 0
+@Flow.single_test : ∀ {p m : ℕ} {r t : ℕ → ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      2 ≤ m → 2 * m ≤ p - 1 → (Flow.PrimeTest p m r t ↔ ∀ (j : ℕ), 0 < j → r j = Flow.val p j ∧ t j = Flow.val p j)
+@Flow.prime_rigidity : ∀ {p m : ℕ} {r t : ℕ → ℕ},
+  Nat.Prime p → 5 ≤ p → 2 ≤ m → Flow.PrimeTest p m r t → ∀ (j : ℕ), 0 < j → r j = Flow.val p j ∧ t j = Flow.val p j
+@Flow.pseudobraces : ∀ {p : ℕ},
+  Nat.Prime p →
+    (∃ op, Flow.IsPseudobrace p 2 op ∧ ¬Flow.IsBrace op) ∧
+      ∀ (m : ℕ),
+        2 * m ≤ p - 1 →
+          p + 2 ≤ 3 * m →
+            ∃ A x P k W Ω V,
+              Flow.Bounds p m ⇑P.L ∧
+                Flow.Flexible P p m (Flow.val p) (Flow.val p) W V ∧
+                  Function.LeftInverse Ω W ∧
+                    Function.RightInverse Ω W ∧ Flow.IsPseudobrace p k (Flow.law Ω V) ∧ ¬Flow.IsBrace (Flow.law Ω V)
+@Flow.Defined.pseudobrace : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n k : ℕ} {P : Flow.Product A} {Ω : A → A}
+  (D : Flow.Defined P p m n),
+  Nat.card A = p ^ k →
+    Function.LeftInverse Ω D.W → Function.RightInverse Ω D.W → Flow.IsPseudobrace p k (Flow.law Ω D.V)
+@Flow.Pseudo.example_of_order_sq : ∀ {p : ℕ},
+  Nat.Prime p → Flow.IsPseudobrace p 2 (Flow.Pseudo.op p) ∧ ¬Flow.IsBrace (Flow.Pseudo.op p)
+@Flow.consecutive_failure : ∀ {p m : ℕ},
+  Nat.Prime p →
+    2 ≤ m →
+      2 * m ≤ p - 1 →
+        ∃ A x P,
+          Flow.Defined P p m (2 * p) ∧
+            ∃ d a,
+              Flow.Pullback p d ∧
+                (∀ (x_1 : Flow.Domain p A), ↑x_1 = 0 → d x_1 = 0) ∧
+                  ∀ (z : ℕ → ℤ) (v : A), ¬Flow.Literal P p m d z a a (2 * p) v
+@Flow.nilpotency : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m k : ℕ},
+  Nat.Prime p →
+    1 ≤ m →
+      Nat.card A = p ^ k →
+        Flow.Bounds p m ⇑P.L →
+          ∀ {W : A → A} {V : A → A → A} {Ω : A → A},
+            Flow.Conclusions P p m W V Ω →
+              ∀ (w : List A) (x : A),
+                w.length = k →
+                  (Flow.word (⇑P.L) w) x = 0 ∧ ∀ (B : Flow.IsBrace (Flow.law Ω V)), (Flow.word B.star w) x = 0
+@Flow.descent : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n : ℕ} {K : AddSubgroup A}
+  (D : Flow.Setup P p m n) (hr : 3 * m ≤ p + 1) (hK : Flow.Ideal P K) (h : Flow.Bounds p m ⇑hK.quotient.L),
+  have E := ⋯;
+  have f := QuotientAddGroup.mk' K;
+  (∀ (x : A), f (⋯.W x) = ⋯.W (f x)) ∧
+    (∀ (x y : A), f (⋯.V x y) = ⋯.V (f x) (f y)) ∧
+      (∀ (x : A), f (D.Ω x) = E.Ω (f x)) ∧
+        (∀ (x y : A), f (D.op x y) = E.op (f x) (f y)) ∧
+          ∀ (w : A × A), Prod.map (⇑f) (⇑f) (⋯.braidMap w) = ⋯.braidMap (Prod.map (⇑f) (⇑f) w)
+@Flow.standard_bounds : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m : ℕ},
+  1 ≤ m → Flow.Bounds p m ⇑P.L → ∀ (i : ℕ), Flow.Bounds p m ⇑⋯.quotient.L ∧ Flow.Bounds p m ⇑⋯.quotient.L
+@Flow.purity : ∀ {ι : Type u_1} {p i l : ℕ} {f : Flow.Poly ι} [LinearOrder ι] [Finite ι],
+  Flow.D f = Flow.Euler f → 1 ≤ i → Flow.Adm p i f → Flow.Hi l f → f ∈ Flow.LieAdm p i l
+@Flow.bounds_iff : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m : ℕ} {L : A → Module.End ℤ A},
+  1 ≤ m →
+    (Flow.Bounds p m L ↔
+      (∀ (w : List A) (x : A), w.length + 1 = m → ∃ y, p • y = (Flow.word L w) x) ∧
+        ∀ (w : List A) (x : A), w.length = m → p • x = 0 → (Flow.word L w) x = 0)
+@Flow.Defined.canonical : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A}
+  (D : Flow.Defined P p m n) {W : A → A} {V : A → A → A},
+  Flow.Flexible P p m (Flow.val p) (Flow.val p) W V ↔ W = D.W ∧ V = D.V
+@Flow.Defined.block : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A},
+  Flow.Defined P p m n →
+    ∀ (d : Flow.Domain p A → A) (a x : A) {s : ℕ}, 0 < s → ∃ y, Flow.Calc (P.L a) d (m * s - 1) s x y
+@Flow.Defined.consecutive : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A},
+  Flow.Defined P p m n → ∃ d, Flow.Pullback p d ∧ ∀ (z : ℕ → ℤ) (a x : A) (j : ℕ), ∃ v, Flow.Literal P p m d z a x j v
+@Flow.Domain.ambiguous : ∀ {p k : ℕ},
+  Nat.Prime p →
+    p + 1 ≤ 2 * (k + 2) →
+      ∀ i ≤ p - 1,
+        ∀ (y : Flow.Domain.A p k),
+          p • y = ((Flow.Domain.P p k).L (Flow.Domain.x p k) ^ i) (Flow.Domain.x p k) →
+            ∃ y',
+              p • y' = ((Flow.Domain.P p k).L (Flow.Domain.x p k) ^ i) (Flow.Domain.x p k) ∧
+                ((Flow.Domain.P p k).L (Flow.Domain.x p k) ^ (p - 1 - i)) y' ≠
+                  ((Flow.Domain.P p k).L (Flow.Domain.x p k) ^ (p - 1 - i)) y
+@Flow.System.product : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommGroup M] {p m n : ℕ} (S : Flow.System ι M p m n)
+  {u v : FreeMonoid ι} {s t : ℕ},
+  2 * (m * s) ≤ Flow.len u → 2 * (m * t) ≤ Flow.len v → S.divW (u * v) (s + t) = S.divW u s * S.divW v t
+@Flow.System.transfer : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommGroup M] {p m n : ℕ} {S : Flow.System ι M p m n}
+  {U V : Flow.EndZ M} {f g : Flow.Poly ι}, S.Eval 0 f U → S.Eval 0 g V → Flow.EqLow (2 * (m * n)) f g → U = V
+@Flow.System.Eval.cross : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommGroup M] {p m n : ℕ}
+  {S : Flow.System ι M p m n} {U V : Flow.EndZ M} {f g : Flow.Poly ι} {s : ℕ},
+  S.Eval (m * s) f U →
+    S.Eval (m * s) g V → ∃ T, S.Eval 0 ((↑p ^ s)⁻¹ • (f * g)) T ∧ ∀ (x y : M), p ^ s • y = V x → T x = U y
+@Flow.System.Eval.subst : ∀ {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [inst : AddCommGroup M] {p m n : ℕ}
+  {S : Flow.System ι M p m n} {i : ℕ} {U : Flow.EndZ M} {σ : κ → Flow.Poly ι} {E' : κ → Flow.EndZ M}
+  (h : ∀ (a : κ), S.Eval 1 (σ a) (E' a)) {F : Flow.Poly κ}, (S.derive σ E' h).Eval i F U → S.Eval i ((Flow.subst σ) F) U
+@Flow.Base.plus_log : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ} (B : Flow.Base M p m n) {T : Flow.EndZ M},
+  Flow.Small p m T → B.plusV (B.logV T) = T
+@Flow.Base.log_plus : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ} (B : Flow.Base M p m n) {T : Flow.EndZ M},
+  Flow.Small p m T → B.logV (B.plusV T) = T
+@Flow.Base.plus_eq_zero : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ} (B : Flow.Base M p m n)
+  {T : Flow.EndZ M}, Flow.Small p m T → ∀ (x : M), (B.plusV T) x = 0 ↔ T x = 0
+@Flow.Base.term_value : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ} (B : Flow.Base M p m n) {T : Flow.EndZ M}
+  (h : Flow.Small p m T) {d j : ℕ},
+  0 < d →
+    2 * (m * padicValNat p d) ≤ j →
+      ∀ {Y : Flow.EndZ M} {k : ℕ},
+        (B.sys1 T h).Eval k ((↑d)⁻¹ • Flow.X () ^ j) Y →
+          ∀ {x y : M} {i : ℕ},
+            i + m * padicValNat p d ≤ j →
+              p ^ padicValNat p d • y = (T ^ i) x → (d / p ^ padicValNat p d) • Y x = (T ^ (j - i)) y
+@Flow.Tree.Std.leading : ∀ {ι : Type u_1} [inst : LinearOrder ι] {t : Flow.Tree ι},
+  t.Std → ∃ f, t.poly = Flow.mon (FreeMonoid.ofList t.word) 1 + f ∧ Flow.Supp (Flow.Above t.word) f
+@Flow.std_bracket : ∀ {ι : Type u_1} [inst : LinearOrder ι] [Finite ι] (n : ℕ) (s t : Flow.Tree ι),
+  s.Std →
+    t.Std →
+      s.word < t.word → s.word.length + t.word.length = n → Flow.br s.poly t.poly ∈ Flow.StdSpan n (s.word ++ t.word)
+@Flow.bch_formal : ∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (N : ℕ),
+      ∃ r ∈ Flow.LieAdm p 1 2,
+        Flow.EqLow (N + 2) (Flow.logP (N + 1) (Flow.prodP (N + 1) Flow.x₀ Flow.y₀)) (Flow.x₀ + Flow.y₀ + r)
+@Flow.com_formal : ∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (N : ℕ),
+      ∃ r ∈ Flow.LieAdm p 2 3,
+        Flow.EqLow (N + 3) (Flow.logP (N + 2) (Flow.comP (N + 2) Flow.x₀ Flow.y₀)) (Flow.br Flow.x₀ Flow.y₀ + r)
+@Flow.System.sandwich : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommGroup M] {p m n : ℕ} {S : Flow.System ι M p m n}
+  {s : ℕ} {ψ : Flow.Poly ι} {Q : Flow.EndZ M},
+  S.Eval (m * s) ψ (p ^ s • Q) →
+    ∀ (w : List ι), m * (s + 1) ≤ w.length + 1 → S.Eval 0 ((↑p ^ s)⁻¹ • Flow.adw Flow.X w ψ) (Flow.adw S.L w Q)
+@Flow.Base.balance : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ},
+  Flow.Base M p m n → 3 * m ≤ p + 1 → ∀ {s : ℕ}, 1 ≤ s → m * (s + 1) + m * s ≤ (p - 1) * s + 2
+@Flow.Base.lie_value : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ},
+  Flow.Base M p m n →
+    ∀ {ι : Type u_2} {S : Flow.System ι M p m n} {f : Flow.Poly ι},
+      S.Fits →
+        ∀ {H : AddSubgroup (Flow.EndZ M)},
+          Flow.LieFamily p m H → (∀ (i : ι), S.L i ∈ H) → f ∈ Flow.LieAdm p 1 1 → ∃ U ∈ H, S.Eval 0 f U
+@Flow.Base.exp_closed : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ} (B : Flow.Base M p m n)
+  {H : AddSubgroup (Flow.EndZ M)},
+  Flow.Base.Allows p m ↑H →
+    Flow.LieFamily p m H → ∀ {U V : Flow.EndZ M}, U ∈ H → V ∈ H → ∃ W ∈ H, B.Exp U * B.Exp V = B.Exp W
+@Flow.Setup.W_inj : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A} (D : Flow.Setup P p m n),
+  Function.Injective ⋯.W
+@Flow.Setup.W_surj : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A} (D : Flow.Setup P p m n),
+  Function.Surjective ⋯.W
+@Flow.Setup.brace : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A} (D : Flow.Setup P p m n),
+  Flow.IsBrace D.op
+@Flow.GroupFamily.leading : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ} {Γ : Type u_2} [inst_1 : Group Γ]
+  (B : Flow.Base M p m n) {ρ : Γ →* Flow.EndZ M} (G : Flow.GroupFamily p m ρ) (k : ℕ),
+  1 ≤ k →
+    ∀ (w : FreeMonoid Γ),
+      Flow.len w = k →
+        ∃ c,
+          ∃ r ∈ Flow.LieAdm p k (k + 1), (Flow.GroupFamily.sys B G).Eval 0 (Flow.comb w - r) (Flow.GroupFamily.lg B ρ c)
+@Flow.GroupFamily.divided : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ} {Γ : Type u_2} [inst_1 : Group Γ]
+  (B : Flow.Base M p m n) {ρ : Γ →* Flow.EndZ M} (G : Flow.GroupFamily p m ρ),
+  (Flow.GroupFamily.sys B G).Fits ∨ n = 1 →
+    ∀ (d : ℕ) (w : FreeMonoid Γ) (s i : ℕ),
+      2 * (m * n) ≤ Flow.len w + d →
+        1 ≤ s →
+          1 ≤ i →
+            (p - 1) * s + i ≤ Flow.len w →
+              ∃ U ∈ Flow.GroupFamily.Span B ρ (i + 1), (Flow.GroupFamily.sys B G).Eval 0 ((↑p ^ s)⁻¹ • Flow.comb w) U
+@Flow.GroupFamily.absorb : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ} {Γ : Type u_2} [inst_1 : Group Γ]
+  (B : Flow.Base M p m n) {ρ : Γ →* Flow.EndZ M} (G : Flow.GroupFamily p m ρ),
+  (Flow.GroupFamily.sys B G).Fits ∨ n = 1 →
+    ∀ (d k : ℕ),
+      1 ≤ k →
+        2 * (m * n) ≤ k + d →
+          ∀ D ∈ Flow.GroupFamily.Span B ρ k, ∀ (g : Γ), ∃ h, Flow.GroupFamily.lg B ρ g + D = Flow.GroupFamily.lg B ρ h
+@Flow.GroupFamily.lg_add : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ} {Γ : Type u_2} [inst_1 : Group Γ]
+  (B : Flow.Base M p m n) {ρ : Γ →* Flow.EndZ M} (G : Flow.GroupFamily p m ρ),
+  (Flow.GroupFamily.sys B G).Fits ∨ n = 1 →
+    ∀ (g h : Γ), ∃ k, Flow.GroupFamily.lg B ρ k = Flow.GroupFamily.lg B ρ g + Flow.GroupFamily.lg B ρ h
+@Flow.GroupFamily.lg_br : ∀ {M : Type u_1} [inst : AddCommGroup M] {p m n : ℕ} {Γ : Type u_2} [inst_1 : Group Γ]
+  (B : Flow.Base M p m n) {ρ : Γ →* Flow.EndZ M} (G : Flow.GroupFamily p m ρ),
+  (Flow.GroupFamily.sys B G).Fits ∨ n = 1 →
+    ∀ (g h : Γ), ∃ k, Flow.GroupFamily.lg B ρ k = Flow.br (Flow.GroupFamily.lg B ρ g) (Flow.GroupFamily.lg B ρ h)
+@Flow.BraceSetup.recover : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A} {B : Flow.IsBrace op}
+  (D : Flow.BraceSetup B p m n), ⋯.op = op
+@Flow.Setup.recover : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A} (D : Flow.Setup P p m n)
+  [inst_1 : Finite A], ⋯.product = P
+@Flow.correspondence : {A : Type u_1} →
+  [inst : AddCommGroup A] →
+    {p m n : ℕ} → [Finite A] → Flow.Base A p m n → 3 * m ≤ p + 1 → Flow.PreLieRings A p m ≃ Flow.Braces A p m
+@Flow.bounds_of_nil : ∀ {A : Type u_1} [inst : AddCommGroup A] {p n r : ℕ} {L : A → Module.End ℤ A},
+  Nat.Prime p → Nat.card A = p ^ n → Nat.card { x // p • x = 0 } = p ^ r → Flow.LeftNil L → Flow.Bounds p (r + 1) L
+@Flow.brace_nil : ∀ {A : Type u_1} [inst : AddCommGroup A] {p n : ℕ} {op : A → A → A} (B : Flow.IsBrace op),
+  Nat.Prime p → Nat.card A = p ^ n → Flow.LeftNil B.star
+@Flow.Bounds.nil : ∀ {A : Type u_1} [inst : AddCommGroup A] {p n : ℕ} {L : A → Module.End ℤ A} {m : ℕ},
+  1 ≤ m → (∀ (x : A), p ^ n • x = 0) → Flow.Bounds p m L → Flow.LeftNil L
+@Flow.Obstruction.act_symm : ∀ {k : ℕ},
+  1 ≤ k →
+    ∀ (a b c : Flow.Obstruction.V),
+      Flow.Obstruction.act k (Flow.Obstruction.act k a b) c - Flow.Obstruction.act k a (Flow.Obstruction.act k b c) -
+          (Flow.Obstruction.act k (Flow.Obstruction.act k b a) c -
+            Flow.Obstruction.act k b (Flow.Obstruction.act k a c)) =
+        Flow.Obstruction.defect k a b c
+Flow.Obstruction.star_shift : ∀ (k r : ℕ) (g B : ℕ → ℚ) (n : ℕ),
+  Flow.Obstruction.star k (r + 1) (Flow.Obstruction.sh g) B n + Flow.Obstruction.star k r g (fun s => B (s + 1)) n -
+      Flow.Obstruction.sh (Flow.Obstruction.star k (r + 1) g B) n =
+    if n = 0 then g k * B 0 else 0
+@Flow.Obstruction.model : {p k : ℕ} →
+  Nat.Prime p → 1 ≤ k → k < p → p ≤ 3 * k + 4 → Flow.Model p (k + 2) 5 Flow.Obstruction.V
+@Flow.Obstruction.lat_step : ∀ {p k : ℕ},
+  Nat.Prime p →
+    ∀ (r : ℤ) {a b : Flow.Obstruction.V},
+      a ∈ Flow.Obstruction.Level p k (Flow.Obstruction.lat k 0) →
+        b ∈ Flow.Obstruction.Level p k (Flow.Obstruction.lat k r) →
+          ((Flow.Obstruction.μ k) a) b ∈ Flow.Obstruction.Level p k (Flow.Obstruction.lat k (r + 1))
+@Flow.Obstruction.tor_step : ∀ {p k : ℕ},
+  1 ≤ k →
+    p ≤ 3 * k + 4 →
+      Nat.Prime p →
+        ∀ {r : ℤ},
+          0 ≤ r →
+            r ≤ ↑k + 2 →
+              ∀ {a b : Flow.Obstruction.V},
+                a ∈ Flow.Obstruction.Level p k (Flow.Obstruction.lat k 0) →
+                  b ∈ Flow.Obstruction.Level p k (Flow.Obstruction.tor k r) →
+                    ((Flow.Obstruction.μ k) a) b ∈ Flow.Obstruction.Level p k (Flow.Obstruction.tor k (r + 1))
+@Flow.Obstruction.W_bij : ∀ {p k : ℕ} (hp : Nat.Prime p) (hk : 1 ≤ k) (h1 : 2 * k + 5 ≤ p) (h2 : p ≤ 3 * k + 4),
+  Function.Bijective ⋯.W
+@Flow.Obstruction.not_associative : ∀ {p k : ℕ} (hp : Nat.Prime p) (hk : 1 ≤ k) (h1 : 2 * k + 5 ≤ p)
+  (h2 : p ≤ 3 * k + 4) {Ω : (Flow.Obstruction.M hp hk h1 h2).Ring → (Flow.Obstruction.M hp hk h1 h2).Ring},
+  Function.RightInverse Ω ⋯.W →
+    ¬∀ (a b c : (Flow.Obstruction.M hp hk h1 h2).Ring),
+        Flow.law Ω ⋯.V (Flow.law Ω ⋯.V a b) c = Flow.law Ω ⋯.V a (Flow.law Ω ⋯.V b c)
+@Flow.Test.local_formulas : ∀ {p N h : ℕ} {b : Bool},
+  Nat.Prime p →
+    1 ≤ h →
+      ∀ {r t : ℕ → ℕ} {W : Flow.Test.A p N → Flow.Test.A p N} {V : Flow.Test.A p N → Flow.Test.A p N → Flow.Test.A p N},
+        Flow.Flexible (Flow.Test.prod p N h b) p 2 r t W V → W = Flow.Test.orbit b h r ∧ V = Flow.Test.action b h t
+@Flow.Test.orbit_bij : ∀ {p h : ℕ},
+  Nat.Prime p → 1 ≤ h → ∀ {r : ℕ → ℕ}, Flow.Fits r → ∀ (b : Bool) (N : ℕ), Function.Bijective (Flow.Test.orbit b h r)
+@Flow.Test.F_mul : ∀ {p N h : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      1 ≤ h →
+        ∀ (x y : Flow.Test.R p N),
+          Flow.Test.F h (Flow.val p) (x + y) = Flow.Test.F h (Flow.val p) x * Flow.Test.F h (Flow.val p) y
+@Flow.Test.index_defect : ∀ {p : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      ∀ {m : ℕ},
+        2 ≤ m →
+          ∀ {r : ℕ → ℕ} {W Ω : Flow.Test.A p (p + 1) → Flow.Test.A p (p + 1)}
+            {V : Flow.Test.A p (p + 1) → Flow.Test.A p (p + 1) → Flow.Test.A p (p + 1)},
+            Flow.Flexible (Flow.Test.prod p (p + 1) 1 false) p m r (Flow.Test.idx p) W V →
+              Function.RightInverse Ω W →
+                Flow.law Ω V (Flow.law Ω V (1, 0) (1, 0)) (0, 1) - Flow.law Ω V (1, 0) (Flow.law Ω V (1, 0) (0, 1)) =
+                    (0, 2 * ↑p ^ p) ∧
+                  Flow.law Ω V (Flow.law Ω V (1, 0) (1, 0)) (0, 1) ≠ Flow.law Ω V (1, 0) (Flow.law Ω V (1, 0) (0, 1))
+@Flow.Test.index_exists : ∀ {p : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      ∀ {m : ℕ},
+        2 ≤ m →
+          2 * m ≤ p - 1 →
+            ∃ W V,
+              Flow.Flexible (Flow.Test.prod p (p + 1) 1 false) p m (Flow.Test.idx p) (Flow.Test.idx p) W V ∧
+                Function.Bijective W
+@Flow.Setup.powers : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A} (D : Flow.Setup P p m n)
+  (a x : A) (k : ℕ), D.op (⋯.W (k • a)) x = (D.op (⋯.W a))^[k] x
+@Flow.Setup.same_order : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A}
+  (D : Flow.Setup P p m n) (x : A) (k : ℕ), (D.op x)^[k] 0 = 0 ↔ k • x = 0
+@Flow.Setup.socle : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A} (D : Flow.Setup P p m n)
+  (a : A), (∀ (x : A), (⋯.star a) x = 0) ↔ ∀ (x : A), (P.L a) x = 0
+@Flow.Setup.same_layers : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A}
+  (D : Flow.Setup P p m n) (i : ℕ) (x : A),
+  (∀ (w : List A), w.length = i → (Flow.word (⇑P.L) w) x = 0) ↔
+    ∀ (w : List A), w.length = i → (Flow.word ⋯.star w) x = 0
+@Flow.IsBrace.yang_baxter : ∀ {A : Type u_1} [inst : AddCommGroup A] {op : A → A → A} (B : Flow.IsBrace op),
+  Flow.Solution B.braidMap
+def Flow.LogGraph.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] →
+    {p m n : ℕ} → {op : A → A → A} → Flow.Base A p m n → Flow.IsBrace op → (A →+ Flow.EndZ A) → Prop :=
+fun {A} [AddCommGroup A] {p m n} {op} N B L => ∀ (a : A), ∃ x, ⋯.logV (Flow.aff ⋯ a (B.star a)) = Flow.aff ⋯ x (L x)
+def Flow.LogTerms.{u_1} : {A : Type u_1} → [inst : AddCommGroup A] → Flow.EndZ A → ℕ → ℕ → A → (ℕ → A) → Prop :=
+fun {A} [AddCommGroup A] T p m x z => ∀ (j : ℕ), 0 < j → Flow.AllowedLog T p m x j (z j)
+def Flow.InvertibleFlows : ℕ → ℕ → Prop :=
+fun p m =>
+  ∀ (A : Type) [inst : AddCommGroup A] [Finite A] (n : ℕ) (N : Flow.Base A p m n) (op : A → A → A)
+    (B : Flow.IsBrace op), Flow.Bounds p m B.star → ∃ P, Flow.Bounds p m ⇑P.L ∧ Flow.LogGraph N B P.L
+def Flow.Capacity.{u_2} : (A : Type u_2) → [AddCommGroup A] → ℕ → ℕ → ℕ → Prop :=
+fun A [AddCommGroup A] p m n =>
+  3 * m ≤ p + 1 ∨
+    2 ≤ m ∧
+      0 < n ∧
+        (∀ (x : A), p ^ (n - 1) • x = 0) ∧
+          (∀ (L : A → Flow.EndZ A),
+              Flow.Bounds p m L → ∀ (w : List A), w.length + 1 = m → ∀ (x : A), p • x = 0 → (Flow.word L w) x = 0) ∧
+            (3 * m ≤ p + 2 ∨
+              ∀ (L : A → Flow.EndZ A),
+                Flow.Bounds p m L → ∀ (w : List A), p ≤ w.length + m → ∀ (x : A), (Flow.word L w) x = 0)
+def Flow.RankTerms : ℕ → ℕ → Prop :=
+fun p r =>
+  ∀ (A : Type) [inst : AddCommGroup A] (n : ℕ),
+    Nat.card A = p ^ n →
+      Nat.card { x // p • x = 0 } = p ^ r →
+        ∀ (P : Flow.Product A), Flow.LeftNil ⇑P.L → ∃ W V, Flow.Flexible P p (r + 1) (Flow.val p) (Flow.val p) W V
+structure Flow.Samples.Root (p n ξ : ℕ) : Prop
+number of parameters: 3
+fields:
+  Flow.Samples.Root.pos : 0 < ξ
+  Flow.Samples.Root.top : ↑ξ ^ (p - 1) = 1
+  Flow.Samples.Root.nontrivial : ∀ (j : ℕ), 1 ≤ j → j < p - 1 → ↑ξ ^ j ≠ 1
+constructor:
+  Flow.Samples.Root.mk {p n ξ : ℕ} (pos : 0 < ξ) (top : ↑ξ ^ (p - 1) = 1)
+    (nontrivial : ∀ (j : ℕ), 1 ≤ j → j < p - 1 → ↑ξ ^ j ≠ 1) : Flow.Samples.Root p n ξ
+def Flow.Samples.avg.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → {op : A → A → A} → Flow.IsBrace op → ℕ → ℕ → ℕ → ℕ → A → A → A :=
+fun {A} [AddCommGroup A] {op} B p n u ξ a b =>
+  Flow.Samples.norm p n • (Flow.Samples.weight A p ξ) fun i => (B.star (Flow.Samples.points p u ξ i • a)) b
+def Flow.Samples.weight.{u_3} : (A : Type u_3) →
+  [inst : AddCommGroup A] → (p : ℕ) → ℕ → (Flow.Samples.Idx p → A) →+ A :=
+fun A [AddCommGroup A] p ξ => { toFun := fun f => ∑ i, ξ ^ (p - 1 - ↑i) • f i, map_zero' := ⋯, map_add' := ⋯ }
+def Flow.Samples.norm : ℕ → ℕ → ℤ :=
+fun p n => -∑ i ∈ Finset.range (n + 1), ↑p ^ i
+def Flow.Samples.points : (p : ℕ) → ℕ → ℕ → Flow.Samples.Idx p → ℕ :=
+fun p u ξ i => u * ξ ^ ↑i
+def Flow.BraceSetup.factor.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] →
+    {p m n : ℕ} →
+      {op : A → A → A} →
+        {B : Flow.IsBrace op} → Flow.BraceSetup B p m n → (i : ℕ) → ℕ → Flow.Product (A ⧸ Flow.torsion A p i) :=
+fun {A} [AddCommGroup A] {p m n} {op} {B} E i u => ⋯.quotient
+@Flow.Defined.all_terms : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n j : ℕ},
+  Flow.Defined P p m n →
+    ∀ (a x : A), 0 < j → ∃ z, (∀ (v : A), Flow.Allowed P p m (Flow.val p) a x j v ↔ v = z) ∧ (2 * (m * n) < j → z = 0)
+@Flow.log_term : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ},
+  Flow.Base (Flow.Space A p n) p m n →
+    ∀ {U : Flow.EndZ (Flow.Space A p n)} {T : Flow.EndZ A},
+      Flow.Small p m U →
+        (∀ (x : A), U (0, x) = (0, T x)) →
+          ∀ {w : Flow.Space A p n} {x : A}, U w = (0, x) → ∀ {j : ℕ}, 0 < j → ∃ z, Flow.AllowedLog T p m x j z
+@Flow.log_sum : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} (hB : Flow.Base (Flow.Space A p n) p m n)
+  {U : Flow.EndZ (Flow.Space A p n)} {T : Flow.EndZ A},
+  Flow.Small p m U →
+    (∀ (x : A), U (0, x) = (0, T x)) →
+      ∀ {w : Flow.Space A p n} {x : A},
+        U w = (0, x) →
+          ∀ {z : ℕ → A},
+            (∀ (j : ℕ), 0 < j → Flow.AllowedLog T p m x j (z j)) →
+              ∀ {N : ℕ}, 2 * (m * n) ≤ N → ∑ i ∈ Finset.range N, z (i + 1) = ((hB.logV U) w).2
+@Flow.log_series : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A} (N : Flow.Base A p m n)
+  (B : Flow.IsBrace op),
+  Flow.Bounds p m B.star →
+    ∀ (a x : A) {w : Flow.Space A p n},
+      (Flow.aff ⋯ a (B.star a)) w = (0, x) →
+        (∃ z, Flow.LogTerms (B.star a) p m x z) ∧
+          ∀ (z : ℕ → A),
+            Flow.LogTerms (B.star a) p m x z →
+              ∀ k ≥ 2 * (m * n), (⋯.logV (Flow.aff ⋯ a (B.star a))) w = (0, ∑ i ∈ Finset.range k, z (i + 1))
+@Flow.log_graph_iff : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A} (N : Flow.Base A p m n)
+  (B : Flow.IsBrace op),
+  Flow.Bounds p m B.star →
+    ∀ (L : A →+ Flow.EndZ A),
+      Flow.LogGraph N B L ↔
+        ∀ (a b : A) (x y : ℕ → A),
+          Flow.LogTerms (B.star a) p m a x →
+            Flow.LogTerms (B.star a) p m ((B.star a) b) y →
+              ∀ k ≥ 2 * (m * n), (L (∑ i ∈ Finset.range k, x (i + 1))) b = ∑ i ∈ Finset.range k, y (i + 1)
+@Flow.inverse_failure : ∀ {p m : ℕ},
+  Nat.Prime p →
+    2 * m ≤ p - 1 →
+      p + 2 ≤ 3 * m →
+        ∃ A x,
+          ∃ (_ : Finite A) (N : Flow.Base A p m 5),
+            ∃ op, ∃ (B : Flow.IsBrace op), Flow.Bounds p m B.star ∧ ∀ (L : A →+ Flow.EndZ A), ¬Flow.LogGraph N B L
+@Flow.inverse_threshold : ∀ {p m : ℕ}, Nat.Prime p → 2 ≤ m → 2 * m ≤ p - 1 → (Flow.InvertibleFlows p m ↔ 3 * m ≤ p + 1)
+@Flow.Obstruction.dual_fails : ∀ {p k : ℕ} (hp : Nat.Prime p) (hk : 1 ≤ k) (h1 : 2 * k + 5 ≤ p) (h2 : p ≤ 3 * k + 4)
+  (L : (Flow.Obstruction.M hp hk h1 h2).Ring →+ Flow.EndZ (Flow.Obstruction.M hp hk h1 h2).Ring), ¬Flow.LogGraph ⋯ ⋯ L
+@Flow.Short.closed : ∀ {M : Type u_1} [inst : AddCommGroup M] {ι : Type u_2} {p n : ℕ} {T : Flow.System ι M p p n},
+  (∀ (w : FreeMonoid ι), p ≤ Flow.len w → T.E w = 0) →
+    ∀ {H : AddSubgroup (Flow.EndZ M)},
+      (∀ X ∈ H, ∀ Y ∈ H, Flow.br X Y ∈ H) →
+        (∀ (i : ι), T.L i ∈ H) →
+          ∀ (a b : ι), ∃ W ∈ H, Flow.Short.exp p n (T.L a) * Flow.Short.exp p n (T.L b) = Flow.Short.exp p n W
+@Flow.Defined.short_bounds : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n : ℕ}
+  (D : Flow.Defined P p m n) [inst_1 : Finite A] (h : D.Stops), Flow.Bounds p m ⋯.star
+@Flow.Defined.lift_twice : ∀ {A : Type u_1} {B : Type u_2} [inst : AddCommGroup A] [inst_1 : AddCommGroup B] {p m n : ℕ}
+  {P : Flow.Product A} {Q : Flow.Product B} (D : Flow.Defined P p m n) (f : B →+ A),
+  Function.Surjective ⇑f →
+    (∀ (a b : B), f ((Q.L a) b) = (P.L (f a)) (f b)) →
+      (∀ (b : B), p ^ n • b = 0 → f b = 0) →
+        Flow.Defined Q p m (n + n) →
+          ∃ Ω, Function.LeftInverse Ω D.W ∧ Function.RightInverse Ω D.W ∧ Flow.IsBrace (Flow.law Ω D.V)
+@Flow.Defined.lift_free : ∀ {A : Type u_1} {B : Type u_2} [inst : AddCommGroup A] [inst_1 : AddCommGroup B] {p m n : ℕ}
+  {P : Flow.Product A} {Q : Flow.Product B} (D : Flow.Defined P p m n) (f : B →+ A),
+  Function.Surjective ⇑f →
+    (∀ (a b : B), f ((Q.L a) b) = (P.L (f a)) (f b)) →
+      (∀ (x : B), p • x = 0 → x = 0) →
+        (∀ (w : List B) (x : B), w.length + 1 = m → ∃ y, p • y = (Flow.word (⇑Q.L) w) x) →
+          ∃ Ω, Function.LeftInverse Ω D.W ∧ Function.RightInverse Ω D.W ∧ Flow.IsBrace (Flow.law Ω D.V)
+@Flow.Obstruction.no_lift : ∀ {p k : ℕ} (hp : Nat.Prime p) (hk : 1 ≤ k) (h1 : 2 * k + 5 ≤ p) (h2 : p ≤ 3 * k + 4)
+  {B : Type u_1} [inst : AddCommGroup B] (Q : Flow.Product B) (f : B →+ (Flow.Obstruction.M hp hk h1 h2).Ring),
+  Function.Surjective ⇑f →
+    (∀ (a b : B), f ((Q.L a) b) = ((Flow.Obstruction.P hp hk h1 h2).L (f a)) (f b)) →
+      (∀ (w : List B) (x : B), w.length + 1 = k + 2 → ∃ y, p • y = (Flow.word (⇑Q.L) w) x) →
+        (∀ (x : B), p • x = 0 → x = 0) → False
+@Flow.System.Room.sandwich : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommGroup M] {p m n : ℕ}
+  {S : Flow.System ι M p m n} {s : ℕ} {ψ : Flow.Poly ι} {Q : Flow.EndZ M},
+  S.Room →
+    2 * m ≤ p - 1 →
+      1 ≤ s →
+        S.Eval (m * s) ψ (p ^ s • Q) →
+          ∀ (w : List ι),
+            (p - 1) * s + 1 ≤ w.length + m * s → S.Eval 0 ((↑p ^ s)⁻¹ • Flow.adw Flow.X w ψ) (Flow.adw S.L w Q)
+@Flow.rank_hom : ∀ {p r n : ℕ} {A : Type u_1} [inst : AddCommGroup A] (hp : Nat.Prime p) (h2 : 2 < p)
+  (hA : Nat.card A = p ^ n) (hr : Nat.card { x // p • x = 0 } = p ^ r) (h3 : 3 * r + 1 ≤ p)
+  (P Q : { P // Flow.LeftNil ⇑P.L }) (f : A →+ A),
+  have e := Flow.rankCorrespondence hp h2 hA hr h3;
+  (∀ (a b : A), f (((↑P).L a) b) = ((↑Q).L (f a)) (f b)) ↔ ∀ (a b : A), f (↑(e P) a b) = ↑(e Q) (f a) (f b)
+@Flow.rank_domain : ∀ {p r : ℕ}, Nat.Prime p → 2 < p → (Flow.RankTerms p r ↔ 2 * r + 3 ≤ p)
+@Flow.Shift.no_term : ∀ {p k : ℕ},
+  Nat.Prime p →
+    p ≤ 2 * (k + 1) + 1 →
+      ∀ (z : Flow.Shift.V p k),
+        ¬Flow.Allowed (Flow.Shift.P p k) p (k + 2) (Flow.val p) (Flow.Shift.a p k) (Flow.Shift.a p k) p z
+@Flow.mixed_index : ∀ {p : ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      have P := Flow.Test.prod p (p + 1) 1 false;
+      Flow.Property3 P p ∧
+        ∃ W V Ω,
+          Flow.Flexible P p ((p - 1) / 4) (Flow.val p) (Flow.Test.idx p) W V ∧
+            Function.LeftInverse Ω W ∧
+              Function.RightInverse Ω W ∧
+                Flow.law Ω V (Flow.law Ω V (1, 0) (1, 0)) (0, 1) ≠ Flow.law Ω V (1, 0) (Flow.law Ω V (1, 0) (0, 1))
+@Flow.nested_cut : ∀ {p n : ℕ} {A : Type u_1} [inst : AddCommGroup A],
+  Nat.Prime p → ∀ (m : ℕ), 0 < n → Flow.val p p = 1 ∧ m * Flow.val p (Flow.val p p) = 0 ∧ ¬∃ x, p • x = Flow.pt A p n
+@Flow.move_root : ∀ {p m : ℕ} {A : Type u_1} [inst : AddCommGroup A] {T : Flow.EndZ A},
+  (∀ (x : A), p • x = 0 → (T ^ m) x = 0) →
+    ∀ {s i : ℕ}, m * s ≤ i → ∀ {b x y : A}, p ^ s • x = b → p ^ s • y = T b → (T ^ i) y = T ((T ^ i) x)
+@Flow.Samples.teich : ∀ {p n γ : ℕ},
+  Nat.Prime p → 0 < n → γ.Coprime p → orderOf ↑γ = p - 1 → Flow.Samples.Root p n (γ ^ p ^ (n - 1))
+@Flow.Samples.project : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n u ξ : ℕ} [Finite A] {op : A → A → A}
+  {B : Flow.IsBrace op} (E : Flow.BraceSetup B p m n),
+  Flow.Samples.Root p n ξ →
+    (∀ (x : A), u ^ (p - 1) • x = 0) → ∀ (a b : A), Flow.Samples.avg B p n u ξ a b = u • (E.product.L a) b
+@Flow.BraceSetup.factor_average : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n k ξ : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op} (E : Flow.BraceSetup B p m n),
+  Flow.Samples.Root p n ξ →
+    (∀ (x : A), p ^ (k * (p - 1)) • x = 0) →
+      ∀ (i : ℕ),
+        k ≤ i →
+          ∀ (a b : A),
+            have f := Flow.factorMap A p i;
+            have z := Flow.Samples.avg B p n (p ^ k) ξ a b;
+            ((E.factor i (p ^ k)).L (f a)) (f b) = f z ∧
+              (∃ w, p ^ k • w = z) ∧ ∀ (w : A), p ^ k • w = z → ((E.factor i 1).L (f a)) (f b) = f w
+@Flow.BraceSetup.factor_law : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op} (E : Flow.BraceSetup B p m n) (hr : 3 * m ≤ p + 1) (i u : ℕ),
+  ∃ W V Ω, Flow.Conclusions (E.factor i u) p m W V Ω ∧ Flow.law Ω V = ⋯.op
+@Flow.BraceSetup.factor_recovery : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op} (E : Flow.BraceSetup B p m n) (hr : 3 * m ≤ p + 1) (i : ℕ) (a b : A),
+  (Flow.factorMap A p i) (op a b) = ⋯.op ((Flow.factorMap A p i) a) ((Flow.factorMap A p i) b)
+@Flow.BraceSetup.scaled_recovery_iff : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n k : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op} (E : Flow.BraceSetup B p m n) (hr : 3 * m ≤ p + 1) (i : ℕ),
+  0 < k →
+    ((∀ (a b : A), (Flow.factorMap A p i) (op a b) = ⋯.op ((Flow.factorMap A p i) a) ((Flow.factorMap A p i) b)) ↔
+      ∀ (a b : A), p ^ i • (E.product.L a) b = 0)
+@Flow.factor_index : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n k : ℕ} {op : A → A → A} {B : Flow.IsBrace op}
+  (E : Flow.BraceSetup B p m n),
+  3 * m ≤ p + 1 →
+    ∀ (i : ℕ),
+      0 < k →
+        (∀ (x : A), p ^ (k * (p - 1)) • x = 0) →
+          have R := E.factor i (p ^ k);
+          ∀ (W : A ⧸ Flow.torsion A p i → A ⧸ Flow.torsion A p i)
+            (V : A ⧸ Flow.torsion A p i → A ⧸ Flow.torsion A p i → A ⧸ Flow.torsion A p i),
+            Flow.Flexible R p m (Flow.Test.idx p) (Flow.Test.idx p) W V ↔
+              Flow.Flexible R p m (Flow.val p) (Flow.val p) W V
+@Flow.factor_difference : ∀ {p : ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      ∃ A x,
+        ∃ (_ : Finite A),
+          ∃ op,
+            ∃ (B : Flow.IsBrace op) (E : Flow.BraceSetup B p ((p - 1) / 4) (2 * (p + 1))) (hr :
+              3 * ((p - 1) / 4) ≤ p + 1),
+              Nat.card A = p ^ (2 * (p + 1)) ∧
+                (∀ (a : A), p ^ (2 * (p - 1)) • a = 0) ∧
+                  ¬∀ (a b : A),
+                      (Flow.factorMap A p 8) (op a b) = ⋯.op ((Flow.factorMap A p 8) a) ((Flow.factorMap A p 8) b)
+@Flow.Obstruction.order_formula : ∀ {p k : ℕ} (hp : Nat.Prime p) (hk : 1 ≤ k) (h1 : 2 * k + 5 ≤ p) (h2 : p ≤ 3 * k + 4),
+  Nat.card (Flow.Obstruction.M hp hk h1 h2).Ring = p ^ ∑ i, ∑ j, Flow.Obstruction.width k i ↑j
+Flow.Obstruction.order_seven : Nat.card (Flow.Obstruction.M ⋯ ⋯ ⋯ ⋯).Ring = 7 ^ 53
+@Flow.Mixed.move_failure : ∀ {p : ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      Flow.Property3 (Flow.Mixed.prod p) p ∧
+        (p - 1) / 4 * Flow.val p 1 = 0 ∧
+          ∃ d x y,
+            Flow.Pullback p d ∧
+              (∀ (t : Flow.Domain p (Flow.Mixed.B p)), ↑t = 0 → d t = 0) ∧
+                ↑x ≠ 0 ∧ ↑y ≠ 0 ∧ ((Flow.Mixed.prod p).L (0, 1)) ↑x = ↑y ∧ ((Flow.Mixed.prod p).L (0, 1)) (d x) ≠ d y
+@Flow.Defined.fixed_zero : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n : ℕ},
+  Flow.Defined P p m n → ∀ {a y : A}, y = (P.L a) y → y = 0
+def Flow.translation.{u_1} : {A : Type u_1} →
+  [inst : AddCommGroup A] → {p m n : ℕ} → Flow.Base A p m n → {op : A → A → A} → Flow.IsBrace op → A → A :=
+fun {A} [AddCommGroup A] {p m n} N {op} B a => ((⋯.logV (Flow.aff ⋯ a (B.star a))) (Flow.pt A p n)).2
+@Flow.inverse_permutation : ∀ {p m : ℕ},
+  Nat.Prime p →
+    2 * m ≤ p - 1 →
+      p + 2 ≤ 3 * m →
+        ∃ A x,
+          ∃ (_ : Finite A) (N : Flow.Base A p m 5),
+            ∃ op,
+              ∃ (B : Flow.IsBrace op),
+                Flow.Bounds p m B.star ∧
+                  Function.Bijective (Flow.translation N B) ∧ ∀ (L : A →+ Flow.EndZ A), ¬Flow.LogGraph N B L
+@Flow.Obstruction.log_permutation : ∀ {p k : ℕ} (hp : Nat.Prime p) (hk : 1 ≤ k) (h1 : 2 * k + 5 ≤ p)
+  (h2 : p ≤ 3 * k + 4),
+  have D := ⋯;
+  have h := ⋯;
+  Function.Bijective (Flow.translation ⋯ ⋯)
+@Flow.Obstruction.log_param : ∀ {p k : ℕ} (hp : Nat.Prime p) (hk : 1 ≤ k) (h1 : 2 * k + 5 ≤ p) (h2 : p ≤ 3 * k + 4)
+  {a : Flow.Obstruction.V},
+  a ∈ (Flow.Obstruction.M hp hk h1 h2).Λ →
+    have D := ⋯;
+    have h := ⋯;
+    let O := D.shortOrbit h;
+    let R := Flow.Obstruction.M hp hk h1 h2;
+    Flow.translation ⋯ ⋯ (O.W (R.cls a)) = R.cls a - R.cls (Flow.Obstruction.tail p k a)
+def Flow.NormalizedFactor : {A : Type} → [inst : AddCommGroup A] → Flow.Product A → ℕ → ℕ → ℕ → Prop :=
+fun {A} [AddCommGroup A] P p m c =>
+  ∃ C x op,
+    ∃ (B : Flow.IsBrace op),
+      ∃ n k,
+        ∃ (E : Flow.BraceSetup B p m n),
+          ∃ f,
+            1 ≤ k ∧
+              1 ≤ n ∧
+                Nat.card C = p ^ n ∧
+                  (∀ (x_1 : C), p ^ (k * (p - 1)) • x_1 = 0) ∧
+                    Function.Surjective ⇑f ∧
+                      (∀ (x_1 : C), f x_1 = 0 ↔ p ^ (c * k) • x_1 = 0) ∧
+                        ∀ (a b : C), f ((E.product.L a) b) = (P.L (f a)) (f b)
+def Flow.FactorUniversal : ℕ → ℕ → ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop :=
+fun p m c r t =>
+  ∀ (A : Type) [inst : AddCommGroup A] [Finite A] (P : Flow.Product A),
+    Flow.NormalizedFactor P p m c →
+      ∃ W V Ω,
+        Flow.Flexible P p m r t W V ∧
+          Function.RightInverse Ω W ∧
+            ∀ (a b z : A), Flow.law Ω V (Flow.law Ω V a b) z = Flow.law Ω V a (Flow.law Ω V b z)
+@Flow.Samples.root_exists : ∀ {p n : ℕ}, Nat.Prime p → 1 ≤ n → ∃ ξ, Flow.Samples.Root p n ξ
+@Flow.BraceSetup.star_torsion : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op},
+  Flow.BraceSetup B p m n →
+    3 * m ≤ p + 1 → ∀ (i j : ℕ), i ≤ j → ∀ (a b : A), p ^ j • b = 0 → p ^ (j - i) • (B.star (p ^ i • a)) b = 0
+@Flow.BraceSetup.star_multiple : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op},
+  Flow.BraceSetup B p m n → 3 * m ≤ p + 1 → ∀ (i : ℕ) (a b : A), ∃ w, p ^ i • w = (B.star (p ^ i • a)) b
+@Flow.BraceSetup.summand_roots : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op},
+  Flow.BraceSetup B p m n →
+    3 * m ≤ p + 1 →
+      ∀ (k ξ : ℕ) (a b : A),
+        ∃ w, ∀ (i : Flow.Samples.Idx p), p ^ k • w i = (B.star (Flow.Samples.points p (p ^ k) ξ i • a)) b
+@Flow.BraceSetup.pulled_average : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n k ξ : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op} (E : Flow.BraceSetup B p m n),
+  Flow.Samples.Root p n ξ →
+    (∀ (x : A), p ^ (k * (p - 1)) • x = 0) →
+      ∀ (d : ℕ),
+        k ≤ d →
+          ∀ (a b : A) (w : Flow.Samples.Idx p → A),
+            (∀ (i : Flow.Samples.Idx p), p ^ k • w i = (B.star (Flow.Samples.points p (p ^ k) ξ i • a)) b) →
+              have f := Flow.factorMap A p d;
+              ((E.factor d 1).L (f a)) (f b) = f (Flow.Samples.norm p n • (Flow.Samples.weight A p ξ) w)
+@Flow.BraceSetup.raw_pulls : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n ξ k : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op} (E : Flow.BraceSetup B p m n),
+  Flow.Samples.Root p n ξ →
+    (∀ (x : A), p ^ (k * (p - 1)) • x = 0) →
+      ∀ (d : ℕ),
+        k ≤ d →
+          ∀ (a b : A) (w : Flow.Samples.Idx p → A),
+            (∀ (i : Flow.Samples.Idx p), p ^ k • w i = (B.star (Flow.Samples.points p (p ^ k) ξ i • a)) b) →
+              have f := Flow.factorMap A p d;
+              ((E.factor d (p - 1)).L (f a)) (f b) = f ((Flow.Samples.weight A p ξ) w)
+@Flow.normalized_index : ∀ {p d : ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      d = 4 ∨ d = 8 →
+        let N := p + 1 + d;
+        have m := (p - 1) / 4;
+        have P := Flow.Test.prod p (p + 1) 1 false;
+        have f := Flow.Test.reducePair p (p + 1) d;
+        ∃ op,
+          ∃ (B : Flow.IsBrace op) (_ : Flow.BraceSetup B p m (2 * N)),
+            Nat.card (Flow.Test.A p N) = p ^ (2 * N) ∧
+              (∀ (a : Flow.Test.A p N), p ^ (2 * (p - 1)) • a = 0) ∧
+                Function.Surjective ⇑f ∧
+                  (∀ (x : Flow.Test.A p (p + 1 + d)), f x = 0 ↔ p ^ d • x = 0) ∧
+                    (∀ (ξ : ℕ),
+                        Flow.Samples.Root p (2 * N) ξ →
+                          ∀ (a b : Flow.Test.A p N),
+                            (∃ w,
+                                ∀ (i : Flow.Samples.Idx p),
+                                  p ^ 2 • w i = (B.star (Flow.Samples.points p (p ^ 2) ξ i • a)) b) ∧
+                              ∀ (w : Flow.Samples.Idx p → Flow.Test.A p N),
+                                (∀ (i : Flow.Samples.Idx p),
+                                    p ^ 2 • w i = (B.star (Flow.Samples.points p (p ^ 2) ξ i • a)) b) →
+                                  f (Flow.Samples.norm p (2 * N) • (Flow.Samples.weight (Flow.Test.A p N) p ξ) w) =
+                                    (P.L (f a)) (f b)) ∧
+                      Flow.Property3 P p ∧
+                        (∃ W V, Flow.Flexible P p m (Flow.Test.idx p) (Flow.Test.idx p) W V ∧ Function.Bijective W) ∧
+                          ∀ (r : ℕ → ℕ) (W : Flow.Test.A p (p + 1) → Flow.Test.A p (p + 1))
+                            (V : Flow.Test.A p (p + 1) → Flow.Test.A p (p + 1) → Flow.Test.A p (p + 1))
+                            (Ω : Flow.Test.A p (p + 1) → Flow.Test.A p (p + 1)),
+                            Flow.Flexible P p m r (Flow.Test.idx p) W V →
+                              Function.RightInverse Ω W →
+                                Flow.law Ω V (Flow.law Ω V (1, 0) (1, 0)) (0, 1) ≠
+                                  Flow.law Ω V (1, 0) (Flow.law Ω V (1, 0) (0, 1))
+@Flow.NormalizedFactor.bounds : ∀ {p m c : ℕ} {A : Type} [inst : AddCommGroup A] {P : Flow.Product A},
+  Flow.NormalizedFactor P p m c → (∃ n, ∀ (a : A), p ^ n • a = 0) ∧ Flow.Bounds p m ⇑P.L
+@Flow.test_as_factor : ∀ {p c : ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      c = 2 ∨ c = 4 →
+        ∀ {N h : ℕ}, 1 ≤ N → 1 ≤ h → ∀ (b : Bool), Flow.NormalizedFactor (Flow.Test.prod p N h b) p ((p - 1) / 4) c
+@Flow.factor_rigidity : ∀ {p c : ℕ} {r t : ℕ → ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      c = 2 ∨ c = 4 →
+        (Flow.FactorUniversal p ((p - 1) / 4) c r t ↔ ∀ (j : ℕ), 0 < j → r j = Flow.val p j ∧ t j = Flow.val p j)
+@Flow.Defined.lifted_lie : ∀ {A : Type u_1} {B : Type u_2} [inst : AddCommGroup A] [inst_1 : AddCommGroup B] {p m n : ℕ}
+  {P : Flow.Product A} {Q : Flow.Product B} (D : Flow.Defined P p m n),
+  Flow.Defined Q p m (n + n) →
+    ∀ (f : B →+ A),
+      Function.Surjective ⇑f →
+        (∀ (a b : B), f ((Q.L a) b) = (P.L (f a)) (f b)) →
+          (∀ (b : B), p ^ n • b = 0 → f b = 0) →
+            ∀ {g : Flow.Poly A}, g ∈ Flow.LieAdm p 1 1 → ∃ U ∈ D.Λ.range, D.S.Eval 0 g U
+@Flow.Obstruction.short_agrees : ∀ {p k : ℕ} (hp : Nat.Prime p) (hk : 1 ≤ k) (h1 : 2 * k + 5 ≤ p) (h2 : p ≤ 3 * k + 4)
+  {a : Flow.Obstruction.V},
+  a ∈ (Flow.Obstruction.M hp hk h1 h2).Λ →
+    a Flow.Obstruction.Ix.x 0 = 0 ∨ a Flow.Obstruction.Ix.y 0 = 0 →
+      ⋯.shortH ((Flow.Obstruction.M hp hk h1 h2).cls a) = ⋯.H ((Flow.Obstruction.M hp hk h1 h2).cls a)
+@Flow.Obstruction.stop : ∀ {p k : ℕ} (hp : Nat.Prime p) (hk : 1 ≤ k) (h1 : 2 * k + 5 ≤ p) (h2 : p ≤ 3 * k + 4), ⋯.Stops
+@Flow.Samples.linear_part : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {P : Flow.Product A} {I : Type u_2}
+  {t : I → ℕ} {f : I → A} [Finite I] [Finite A] (E : Flow.Setup P p m n) {u : ℕ},
+  (∀ (i : I), u ∣ t i) →
+    (∀ (x : A), u ^ (p - 1) • x = 0) →
+      f ∈ Flow.Samples.span A t 1 → ∀ (b : A), (fun i => (⋯.star (f i)) b - (P.L (f i)) b) ∈ Flow.Samples.span A t 2
+@Flow.bounds_and_kill : ∀ {A : Type u_1} [inst : AddCommGroup A] {p n r : ℕ} {L : A → Module.End ℤ A},
+  Nat.Prime p →
+    Nat.card A = p ^ n →
+      Nat.card { x // p • x = 0 } = p ^ r →
+        Flow.LeftNil L →
+          Flow.Bounds p (r + 1) L ∧ ∀ (w : List A), w.length = r → ∀ (x : A), p • x = 0 → (Flow.word L w) x = 0
+@Flow.rank_capacity : ∀ {A : Type u_1} [inst : AddCommGroup A] {p n r : ℕ},
+  Nat.Prime p →
+    Nat.card A = p ^ n → Nat.card { x // p • x = 0 } = p ^ r → 3 * r + 1 ≤ p → Flow.Capacity A p (r + 1) (n + 1)
+structure Flow.LogInput.{u_1} {A : Type u_1} [AddCommGroup A] {op : A → A → A} (B : Flow.IsBrace op) (p m n : ℕ) : Prop
+number of parameters: 7
+parents:
+  Flow.LogInput.toBase : Flow.Base A p m n
+fields:
+  Flow.Base.prime : Nat.Prime p
+  Flow.Base.pos : 1 ≤ m
+  Flow.Base.two : 2 * m ≤ p - 1
+  Flow.Base.exponent : ∀ (x : A), p ^ n • x = 0
+  Flow.LogInput.finite : Finite A
+  Flow.LogInput.bounds : Flow.Bounds p m B.star
+constructor:
+  Flow.LogInput.mk.{u_1} {A : Type u_1} [AddCommGroup A] {op : A → A → A} {B : Flow.IsBrace op} {p m n : ℕ}
+    (toBase : Flow.Base A p m n) (finite : Finite A) (bounds : Flow.Bounds p m B.star) : Flow.LogInput B p m n
+field notation resolution order:
+  Flow.LogInput, Flow.Base
+def Flow.pairs.{u_2} : (A : Type u_2) → [inst : AddCommGroup A] → ℕ → AddSubgroup (A × A) :=
+fun A [AddCommGroup A] u => { carrier := {v | ∃ t, u • t = v.2 - v.1}, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+@Flow.Defined.elementary : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n : ℕ}
+  (D : Flow.Defined P p m n), (∀ (a : A), p • a = 0) → Function.Bijective D.W
+@Flow.Pairs.bounds : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m : ℕ},
+  1 ≤ m → Flow.Bounds p m ⇑P.L → ∀ (u : ℕ), Flow.Bounds p m ⇑(Flow.Pairs.product P u).L
+@Flow.Defined.improve : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n : ℕ}
+  (D : Flow.Defined P p m n) {u : ℕ} (a b : A), (∃ t, u • t = b - D.W a) → ∃ x t, (u * p) • t = b - D.W x
+@Flow.orbit_bijective : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n : ℕ},
+  Flow.Defined P p m n →
+    ∀ {W : A → A} {V : A → A → A},
+      Flow.Flexible P p m (Flow.val p) (Flow.val p) W V →
+        Function.Bijective W ∧ ∀ (s : ℕ) (a b : A), (∃ t, p ^ s • t = W b - W a) ↔ ∃ t, p ^ s • t = b - a
+@Flow.orbit_pseudo : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n : ℕ},
+  Flow.Defined P p m n →
+    ∀ {k : ℕ},
+      Nat.card A = p ^ k →
+        ∀ {W : A → A} {V : A → A → A},
+          Flow.Flexible P p m (Flow.val p) (Flow.val p) W V →
+            ∃ Ω, Function.LeftInverse Ω W ∧ Function.RightInverse Ω W ∧ Flow.IsPseudobrace p k (Flow.law Ω V)
+@Flow.LogInput.power : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A} {B : Flow.IsBrace op}
+  (D : Flow.LogInput B p m n) (g : Flow.Circ B) (s : ℕ), (∃ y, p ^ s • y = g) → ∃ k, D.ρ g = D.ρ k ^ p ^ s
+@Flow.LogInput.delta : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A} {B : Flow.IsBrace op}
+  (D : Flow.LogInput B p m n) {s : ℕ} {a b : A}, (∃ t, p ^ s • t = b - a) → ∃ U, D.layer 1 U ∧ D.T b - D.T a = p ^ s • U
+@Flow.LogInput.delta_word : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n s : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op} (D : Flow.LogInput B p m n) (w : List ↥(Flow.pairs A (p ^ s))) (x : ↥(Flow.pairs A (p ^ s))),
+  ∃ U,
+    D.layer (w.length + 1) U ∧
+      D.affWord (List.map (⇑(Flow.Pairs.Right A (p ^ s))) w) ((Flow.Pairs.Right A (p ^ s)) x) -
+          D.affWord (List.map (⇑(Flow.Pairs.Left A (p ^ s))) w) ((Flow.Pairs.Left A (p ^ s)) x) =
+        p ^ s • U
+@Flow.LogInput.paired_bounds : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op} (D : Flow.LogInput B p m n) (s : ℕ), Flow.Bounds p m ⋯.star
+@Flow.LogInput.elementary : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m : ℕ} {op : A → A → A} {B : Flow.IsBrace op}
+  (E : Flow.LogInput B p m 1), Function.Injective E.Log
+@Flow.LogInput.isometry : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A} {B : Flow.IsBrace op}
+  (D : Flow.LogInput B p m n) (s : ℕ) (a b : A), (∃ t, p ^ s • t = D.Log b - D.Log a) ↔ ∃ t, p ^ s • t = b - a
+@Flow.translation_bijective : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A} [Finite A]
+  (N : Flow.Base A p m n) (B : Flow.IsBrace op),
+  Flow.Bounds p m B.star →
+    Function.Bijective (Flow.translation N B) ∧
+      ∀ (s : ℕ) (a b : A), (∃ t, p ^ s • t = Flow.translation N B b - Flow.translation N B a) ↔ ∃ t, p ^ s • t = b - a
+@Flow.Defined.isometry : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n : ℕ}
+  (D : Flow.Defined P p m n) (s : ℕ) (a b : A), (∃ t, p ^ s • t = D.W b - D.W a) ↔ ∃ t, p ^ s • t = b - a
+@Flow.Defined.map_orbit : ∀ {A : Type u_1} [inst : AddCommGroup A] {P : Flow.Product A} {p m n : ℕ}
+  (D : Flow.Defined P p m n) {A' : Type u_2} [inst_1 : AddCommGroup A'] {P' : Flow.Product A'}
+  (D' : Flow.Defined P' p m n) {f : A →+ A'},
+  (∀ (a b : A), f ((P.L a) b) = (P'.L (f a)) (f b)) → ∀ (a : A), f (D.W a) = D'.W (f a)
+@Flow.Pairs.change_word : ∀ {A : Type u_1} [inst : AddCommGroup A] {p u : ℕ} (P : Flow.Product A)
+  (w : List ↥(Flow.pairs A u)) (a : ↥(Flow.pairs A u)) (F : Flow.EndZ A),
+  (∀ (v : List A) (y : A), v.length = w.length → ∃ b, p • b = F ((Flow.word (⇑P.L) v) y)) →
+    ∃ c,
+      u • p • c =
+        F ((Flow.word (⇑P.L) (List.map (⇑(Flow.Pairs.Right A u)) w)) ((Flow.Pairs.Right A u) a)) -
+          F ((Flow.word (⇑P.L) (List.map (⇑(Flow.Pairs.Left A u)) w)) ((Flow.Pairs.Left A u) a))
+@Flow.LogInput.compatible : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n s : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op},
+  Flow.LogInput B p m n →
+    ∀ {a b x y : A}, (∃ t, p ^ s • t = b - a) → (∃ t, p ^ s • t = y - x) → ∃ t, p ^ s • t = op b y - op a x
+@Flow.LogInput.natural : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A} {B : Flow.IsBrace op}
+  (D : Flow.LogInput B p m n) {A' : Type u_2} [inst_1 : AddCommGroup A'] {op' : A' → A' → A'} {B' : Flow.IsBrace op'}
+  {n' : ℕ} (D' : Flow.LogInput B' p m n'),
+  n' ≤ n → ∀ {f : A →+ A'}, (∀ (a b : A), f (op a b) = op' (f a) (f b)) → ∀ (a : A), f (D.Log a) = D'.Log (f a)
+@Flow.LogInput.quotient : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A} {B : Flow.IsBrace op}
+  (D : Flow.LogInput B p m n), Flow.LogInput ⋯ p m 1
+@Flow.LogInput.scaled_power : ∀ {A : Type u_1} [inst : AddCommGroup A] {p m n : ℕ} {op : A → A → A}
+  {B : Flow.IsBrace op} (D : Flow.LogInput B p m n) (a : A) (q : ℕ), ∃ U, D.layer 1 U ∧ D.ρ a ^ q - 1 = q • U
+def Flow.RealizesRank.{u_2} : (A : Type u_2) → [AddCommGroup A] → ℕ → ℕ → Prop :=
+fun A [AddCommGroup A] p r =>
+  ∃ e,
+    (∀ (P : { P // Flow.LeftNil ⇑P.L }),
+        Flow.Bounds p (r + 1) ⇑(↑P).L ∧
+          (∃ W V Ω,
+              Flow.Flexible (↑P) p (r + 1) (Flow.val p) (Flow.val p) W V ∧
+                Function.Bijective W ∧ Function.LeftInverse Ω W ∧ Function.RightInverse Ω W ∧ ↑(e P) = Flow.law Ω V) ∧
+            ∀ (W : A → A) (V : A → A → A) (Ω : A → A),
+              Flow.Flexible (↑P) p (r + 1) (Flow.val p) (Flow.val p) W V →
+                Function.RightInverse Ω W → ↑(e P) = Flow.law Ω V) ∧
+      ∀ (P Q : { P // Flow.LeftNil ⇑P.L }) (f : A →+ A),
+        (∀ (a b : A), f (((↑P).L a) b) = ((↑Q).L (f a)) (f b)) ↔ ∀ (a b : A), f (↑(e P) a b) = ↑(e Q) (f a) (f b)
+def Flow.System.Ends.{u_1, u_2} : {ι : Type u_1} →
+  {M : Type u_2} → [inst : AddCommGroup M] → {p m n : ℕ} → Flow.System ι M p m n → Prop :=
+fun {ι} {M} [AddCommGroup M] {p m n} S =>
+  S.Early ∧ ∀ (v : FreeMonoid ι), p + 1 ≤ Flow.len v + m → ∀ (x : M), (S.E v) x = 0
+def Flow.System.Fits.{u_1, u_2} : {ι : Type u_1} →
+  {M : Type u_2} → [inst : AddCommGroup M] → {p m n : ℕ} → Flow.System ι M p m n → Prop :=
+fun {ι} {M} [AddCommGroup M] {p m n} S => S.Room ∨ S.Ends
+@Flow.System.Ends.divided : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommGroup M] {p m n : ℕ}
+  {S : Flow.System ι M p m n} {s : ℕ},
+  S.Ends →
+    2 * m ≤ p - 1 → 1 ≤ s → ∀ {w : FreeMonoid ι}, (p - 1) * s + 1 ≤ Flow.len w → S.Eval 0 ((↑p ^ s)⁻¹ • Flow.comb w) 0
+@Flow.size_capacity : ∀ {A : Type u_1} [inst : AddCommGroup A] {p n r : ℕ},
+  Nat.Prime p →
+    Nat.card A = p ^ n →
+      Nat.card { x // p • x = 0 } = p ^ r → 2 * r + 3 ≤ p → n + r + 1 ≤ p → Flow.Capacity A p (r + 1) (n + 1)
+@Flow.rank_size : ∀ {A : Type u_1} [inst : AddCommGroup A] {p n r : ℕ},
+  Nat.Prime p →
+    Nat.card A = p ^ n →
+      Nat.card { x // p • x = 0 } = p ^ r → 2 * r + 3 ≤ p → 3 * r + 1 ≤ p ∨ n + r + 1 ≤ p → Flow.RealizesRank A p r
+@Flow.rank_two_extra : ∀ {p r : ℕ},
+  Nat.Prime p →
+    2 < p →
+      ((∀ (A : Type) [inst : AddCommGroup A] (n : ℕ),
+          Nat.card A = p ^ n → Nat.card { x // p • x = 0 } = p ^ r → n ≤ r + 2 → Flow.RealizesRank A p r) ↔
+        2 * r + 3 ≤ p)
+@Flow.Mixed.presentation : ∀ {p c : ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      c = 2 ∨ c = 4 →
+        have k := 2 * p;
+        have d := c * k;
+        have N := 1 + d + (2 * p + d);
+        ∃ op,
+          ∃ (S : Flow.IsBrace op) (E : Flow.BraceSetup S p ((p - 1) / 4) N),
+            Nat.card (Flow.Mixed.Cover p d) = p ^ N ∧
+              (∀ (x : Flow.Mixed.Cover p d), p ^ (k * (p - 1)) • x = 0) ∧
+                Function.Surjective ⇑(Flow.Mixed.reduce p d) ∧
+                  (∀ (x : Flow.Mixed.Cover p d), (Flow.Mixed.reduce p d) x = 0 ↔ p ^ d • x = 0) ∧
+                    ∀ (a b : Flow.Mixed.Cover p d),
+                      (Flow.Mixed.reduce p d) ((E.product.L a) b) =
+                        ((Flow.Mixed.prod p).L ((Flow.Mixed.reduce p d) a)) ((Flow.Mixed.reduce p d) b)
+@Flow.Mixed.factor_failure : ∀ {p c : ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      c = 2 ∨ c = 4 →
+        Flow.NormalizedFactor (Flow.Mixed.prod p) p ((p - 1) / 4) c ∧
+          ∃ d,
+            Flow.Pullback p d ∧
+              (∀ (x : Flow.Domain p (Flow.Mixed.B p)), ↑x = 0 → d x = 0) ∧
+                (∀ (a : Flow.Mixed.B p), Flow.Calc 0 d 0 (2 * p) (p ^ (2 * p) • a) 0) ∧
+                  (∀ (z : ℕ → ℤ) (v : Flow.Mixed.B p),
+                      ¬Flow.Literal (Flow.Mixed.prod p) p ((p - 1) / 4) d z (0, 1) (0, 1) (2 * p) v) ∧
+                    ∃ y,
+                      p ^ Flow.val p (2 * p) • y =
+                          ((Flow.Mixed.prod p).L (0, 1) ^ ((p - 1) / 4 * Flow.val p (2 * p) - 1)) (0, 1) ∧
+                        ((Flow.Mixed.prod p).L (0, 1) ^ (2 * p - (p - 1) / 4 * Flow.val p (2 * p))) y ≠ 0
+def Flow.PowerFactor : {A : Type} → [inst : AddCommGroup A] → Flow.Product A → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun {A} [AddCommGroup A] P p m c k =>
+  ∃ C x op,
+    ∃ (B : Flow.IsBrace op),
+      ∃ n,
+        ∃ (E : Flow.BraceSetup B p m n),
+          ∃ f,
+            1 ≤ k ∧
+              1 ≤ n ∧
+                Nat.card C = p ^ n ∧
+                  (∀ (x_1 : C), p ^ (k * (p - 1)) • x_1 = 0) ∧
+                    Function.Surjective ⇑f ∧
+                      (∀ (x_1 : C), f x_1 = 0 ↔ p ^ (c * k) • x_1 = 0) ∧
+                        (∀ (a b : C), f ((E.product.L a) b) = (P.L (f a)) (f b)) ∧
+                          ∀ (w : List C), w.length + 1 = k * (p - 1) → ∀ (x_1 : C), (Flow.word B.star w) x_1 = 0
+@Flow.Test.left_series : ∀ {p m k N h : ℕ} {b : Bool},
+  1 ≤ h →
+    ∀ {n : ℕ} (D : Flow.Setup (Flow.Test.prod p N h b) p m n),
+      N < k * (p - 1) →
+        ∀ (w : List (Flow.Test.A p N)), w.length + 1 = k * (p - 1) → ∀ (x : Flow.Test.A p N), (Flow.word ⋯.star w) x = 0
+@Flow.power_presentation : ∀ {p c k N h : ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      1 ≤ k →
+        1 ≤ N →
+          N + c * k < k * (p - 1) → 1 ≤ h → ∀ (b : Bool), Flow.PowerFactor (Flow.Test.prod p N h b) p ((p - 1) / 4) c k
+@Flow.power_index : ∀ {p c : ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      c = 2 ∨ c = 4 →
+        have P := Flow.Test.prod p (p + 1) 1 false;
+        Flow.PowerFactor P p ((p - 1) / 4) c 3 ∧
+          ∃ W V Ω,
+            Flow.Flexible P p ((p - 1) / 4) (Flow.val p) (Flow.Test.idx p) W V ∧
+              Function.LeftInverse Ω W ∧
+                Function.RightInverse Ω W ∧
+                  Flow.law Ω V (Flow.law Ω V (1, 0) (1, 0)) (0, 1) ≠ Flow.law Ω V (1, 0) (Flow.law Ω V (1, 0) (0, 1))
+@Flow.power_rigidity : ∀ {p c : ℕ} {r t : ℕ → ℕ},
+  Nat.Prime p →
+    11 ≤ p →
+      c = 2 ∨ c = 4 →
+        ((∀ (A : Type) [inst : AddCommGroup A] [Finite A] (P : Flow.Product A) (k : ℕ),
+            Flow.PowerFactor P p ((p - 1) / 4) c k →
+              ∃ W V Ω,
+                Flow.Flexible P p ((p - 1) / 4) r t W V ∧
+                  Function.RightInverse Ω W ∧
+                    ∀ (a b z : A), Flow.law Ω V (Flow.law Ω V a b) z = Flow.law Ω V a (Flow.law Ω V b z)) ↔
+          ∀ (j : ℕ), 0 < j → r j = Flow.val p j ∧ t j = Flow.val p j)
+== Kernel replay and axioms
+Compiler recursion implementation, omitted from logical count Flow.adw._unsafe_rec.
+Compiler recursion implementation, omitted from logical count Flow.nest._unsafe_rec.
+Compiler recursion implementation, omitted from logical count Flow.Tree.poly._unsafe_rec.
+Compiler recursion implementation, omitted from logical count Flow.Tree.Std._unsafe_rec.
+Compiler recursion implementation, omitted from logical count Flow.Tree.word._unsafe_rec.
+Compiler recursion implementation, omitted from logical count Flow.Obstruction.γ._unsafe_rec.
+External auxiliary theorem with identical statement ZMod.castHom.congr_simp.
+External auxiliary theorem with identical statement ZMod.instField.congr_simp.
+Required declarations 86.
+Replayed 2801 declarations from 62 modules.
+Auxiliary theorems already present in the external modules: 2.
+Axioms used: #[propext, Quot.sound, Classical.choice].
+== Numerical checks
+62 project modules reachable, 86 required names in each index.
+All 144 distinct Lean references in the manuscript are indexed.
+p= 7 m=3: conditions hold, associativity fails, order p^53
+p=11 m=5: conditions hold, associativity fails, order p^77
+p=13 m=5: conditions hold, associativity fails, order p^93
+p=13 m=6: conditions hold, associativity fails, order p^91
+p=17 m=7: conditions hold, associativity fails, order p^117
+p=17 m=8: conditions hold, associativity fails, order p^119
+p=19 m=7: conditions hold, associativity fails, order p^133
+p=19 m=8: conditions hold, associativity fails, order p^131
+p=19 m=9: conditions hold, associativity fails, order p^133
+obstruction rings: ok
+p=5 N=8: group of flows and logarithm agree with x+y+xy
+p=7 N=9: group of flows and logarithm agree with x+y+xy
+p=11 N=13: group of flows and logarithm agree with x+y+xy
+correspondence: ok
+p= 5: index rule has defect 2 p^p, factorial rule has none
+p= 7: index rule has defect 2 p^p, factorial rule has none
+p=11: index rule has defect 2 p^p, factorial rule has none
+p=13: index rule has defect 2 p^p, factorial rule has none
+p= 5: a change by +1 in degree 3 is detected
+p= 5: a change by -1 in degree 5 is detected
+p= 7: a change by +1 in degree 3 is detected
+p= 7: a change by -1 in degree 7 is detected
+rank two rings: ok
+p= 7 m=3: logarithmic translation and inverse substitution pass
+p=11 m=5: logarithmic translation and inverse substitution pass
+p=11 N=12: raw sum, pullbacks and two distinct laws pass
+p=11 N=16: raw sum, pullbacks and two distinct laws pass
+p=11 N=20: raw sum, pullbacks and two distinct laws pass
+p=13 m=5: logarithmic translation and inverse substitution pass
+p=13 m=6: logarithmic translation and inverse substitution pass
+p=13 N=14: raw sum, pullbacks and two distinct laws pass
+p=13 N=18: raw sum, pullbacks and two distinct laws pass
+p=13 N=22: raw sum, pullbacks and two distinct laws pass
+p=17 m=7: logarithmic translation and inverse substitution pass
+p=17 m=8: logarithmic translation and inverse substitution pass
+p=17 N=18: raw sum, pullbacks and two distinct laws pass
+p=17 N=22: raw sum, pullbacks and two distinct laws pass
+p=17 N=26: raw sum, pullbacks and two distinct laws pass
+p=19 m=7: logarithmic translation and inverse substitution pass
+p=19 m=8: logarithmic translation and inverse substitution pass
+p=19 m=9: logarithmic translation and inverse substitution pass
+p=19 N=20: raw sum, pullbacks and two distinct laws pass
+p=19 N=24: raw sum, pullbacks and two distinct laws pass
+p=19 N=28: raw sum, pullbacks and two distinct laws pass
+All verification steps passed.

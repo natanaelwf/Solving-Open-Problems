@@ -1,0 +1,11 @@
+name = "Flow21123"
+version = "3.0.0"
+defaultTargets = ["Flow21123"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "Flow21123"
