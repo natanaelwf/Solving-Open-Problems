@@ -1,0 +1,2064 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=14pt,headsep=10mm]{geometry}
+\usepackage{array,booktabs,enumitem,fancyhdr,titlesec,xcolor}
+\usepackage[unicode,hidelinks,pdfauthor={Natanael Wildner Fraga},
+pdftitle={Groups of flows of pre-Lie rings: the exact range and the correspondence with braces},
+pdfsubject={Kourovka Notebook, Problem 21.123}]{hyperref}
+\definecolor{ink}{HTML}{163846}
+\definecolor{accent}{HTML}{165C62}
+\definecolor{quiet}{HTML}{44545C}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{quiet}\textsc{Groups of flows of pre-Lie rings}}
+\fancyhead[R]{\small\color{quiet}N.\,W. Fraga}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex}{.7ex}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.14}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\lean}[1]{\leavevmode{\small\ttfamily\color{accent}#1}}
+\newcommand{\inlean}[1]{\par\nobreak{\small\raggedright\noindent\color{quiet}\textit{Lean}\enspace #1.\par}\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Zp}{\Z_{(p)}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Lg}{\ell}
+\newcommand{\ev}[1]{[\![#1]\!]}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\C}[1]{\mathrm C(#1)}
+\newcommand{\unit}{\mathbf e}
+\newcommand{\br}[1]{\langle #1\rangle}
+\renewcommand{\qedsymbol}{\textcolor{ink}{\rule{.55em}{.55em}}}
+\newcommand{\proofroot}{https://github.com/natanaelwf/Solving-Open-Problems/blob/3fbd59aad6051d43a9f77dd4e165efbff3a858c2/lean/kourovka-21-123}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Groups of flows of pre-Lie rings:\\[4pt]
+the exact range and the correspondence with braces\par}
+\vspace{8pt}
+{\large\color{accent}On Problem 21.123 of the Kourovka Notebook\par}
+\vspace{13pt}
+{\large Natanael Wildner Fraga\par}
+\vspace{2pt}
+{\small Independent Researcher\par}
+\end{center}
+
+\begin{abstract}
+\noindent
+Problem 21.123 of the Kourovka Notebook asks whether the extension of the group of flows to finite
+pre-Lie rings proposed by Smoktunowicz produces groups. For \(p>3\) the answer depends on how two conflicting
+prescriptions for division by \(p\) are read. For Property~3 and \(v_p(j!)\) divisions in degree \(j\), the answer is
+yes. A compatible choice of roots makes every required iterate legal, and every legal calculation
+with the specified number of remaining multiplications gives the same left brace. An arbitrary
+right inverse of multiplication by \(p\) need not admit these iterates. Omitting the divisions in the
+action when \(p\nmid j\) can destroy associativity, even with a bijective orbit map.
+
+For the two length conditions with parameter \(m\ge2\), the universal group construction works
+exactly when \(3m\le p+1\). In the domain \(2m\le p-1\) of the series, the inverse logarithmic
+construction has the same sharp threshold. Both coordinate maps are bijective and preserve
+all congruences modulo \(p^s\) in both directions throughout this wider domain.
+Beyond the threshold the logarithmic formulas can be incompatible
+with every biadditive product. In the positive range the two constructions are mutually inverse and
+preserve homomorphisms. On a finite abelian \(p\)-group with \(|A[p]|=p^r\) this includes all left
+nilpotent pre-Lie products and all left braces if \(3r+1\le p\), independently of the order.
+If \(|A|\le p^{r+2}\), the exact uniform bound for the prescribed cuts is \(2r+3\le p\).
+We also compute the weighted average used on factor braces and determine the effect of its
+normalization. The factorial division counts are forced even on the resulting normalized quotients. The proofs and counterexamples are formalized in Lean~4.
+\end{abstract}
+
+\noindent{\small\textit{Keywords.} Pre-Lie ring, left brace, group of flows, Lazard correspondence,
+Yang--Baxter equation.\\
+\textit{2020 Mathematics Subject Classification.} 17D25, 16T25, 20D15, 17B60.}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+A \emph{left pre-Lie ring} is an abelian group \(A\) with a biadditive product whose left
+multiplications \(L_a\colon b\mapsto a\cdot b\) satisfy
+\begin{equation}\label{prelie}
+ L_{a\cdot b-b\cdot a}=L_aL_b-L_bL_a\qquad(a,b\in A).
+\end{equation}
+Agrachev and Gamkrelidze (1981) attached a group to a pre-Lie algebra over a field of characteristic
+zero in the setting of chronological algebras. In the formal neighbourhood of zero, let \(W(a)=\sum_{j\ge1}L_a^{j-1}a/j!\) and
+\(V(a,b)=\sum_{j\ge1}L_a^jb/j!\). Then \(W\) has a formal inverse, and with \(\Omega=W^{-1}\) the operation
+\begin{equation}\label{law}
+ a\circ b=a+b+V(\Omega(a),b)
+\end{equation}
+is a group law on \(A\), called the \emph{group of flows}. It satisfies
+\(a\circ(b+c)=a\circ b-a+a\circ c\), so that \((A,+,\circ)\) is a left brace in the sense of Rump
+(2007). For pre-Lie rings of order \(p^n\) with \(n+1<p\) the denominators are harmless.
+Smoktunowicz (2025a) proposed an extension to arbitrary \(n\) under two conditions on products,
+called Property~3. The division by \(p\) is replaced by a map \(\rho^{-1}\colon pA\to A\) with
+\(p\,\rho^{-1}(x)=x\). The following is Problem 21.123 of the Kourovka Notebook (Khukhro and Mazurov
+2026, p.~204), proposed by A.~Smoktunowicz. Does this construction produce groups? As noted there,
+an affirmative answer also gives braces, and hence solutions of the Yang--Baxter equation.
+
+Let \(p\) be a prime, let \(m\ge1\), and write \(A[p^i]=\{x\in A:p^ix=0\}\). We say that \(A\)
+satisfies \(\C m\) if
+\begin{align}
+ &L_{a_1}L_{a_2}\cdots L_{a_{m-1}}a_m\in pA, \label{range}\\
+ &L_{a_1}L_{a_2}\cdots L_{a_m}\,A[p^i]\subseteq p\,\big(A[p^i]\big)\quad(i\ge1) \label{torsion}
+\end{align}
+for all \(a_1,\dots,a_m\in A\). Condition \eqref{range} involves \(m\) elements and \(m-1\)
+operators, condition \eqref{torsion} involves \(m\) operators. Property~3 is \(\C m\) for
+\(m=\lfloor(p-1)/4\rfloor\). The conditions become weaker when \(m\) grows. For \(p=5,7\) Property~3
+says \(\C1\), forcing \(A=pA=0\) in finite \(p\)-power order. For \(j\ge1\) put
+\[
+ s_j=v_p(j!),\qquad \gamma_j=j!/p^{s_j}.
+\]
+For \(p^nA=0\) let \(\sigma_j\) be an integer with \(\sigma_j\gamma_j\equiv1\) modulo \(p^n\). Under the
+\emph{factorial convention}, the two series use
+\begin{equation}\label{source}
+ \sigma_j\,L_a^{\,j-ms_j}(\rho^{-1})^{s_j}L_a^{\,ms_j}(\,\cdot\,),
+\end{equation}
+applied to a formal unit for \(W\) and to \(b\) for \(V\), with \(L_a\unit=a\).
+When \(s_j=0\) this just means \(\sigma_j L_a^j\). The formula requires the consecutive
+pullbacks to exist. We will also allow them to be separated by multiplications.
+
+The Notebook cites Definition~66 of the journal article. We use two accessible texts of
+Smoktunowicz (2025a), the preprint \href{https://arxiv.org/abs/2410.20440v2}{arXiv:2410.20440v2}, Part~II (P), and the peer-reviewed
+manuscript deposited at Edinburgh (M). The numbering below is internal to those texts.
+The operation itself is the same in both. The prescriptions for its two inputs differ in detail.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Ingredient & P & M\\
+\midrule
+Property~3 and the map on \(pA\) & Definition 59 & Definition 18\\
+Divided operators & Definition 60 & Definition 19\\
+Moving a pullback & Remark 63 & Remark 22\\
+The two series & Definition 64 & Definition 23\\
+Orbit map & Theorem 65 & Theorem 25\\
+The operation \eqref{law} & Definition 66 & Definition 26\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The factorial convention follows from the displayed factorization of \(j!\) in both definitions
+of the series. The separate \emph{index convention} in M, Definition~19, omits the divisions
+when \(p\nmid j\). Section~\ref{sec:reading} specifies each reading. The distinction changes
+the answer on pre-Lie rings satisfying Property~3. Section~\ref{sec:factors} treats the more
+restrictive question about pre-Lie rings obtained from a given brace.
+
+\subsection{Results}
+We first give the positive answer and specify its hypotheses.
+
+\begin{mainthm}[Problem 21.123, factorial convention]\label{A}
+Let \(p>3\) be a prime and let \(A\) be a pre-Lie ring of order \(p^n\) with Property~3. For every map
+\(\rho^{-1}\colon pA\to A\) with \(p\,\rho^{-1}(x)=x\) the two series can be computed with legal
+divisions. All maps \(\rho^{-1}\) and all legal positions of the divisions, with at least \(ms_j\)
+multiplications after the last division in degree \(j\), give the same maps \(W\) and \(V\). A single choice of \(\rho^{-1}\) makes
+\eqref{source} legal in every degree on every input. The map \(W\) is bijective, the operation \eqref{law} is a group law, and
+\((A,+,\circ)\) is a left brace.
+\end{mainthm}
+\inlean{\href{\proofroot/Flow21123/Main.lean\#L91}{\lean{answer}}}
+
+\noindent
+The proof does not use the particular value of \(m\). It works for \(3m\le p+1\), and this is the
+exact condition.
+
+\begin{mainthm}[Exact range]\label{B}
+Let \(p\) be a prime and \(m\ge2\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt]
+\item If \(3m\le p+1\), then for every pre-Lie ring \(A\) with \(p^nA=0\) and \(\C m\) the admissible series are
+defined and independent of all choices, \(W\) is bijective, and \((A,+,\circ)\) is a left brace. The
+ring may be infinite.
+\item If \(3m\ge p+2\) and \(2m\le p-1\), then there is a finite pre-Lie ring of \(p\)-power order with
+\(\C m\) for which \(p^5A=0\), the series are independent of all choices and \(W\) is bijective, but
+\(\circ\) is not associative.
+\item If \(2m\ge p+1\), then there is a finite pre-Lie ring of \(p\)-power order with \(\C m\) and an
+element \(a\) for which the term of degree \(p\) of \(W(a)\) has no well-defined value.
+\end{enumerate}
+Consequently the construction is defined and gives a group for all finite pre-Lie rings of
+\(p\)-power order with \(\C m\) if and only if \(3m\le p+1\).
+\end{mainthm}
+\inlean{\href{\proofroot/Flow21123/Main.lean\#L61}{\lean{group\_of\_flows}}, \href{\proofroot/Flow21123/Main.lean\#L124}{\lean{obstruction}}, \href{\proofroot/Flow21123/Main.lean\#L140}{\lean{undefined}}, \href{\proofroot/Flow21123/Main.lean\#L176}{\lean{threshold}}}
+
+\noindent
+Thus \(\lfloor(p-1)/4\rfloor\) may be replaced by \(\lfloor(p+1)/3\rfloor\), and by no larger number if
+\(p\ge5\). The case (b) occurs for every prime \(p\ge7\). The next theorem describes the braces that arise.
+For a left brace put \(a*b=a\circ b-a-b\), and say that a brace satisfies \(\C m\) if \eqref{range}
+and \eqref{torsion} hold for the additive maps \(b\mapsto a*b\) in place of \(L_a\).
+
+\begin{mainthm}[Correspondence]\label{Cor}
+Let \(p>2\), \(m\ge1\), \(3m\le p+1\), and let \(A\) be a finite abelian group with \(p^nA=0\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt]
+\item The group of flows is a bijection from the set of pre-Lie products on \(A\) with \(\C m\) onto
+the set of left brace structures on \(A\) with \(\C m\).
+\item The inverse is given by logarithmic series. If \(T_a(b)=a*b\), then
+\begin{equation}\label{inverse}
+ \Omega(a)=\sum_{j\ge1}\frac{(-1)^{j-1}}{j}\,T_a^{\,j-1}a,\qquad
+ \Omega(a)\cdot b=\sum_{j\ge1}\frac{(-1)^{j-1}}{j}\,T_a^{\,j}b,
+\end{equation}
+where the divisions by \(p\) are made in the same way as before.
+\item An additive map between two such groups preserves the pre-Lie products if and only if it
+preserves the multiplications of the corresponding braces.
+\end{enumerate}
+\end{mainthm}
+\inlean{\href{\proofroot/Flow21123/Main.lean\#L250}{\lean{flowEquiv}}, \href{\proofroot/Flow21123/Main.lean\#L256}{\lean{flowEquiv\_spec}}, \href{\proofroot/Flow21123/Main.lean\#L285}{\lean{flow\_hom}}, \href{\proofroot/Flow21123/LogSeries.lean\#L15}{\lean{log\_series}}}
+
+\noindent
+Theorem~\ref{thm:isometry} proves that throughout \(2m\le p-1\) both \(W\) and the first
+sum in \eqref{inverse} are bijections on their respective inputs. Each preserves and reflects
+congruences modulo every \(p^s\).
+The bound in the inverse direction is sharp even as a test of biadditivity. If \(m\ge2\),
+\(2m\le p-1\) and \(3m\ge p+2\), there is a finite brace satisfying \(\C m\) on which
+no biadditive product satisfies \eqref{inverse}. This is Theorem~\ref{thm:inverse}.
+
+\noindent
+Every finite brace of prime power order is left nilpotent. At small additive rank
+the length conditions needed here follow from that nilpotency. A pre-Lie ring is \emph{left nilpotent} if all products of
+\(k\) left multiplications vanish for some \(k\).
+
+\enlargethispage{11pt}
+\begin{mainthm}[Rank and order]\label{D}
+Let \(p>2\) and let \(A\) be a finite abelian \(p\)-group with \(|A|=p^N\) and \(|A[p]|=p^r\).
+Suppose either
+\[
+ 3r+1\le p \qquad\text{or}\qquad
+ 2r+3\le p\ \text{ and }\ N+r+1\le p .
+\]
+The group of flows with \(m=r+1\) is a bijection from all left nilpotent pre-Lie
+products on \(A\) onto all left brace structures on \(A\). An additive endomorphism
+is a homomorphism between two such products exactly when it preserves the corresponding brace laws.
+\end{mainthm}
+\inlean{\href{\proofroot/Flow21123/Main.lean\#L297}{\lean{small\_rank}}, \href{\proofroot/Flow21123/RankDomain.lean\#L106}{\lean{rank\_hom}}, \href{\proofroot/Flow21123/JointRank.lean\#L39}{\lean{rank\_size}}}\newpage
+
+\noindent
+The first alternative is independent of the order. In the class \(N\le r+2\),
+or equivalently \(|pA|\le p^2\), the exact uniform rank bound for these cuts is
+\(2r+3\le p\), by Proposition~\ref{prop:domain}.
+For groups covered by Theorem~\ref{D} the classification of
+left braces with additive group \(A\) is equivalent to that of left nilpotent pre-Lie rings with
+additive group \(A\), including isomorphisms and automorphism groups.
+
+The next result concerns the number of divisions. The source contains a second rule, which
+tests the divisibility of the index \(j\) and omits the division when \(p\nmid j\). More generally, fix
+nonnegative integers \(r(j)\) and \(t(j)\) for \(j\ge1\), and perform \(r(j)\) divisions in degree
+\(j\) of \(W\) and \(t(j)\) divisions in degree \(j\) of \(V\), keeping the unit parts \(\gamma_j\).
+
+\begin{mainthm}[Number of divisions]\label{E}
+Let \(p\ge5\) be a prime and \(m\ge2\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt]
+\item The construction with the numbers \(r,t\) is defined and associative for all finite pre-Lie rings
+of \(p\)-power order with \(\C m\) if and only if \(3m\le p+1\) and \(r(j)=t(j)=v_p(j!)\) for all
+\(j\ge1\).
+\item Suppose \(2m\le p-1\). Let \(R=\Z/p^{p+1}\Z\) and \(a\cdot b=(0,p\,a_1b_2)\) on \(R^2\). If the divisions in \(V\) are
+made with \(t(j)=v_p(j!)\) for \(p\mid j\) and \(t(j)=0\) otherwise, then for all numbers \(r(j)\) for which \(W\) is defined
+and every right inverse \(\Omega\) of \(W\), the elements \(e=(1,0)\) and \(z=(0,1)\) satisfy
+\((e\circ e)\circ z-e\circ(e\circ z)=(0,2p^p)\ne0\).
+\end{enumerate}
+\end{mainthm}
+\inlean{\href{\proofroot/Flow21123/Main.lean\#L202}{\lean{classification}}, \href{\proofroot/Flow21123/Main.lean\#L219}{\lean{single\_test}}, \href{\proofroot/Flow21123/Main.lean\#L235}{\lean{index\_rule}}}
+
+\noindent
+The test in Theorem~\ref{thm:rigid} forces the numbers of divisions by a single power
+identity on rank-two rings. The restriction on \(m\) also needs Theorem~\ref{B}.
+In (b), both \(r=t\) and \(r(j)=s_j\) give well-defined series and bijective orbit maps.
+For every \(p\ge11\) this gives a counterexample with \(m=\lfloor(p-1)/4\rfloor\).
+For \(p=5,7\) Property~3 forces \(A=0\), and for \(p=2,3\) the cited definitions of the
+series with \(p>3\) do not apply.
+
+The pseudobrace question in M, Question~3, is separate. Section~\ref{sec:pseudo} gives a
+pseudobrace of order \(p^2\) which is not a brace, for every prime \(p\). The operations
+in Theorem~\ref{B}(b) are also pseudobraces.
+
+For the factor braces of M, Question~1, the normalization of the input
+product matters. With the \(p^k\)-pullback in the cited construction, the factorial
+flows recover the quotient brace, and the index rule can fail even on these
+inputs. Without the pullback both rules give a group, which need not have
+the original multiplication. Theorem~\ref{thm:avg} and
+Corollary~\ref{cor:normalized} give precise statements for both quotients.
+
+\subsection{Relation to earlier work}
+For rings of order \(p^n\) with \(n+1<p\) the group of flows and its inverse were studied by
+Smoktunowicz (2022), Shalev and Smoktunowicz (2024) and in the papers cited there. Trappeniers (2024,
+Theorem~1.1) proved that for \(k<p\) the left braces of order \(p^k\) correspond to the left nilpotent
+pre-Lie rings of order \(p^k\), as part of a correspondence between skew braces and post-Lie rings.
+Theorem~\ref{D} allows arbitrary order at bounded rank. Smoktunowicz (2025a, M, Theorems~2, 35 and 36) considers recovery of a factor
+brace \(C/C[p^{4k}]\), assuming the length conditions and \(p^{k(p-1)}C=0\).
+Here we first recover \(C\) by a logarithm. In Section~\ref{sec:factors} we compare
+the resulting product on every torsion quotient with the two normalizations of the
+weighted sum. This comparison does not use a recovery statement from either source.
+A related coefficient extraction occurs in the solution of Problem~20.92(a)
+by Codex gpt-6-astra, Kinyon and Urban (2026, \S3.36). There the average uses powers
+of two on an \(\mathbb F_p\)-brace for \(p\) sufficiently large relative to its dimension.
+
+On the side of groups, the closest analogues are the Lazard correspondence for \(p\)-groups of class
+less than \(p\) (Lazard 1954) and the correspondence for powerful \(p\)-central groups with \(p\ge5\)
+due to Weigel, as quoted by Browder and Pakianathan (2000, Theorem~3.8). In both the
+Baker--Campbell--Hausdorff formula is evaluated on groups with torsion, and the denominators must be
+absorbed. Here this has to be done for additive groups of operators on \(A\) and simultaneously for
+the orbit of a vector. The length conditions replace nilpotency, and the condition \(3m\le p+1\)
+appears as the balance between the length of a Lie word and the room needed to divide it.
+
+\subsection{Outline of the method}
+The operators \(\Lambda_a(c,x)=(0,ca+L_ax)\) on \(M=\Z/p^n\oplus A\) form a Lie ring. We show that
+their exponentials form a group, and that \(W\) and \(V\) describe its action on \(M\). Since \(M\) has
+torsion, \(p^{-s}\) times a word in these operators has to be defined. Section~\ref{sec:words} does
+this for all words of length at least \(2ms\) by placing the division in the middle, and proves that
+rational identities, substitutions and products may be evaluated. The essential point is
+closure. The product of two exponentials is the exponential of a Lie series whose denominators are
+bounded in terms of the degree (Section~\ref{sec:bch}). It remains to see that the value of a
+\emph{divided} bracket \(p^{-s}[X_1,[X_2,\dots]]\) again belongs to the Lie ring of operators. We
+divide an inner bracket of length \(ms\), which is possible inside the Lie ring, and need
+\(m(s+1)-1\) outer brackets to make the result independent of the choice. Since a bracket with the
+denominator \(p^s\) has length at least \((p-1)s+1\), this requires
+\[
+ m(s+1)-1+ms\le(p-1)s+1 ,
+\]
+which for \(s=1\) is \(3m\le p+1\) (Section~\ref{sec:lietogroup}). Section~\ref{sec:grouptolie}
+contains the converse direction, from groups to Lie rings, by an induction on the length of iterated
+commutators. The rings in Theorem~\ref{B}(b) are constructed in Section~\ref{sec:obstruction} by
+arranging that exactly this step fails.
+
+\subsection{Formalization and status}
+The mathematical results and explicit counterexamples are formalized in Lean~4
+with Mathlib. Names of formal statements are given in the text, all in the namespace \lean{Flow}, and
+Section~\ref{sec:lean} describes what they say. This revision supersedes \href{https://doi.org/10.20944/preprints202608.2109.v1}{Fraga (2026)}.
+All arguments are given here independently of the earlier version.
+
+\section{The two series}\label{sec:series}
+Throughout, \(p\) is a prime, \(m\ge1\), and \(A\) is a pre-Lie ring with \(p^nA=0\) and \(\C m\).
+
+\subsection{Consequences of the length conditions}
+Legendre's formula gives, for \(j\ge1\),
+\begin{equation}\label{legendre}
+ (p-1)\,s_j\le j-1,\qquad v_p(j)\le s_j .
+\end{equation}
+
+\begin{lem}\label{lem:words}
+Given \eqref{range}, condition \eqref{torsion} is equivalent to its case \(i=1\), which says that
+products of \(m\) left multiplications kill \(A[p]\). For \(s\ge0\) every product of at least \(ms\)
+left multiplications kills \(A[p^s]\), and for \(s\ge1\) every product of at least \(ms-1\) left
+multiplications maps \(A\) into \(p^sA\).
+\end{lem}
+\begin{proof}
+Let \(T\) be a product of \(m\) left multiplications. By \eqref{range}, \(Tx=py\) for some \(y\), where
+\(y=L_{a_1}y'\) if the last \(m-1\) factors send \(x\) to \(py'\). If \(p^ix=0\) and the case \(i=1\)
+holds, then \(p^iy=T(p^{i-1}x)=0\). This proves the first assertion. By \eqref{torsion},
+\(TA[p^s]\subseteq A[p^{s-1}]\) for \(s\ge1\), and the second assertion follows by induction. For the
+third, write a product of \(ms-1\) operators as \(T'T''\) with \(m\) operators in \(T'\) and
+\(m(s-1)-1\) in \(T''\), if \(s\ge2\). By induction \(T''x=p^{s-1}y\), and \(T'y\in pA\).
+\end{proof}
+
+\subsection{Admissible terms}
+Let \(a,x\in A\) and \(j\ge1\). We call \(z\in A\) an \emph{admissible term of degree \(j\)} for
+\((a,x)\) if there are \(i\ge0\) and \(y\in A\) with
+\begin{equation}\label{term}
+ i+ms_j\le j-1,\qquad p^{s_j}y=L_a^{\,i}x,\qquad \gamma_jz=L_a^{\,j-1-i}y .
+\end{equation}
+Thus \(z\) is obtained by \(i\) multiplications, a division by \(p^{s_j}\) with any available root,
+at least \(ms_j\) further multiplications, and a division by the unit \(\gamma_j\). The series are
+\begin{equation}\label{WV}
+ W(a)=\sum_{j\ge1}z_j\quad\text{for }x=a,\qquad V(a,b)=\sum_{j\ge1}z_j\quad\text{for }x=a\cdot b,
+\end{equation}
+with an admissible term \(z_j\) in each degree. Since \(\gamma_j\) is invertible modulo \(p^n\), \(z\)
+is determined by \(i\) and \(y\).
+
+\begin{prop}\label{prop:defined}
+Suppose \(2m\le p-1\). For all \(a,x\in A\) and \(j\ge1\) there is exactly one admissible term of degree
+\(j\), and it is zero for \(j>2mn\). Hence \(W\) and \(V\) are well-defined maps.
+\end{prop}
+\begin{proof}
+By \eqref{legendre}, \(2ms_j\le j-1\). If \(s_j=0\) take \(i=0\) and \(y=x\). If \(s_j>0\) take
+\(i=ms_j-1\). By Lemma~\ref{lem:words} the element \(L_a^ix\) has a root \(y\), and
+\(j-1-i\ge ms_j+1\). For uniqueness let \((i,y)\) and \((i',y')\) satisfy \eqref{term} with
+\(i\le i'\). Then \(p^{s_j}(L_a^{i'-i}y-y')=0\), and the remaining \(j-1-i'\ge ms_j\) multiplications
+kill this difference. If \(j>2mn\), then \(ms_j\le (j-1)/2\), so in that position at least \(mn\) multiplications
+follow the division, and they kill \(A=A[p^n]\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Terms.lean\#L38}{\lean{Defined.all\_terms}}, \href{\proofroot/Flow21123/Series.lean\#L140}{\lean{Defined.canonical}}, \href{\proofroot/Flow21123/Series.lean\#L31}{\lean{Flexible}}}
+
+\subsection{How the formulas of the source are read}\label{sec:reading}
+Let \(\rho^{-1}\colon pA\to A\) be a map with \(p\,\rho^{-1}(x)=x\). A \emph{legal calculation}
+starting at \(x\) is a sequence of multiplications by \(a\) and applications of \(\rho^{-1}\), in any
+order, in which \(\rho^{-1}\) is applied to elements of \(pA\) only. If it contains \(i\)
+multiplications and \(s\) divisions and gives \(y\), then \(p^sy=L_a^ix\), by induction. Hence a legal
+calculation with \(s_j\) divisions, followed by at least \(ms_j\) multiplications, gives the
+admissible term.
+
+\begin{prop}\label{prop:rho}
+Suppose \(2m\le p-1\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt]
+\item For every map \(\rho^{-1}\) the calculation with \(m-1\) multiplications before the first
+division and \(m\) multiplications between consecutive divisions is legal.
+\item There is a map \(\rho^{-1}\) for which the literal formula \eqref{source}, with \(s_j\)
+consecutive divisions, is legal in all degrees and on all arguments.
+\item Part \textup{(b)} fails for some maps with \(\rho^{-1}(0)=0\). For \(m\ge2\) there are such
+examples in degree \(2p\) on nonzero arguments.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) follows from \eqref{range}. For (b) put \(\rho^{-1}(0)=0\). For \(0\ne x\in pA\) let \(h\) be maximal
+with \(x\in p^hA\), write \(x=p^hv\) and put \(\rho^{-1}(x)=p^{h-1}v\). Then
+\(\rho^{-1}(p^{i+1}A)\subseteq p^iA\) for all \(i\), and \(L_a^{ms_j-1}x\in p^{s_j}A\). For (c) take
+\(A=\Z/p\oplus\Z/p^{2p}\) with \(x\cdot y=(0,p\,x_2y_2)\). This product is commutative and
+associative, and \(\C2\) holds. For \(0\ne x=(0,pu)\in pA\) put \(\rho^{-1}(x)=(1,u)\), with some choice
+of \(u\). Let \(a=(0,1)\). In degree \(2p\) one has \(s_{2p}=2\), and the first division is applied to
+\((0,p^{2m-1})\ne0\). Its result has first coordinate \(1\) and is not in \(pA\). The admissible term
+is nonzero, since \(L_a^{2p-2m}(0,p^{2m-3})=(0,p^{2p-3})\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Source.lean\#L126}{\lean{Defined.block}}, \href{\proofroot/Flow21123/Source.lean\#L197}{\lean{Defined.consecutive}}, \href{\proofroot/Flow21123/Main.lean\#L112}{\lean{consecutive\_failure}}}
+
+\noindent
+Here are the precise distinctions used in applying these results.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+\item \emph{Prime-to-\(p\) part.} In P, Definition~64, and M, Definition~23, the equations
+\(j!=p^{s_j}\gamma_j\) and \(p\nmid\gamma_j\) determine \(s_j\) uniquely. In both sums
+we bind the degree of \(E\) to the index of summation, so that the summand is
+\(\sigma_j E_{j,a}\). Leaving \(j\) free in a sum over \(i\) does not define the stated map.
+M, Remark~24, also gives \(p^{s_j}E_{j,a}(b)=L_a^j b\). This last equality alone
+does not select a root on a group with torsion. Formula \eqref{source} does.
+\item \emph{Branch condition.} P, Definition~60, tests divisibility of \(s_j\) by
+\(p\) in one clause and nondivisibility of \(j\) in the other. In degree \(p\) neither
+clause applies. M, Definition~19, tests \(p\mid j\) and \(p\nmid j\).
+Its latter clause puts \(s_j=0\) and \(E_{j,a}=L_a^j\), although \(s_{p+1}=1\).
+If one changes \(s_{p+1}\) in the factorial decomposition as well, there is no unit
+\(\gamma_{p+1}\). If one keeps the factorial unit and follows the clause for \(E\),
+Theorem~\ref{E}(b) applies. It allows either convention in the orbit series.
+\item \emph{Unit.} Iteration on the unit means \(L_a^{i+1}\unit=L_a(L_a^i\unit)\).
+The self-referential equation \(y=L_a y\) would force \(y=0\) by nilpotency.
+We use \(\eta_j=ms_j\) as the cut for both inputs. Taken literally, the nested
+subscript \(\eta_{s_j}\) in the display for the unit would give \(\eta_1=0\)
+in degree \(p\). It would require a pullback of the unit itself.
+For instance, in \(\Z/p^n\oplus A\), \(n>0\), its first coordinate is \(1\),
+which is not divisible by \(p\). The unit here only records the first multiplication.
+\item \emph{Iterates.} M, Section~3.1, assumes an iterated pullback on \(p^kA\).
+This can be imposed simultaneously for every \(k\) by the construction in (b).
+It is extra information about the choice in M, Definition~18. If division by
+\(p^k\) is instead a single choice of any \(p^k\)-root, \eqref{term} applies directly.
+For \(j>0\), \(j-2ms_j\ge1\), so every legal consecutive calculation has enough
+multiplications left. In (a) the counts start after the first multiplication, which
+produces \(x=a\) or \(x=L_a b\).
+\item \emph{Moving divisions.} For a given left multiplication \(T\), if
+\(p^s x=b\), \(p^s y=Tb\), then \(T^iy=T^{i+1}x\) for \(i\ge ms\) since
+\(y-Tx\in A[p^s]\). This proves the commutation used in M, Remark~22, with
+the pre-Lie product and legal roots. The number here counts the divisions actually made.
+In P, Remark~63, the display uses \(j\) divisions with only \(\eta_j\) multiplications
+left on one side. For \(j=1\), \(\eta_1=0\). In (c), take \(b=(0,p)\) and \(T=L_a\).
+Then \(Tb=(0,p^2)\ne0\), so \(\rho^{-1}(Tb)\) has first coordinate \(1\) whereas
+\(T\rho^{-1}(b)\) has first coordinate \(0\). Neither the stronger identity nor
+a claim of additivity of \(\rho^{-1}\) is used here.
+\end{enumerate}
+\inlean{\href{\proofroot/Flow21123/Readings.lean\#L51}{\lean{nested\_cut}}, \href{\proofroot/Flow21123/Terms.lean\#L95}{\lean{Defined.fixed\_zero}}, \href{\proofroot/Flow21123/Readings.lean\#L68}{\lean{move\_root}}, \href{\proofroot/Flow21123/Terms.lean\#L65}{\lean{Mixed.move\_failure}}}
+
+\noindent
+These are comparisons with P and M. The typeset version of record was unavailable
+for line-by-line comparison. Nothing in the mathematical statements depends on which
+numbering or notation was used there.
+
+\subsection{The series for large \texorpdfstring{\(m\)}{m}}
+\begin{prop}[Theorem~\ref{B}(c)]\label{prop:undefined}
+Let \(m\ge2\) and \(2m\ge p+1\). There are a finite pre-Lie ring with \(p^2A=0\) and \(\C m\) and an
+element \(a\in A\) such that no admissible term of degree \(p\) exists for \((a,a)\). Moreover, for every
+\(i\le p-1\) and every \(y\) with \(py=L_a^ia\) there is \(y'\) with \(py'=L_a^ia\) and
+\(L_a^{p-1-i}y'\ne L_a^{p-1-i}y\).
+\end{prop}
+\begin{proof}
+Let \(R=\Z/p^2\Z\) and let \(D\) be the shift \((f_0,\dots,f_{m-1})\mapsto(0,f_0,\dots,f_{m-2})\) on
+\(R^m\). Let \(K\subseteq R^m\) consist of the vectors with \(pf_i=0\) for \(i<m-1\). Then
+\(DK\subseteq K\). Put \(A=R\oplus K\) with \((r,f)\cdot(s,g)=(0,r\,Dg)\). Both sides of \eqref{prelie} are
+zero, because \(L_{(0,f)}=0\) and the operators \(L_{(r,f)}\) commute. A product of \(m-1\) left
+multiplications sends \((s,g)\) to a multiple of \((0,D^{m-1}g)=(0,(0,\dots,0,g_0))\), which lies in
+\(pA\), since \(g_0\in pR\). A product of \(m\) left multiplications is zero. Hence \(\C m\) holds.
+
+Let \(t=(p,0,\dots,0)\in K\) and \(a=(1,t)\). Then \(L_a^ia=(0,D^it)\) for \(i\ge1\). If \(i\le m-2\), then
+\(L_a^ia\notin pA\). For \(m-1\le i\le p-1\) and any root \(y\) the element \(y'=y+(0,t)\) is another root,
+and \(L_a^{p-1-i}(0,t)=(0,D^{p-1-i}t)\ne0\), because \(p-1-i\le p-m\le m-1\). An admissible term would
+require a root for some \(i\le p-1-m\le m-2\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Main.lean\#L140}{\lean{undefined}}, \href{\proofroot/Flow21123/Domain.lean\#L177}{\lean{Domain.ambiguous}}}
+
+\section{Division of words on a torsion module}\label{sec:words}
+In this section \(M\) is an abelian group with \(p^nM=0\), and \(2m\le p-1\). Let \((X_\iota)\) be a
+family of letters acting on \(M\) by endomorphisms \(E(X_\iota)\). For a word \(w\) let \(|w|\) be its
+length and \(E(w)\) the product of its letters. We assume that
+\begin{equation}\label{letters}
+ |w|=m\ \Longrightarrow\ E(w)M\subseteq pM,\quad E(w)M[p]=0 .
+\end{equation}
+As in Lemma~\ref{lem:words} it follows that \(E(w)M\subseteq p^sM\) and \(E(w)M[p^s]=0\) if \(|w|\ge ms\).
+
+\begin{lem}\label{lem:cut}
+Let \(|w|\ge2ms\). For a factorization \(w=uv\) with \(|u|,|v|\ge ms\) and \(x\in M\) choose \(y\) with
+\(p^sy=E(v)x\). Then \(D_s(w)x=E(u)y\) defines an endomorphism \(D_s(w)\) of \(M\) which does not depend
+on the factorization or on \(y\). It satisfies
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt]
+\item \(D_0(w)=E(w)\) and \(p^{s-t}D_s(w)=D_t(w)\) for \(0\le t\le s\),
+\item \(D_s(w)M\subseteq p^rM\) if \(mr+ms\le|w|\),
+\item \(D_{s+t}(uv)=D_s(u)D_t(v)\) if \(|u|\ge2ms\) and \(|v|\ge2mt\).
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Two roots differ by an element of \(M[p^s]\), which \(E(u)\) kills. For two factorizations write
+\(w=ucv\). If \(p^sy=E(v)x\), then \(p^sE(c)y=E(cv)x\), and both factorizations give \(E(uc)y\).
+Additivity and (a) are clear. For (b) use a factorization with \(|v|=ms\).
+
+(c) Let \(t\le s\). By (b), \(D_t(v)x=p^ty\) for some \(y\). Write \(u=ab\) with \(|a|=m(s+t)\), so that
+\(|b|\ge m(s-t)\), and choose \(z\) with \(p^{s-t}z=E(b)y\). By (a),
+\(D_s(u)D_t(v)x=p^tD_s(u)y=D_{s-t}(u)y=E(a)z\). On the other hand
+\(p^{s+t}z=p^{2t}E(b)y=E(b)\,p^tD_t(v)x=E(bv)x\), so that \(D_{s+t}(uv)x=E(a)z\) by the factorization
+\(a\,|\,bv\). Now let \(s\le t\). Write \(v=cdb\) with \(|c|=m(t-s)\), \(|d|=ms\), \(|b|\ge mt\), and choose
+\(p^ty=E(b)x\) and \(p^sz=E(d)y\). Then \(D_t(v)x=E(cd)y=p^sE(c)z\), and the left factor gives
+\(D_s(u)p^sE(c)z=E(uc)z\). Since \(p^{s+t}z=E(db)x\), this is \(D_{s+t}(uv)x\) by the factorization
+\(uc\,|\,db\).
+\end{proof}
+
+Let \(\Zp\subset\Q\) be the ring of fractions with denominators prime to \(p\). It acts on \(M\) through
+\(\Z/p^n\). For \(i\ge0\) let \(\cE_i\) be the set of all \(f=\sum q_ww\in\Q\langle X\rangle\) such that for every
+word \(w\) with \(q_w\ne0\) there is \(s\ge0\) with \(2ms+i\le|w|\) and \(p^sq_w\in\Zp\). Put
+\begin{equation}\label{value}
+ \ev f=\sum_w(p^sq_w)\,D_s(w).
+\end{equation}
+
+\begin{prop}\label{prop:eval}
+The value \(\ev f\) of \(f\in\cE_0\) is well defined and additive in \(f\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt]
+\item If \(f\in\cE_i\) and \(g\in\cE_j\), then \(fg\in\cE_{i+j}\) and \(\ev{fg}=\ev f\ev g\).
+\item If \(f\in\cE_0\) contains no words of length less than \(2mn\), then \(\ev f=0\).
+\item If \(f\in\cE_{ms}\), then \(\ev fM\subseteq p^sM\) and \(\ev fM[p^s]=0\).
+\item If \(f,g\in\cE_{ms}\), then \(p^{-s}fg\in\cE_0\), and \(\ev{p^{-s}fg}x=\ev fy\) whenever
+\(p^sy=\ev gx\).
+\item Let \(\sigma_\kappa\in\cE_1\) and \(U_\kappa=\ev{\sigma_\kappa}\). Letters \(Y_\kappa\) acting by
+\(U_\kappa\) again satisfy \eqref{letters}. If \(F\) is a polynomial in the \(Y_\kappa\) belonging to
+\(\cE_0\), then \(F(\sigma)\in\cE_0\) and \(\ev{F(\sigma)}=\ev F\), where the right side is formed with the
+letters \(Y_\kappa\).
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Lemma~\ref{lem:cut}(a) shows that \eqref{value} does not depend on the numbers \(s\), and additivity
+follows by using the largest \(s\) for each word. Part (a) is Lemma~\ref{lem:cut}(c). For (b), let
+\(|w|\ge2mn\) and \(2ms\le|w|\). Then \(mn+ms\le|w|\) and \(D_s(w)M\subseteq p^nM=0\). For (c) let
+\(2mt+ms\le|w|\). The first inclusion is Lemma~\ref{lem:cut}(b). Write \(w=ab\) with \(|a|=2mt\). Then
+\(D_t(w)=D_t(a)E(b)\), and \(E(b)\) kills \(M[p^s]\).
+
+(d) By (c) the element \(\ev fy\) does not depend on \(y\), so by additivity we may take \(f=qu\) and
+\(g=rv\) with words satisfying \(2ma+ms\le|u|\), \(2mb+ms\le|v|\), \(p^aq,p^br\in\Zp\). Write \(u=u_1u_2\) with
+\(|u_1|=2ma\) and \(v=v_1v_2\) with \(|v_1|=ms\). Then
+\[
+ D_{a+s+b}(uv)=D_a(u_1)\,D_s(u_2v_1)\,D_b(v_2).
+\]
+If \(p^sy=E(v_1)D_b(v_2)x=D_b(v)x\), then \(D_s(u_2v_1)D_b(v_2)x=E(u_2)y\), and the right side applied to
+\(x\) equals \(D_a(u_1)E(u_2)y=D_a(u)y\).
+
+(e) A word \(w\) in the \(Y_\kappa\) acts by the value of the corresponding product \(\sigma_w\in\cE_{|w|}\),
+by (a), and (c) gives \eqref{letters}. If \(w=uv\) with \(|u|,|v|\ge ms\), then (d) shows that
+\(p^{-s}\sigma_w\) has the value \(D_s(w)\) formed with the letters \(Y_\kappa\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Words.lean\#L170}{\lean{System.product}}, \href{\proofroot/Flow21123/Eval.lean\#L176}{\lean{System.transfer}}, \href{\proofroot/Flow21123/Eval.lean\#L309}{\lean{System.Eval.cross}}, \href{\proofroot/Flow21123/Eval.lean\#L382}{\lean{System.Eval.subst}}}
+
+\noindent
+By (b), two elements of \(\cE_0\) which agree in all lengths less than \(2mn\) have the same value. We
+write \(\equiv\) for agreement in lengths less than \(N=2mn+2\). All identities below are identities
+of rational polynomials modulo \(\equiv\), and they are evaluated only at the end. We never divide
+an identity of endomorphisms of \(M\) by \(p\).
+
+\section{Exponentials and Lie polynomials}\label{sec:bch}
+\subsection{Denominators}
+For \(i\ge0\) let \(\cA_i\subseteq\cE_i\) be the set of \(f=\sum q_ww\) such that for every \(w\) with
+\(q_w\ne0\) there is \(s\ge0\) with
+\begin{equation}\label{adm}
+ (p-1)s+i\le|w|,\qquad p^sq_w\in\Zp .
+\end{equation}
+Then \(\cA_i\cA_j\subseteq\cA_{i+j}\). If \(f\in\cA_i\) with \(i\ge1\) and \(k\ge1\), then
+\begin{equation}\label{explog}
+ f^k/k!\in\cA_1\ \ (\text{for }i=1),\qquad f^k/k\in\cA_i ,
+\end{equation}
+because \(f^k\in\cA_{ik}\), \((p-1)s_k\le k-1\) and \((p-1)v_p(k)\le k-1\le(k-1)i\). Let
+\[
+ e(f)=\sum_{k=0}^{N-1}f^k/k!,\qquad \log(1+f)=\sum_{k=1}^{N-1}(-1)^{k-1}f^k/k .
+\]
+For \(f\) without constant term one has \(\log(1+(e(f)-1))\equiv f\) and \(e(\log(1+f))\equiv1+f\), and
+\(e(f+g)\equiv e(f)e(g)\) if \(f\) and \(g\) commute and both have zero constant term.
+
+An endomorphism \(T\) of \(M\) is \emph{small} if \(T^mM\subseteq pM\) and \(T^mM[p]=0\). A single letter
+\(X\) acting by \(T\) then satisfies \eqref{letters}, and we put \(\Exp(T)=\ev{e(X)}\) and
+\(\Log(1+T)=\ev{\log(1+X)}\). By Proposition~\ref{prop:eval}(e), if \(T=\ev f\) with \(f\in\cE_1\) in any
+letters, then \(\Exp(T)=\ev{e(f)}\) and \(\Log(1+T)=\ev{\log(1+f)}\).
+
+\begin{lem}\label{lem:exp}
+Let \(T\) be small. Then \(\Exp(T)-1\) and \(\Log(1+T)\) are small, \(\Log\Exp(T)=T\),
+\(\Exp\Log(1+T)=1+T\), \(\Exp(kT)=\Exp(T)^k\) for \(k\in\Z\), and for \(x\in M\)
+\begin{equation}\label{fix}
+ \Exp(T)x=x\iff Tx=0 .
+\end{equation}
+Moreover \(\Exp(T)x-x=\sum_{j\ge1}z_j\) for all choices of elements \(z_j\) such that
+\(\gamma_jz_j=T^{j-i}y\), \(p^{s_j}y=T^ix\) and \(i+ms_j\le j\) for some \(i\ge0\) and \(y\in M\). An analogous
+statement holds for \(\Log(1+T)\), with \(j\) in place of \(j!\) and signs.
+\end{lem}
+\begin{proof}
+The first assertions are values of the identities above. For \eqref{fix} note that
+\(e(X)-1=X\sum_{k\ge1}X^{k-1}/k!\), where the second factor belongs to \(\cA_0\) by \eqref{legendre}.
+Hence \(\Exp(T)-1=ZT\), and similarly \(\Log(1+T')=Z'T'\) for \(T'=\Exp(T)-1\), so that \(T=Z'(\Exp(T)-1)\).
+For the last statement let \(s=s_j\). If \(i\ge ms\), then Proposition~\ref{prop:eval}(d) applied to
+\(X^{j-i}\) and \(X^i\) gives \(\gamma_j\ev{X^j/j!}x=\ev{p^{-s}X^j}x=T^{j-i}y\). If \(i<ms\), replace
+\((i,y)\) by \((ms,T^{ms-i}y)\), which is possible since \(2ms\le j\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Calculus.lean\#L138}{\lean{Base.plus\_log}}, \href{\proofroot/Flow21123/Calculus.lean\#L142}{\lean{Base.log\_plus}}, \href{\proofroot/Flow21123/Calculus.lean\#L231}{\lean{Base.plus\_eq\_zero}}, \href{\proofroot/Flow21123/Calculus.lean\#L305}{\lean{Base.term\_value}}}
+
+\begingroup
+\enlargethispage{6pt}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{0pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}
+\subsection{Purity of Lie polynomials}
+For a word \(w=X_1X_2\cdots X_l\) put \(\br w=[X_1,[X_2,\dots,[X_{l-1},X_l]]]\). For \(i\ge0\) and \(l\ge1\)
+let \(\cL_{i,l}\) be the additive group generated by all \(q\br w\) with \(|w|\ge l\) and \(q\), \(w\) as in
+\eqref{adm}. It is contained in \(\cA_i\).
+
+\begin{prop}\label{prop:purity}
+Let \(f\in\cA_i\), \(i\ge1\), be a Lie polynomial over \(\Q\) without words of length less than \(l\). Then
+\(f\in\cL_{i,l}\).
+\end{prop}
+\begin{proof}
+Order the letters occurring in \(f\) and compare words lexicographically. The free Lie ring has a
+\(\Z\)-basis \((P_w)\) indexed by the Lyndon words, where \(P_w\) is obtained by a certain bracketing of
+\(w\) and
+\[
+ P_w=w+\text{(a \(\Z\)-combination of larger words of length }|w|)
+\]
+(Lothaire 1997, Section~5.3, and Reutenauer 1993, Chapter~5). Write \(f=\sum c_wP_w\) with \(c_w\in\Q\). For each length, the
+coefficient in \(f\) of the smallest Lyndon word \(w\) with \(c_w\ne0\) is \(c_w\). Hence \(c_w\) satisfies
+\eqref{adm} for \(|w|\). By the Jacobi identity \(P_w\) is a \(\Z\)-combination of elements \(\br v\) with
+\(|v|=|w|\), so \(c_wP_w\in\cL_{i,l}\). Subtract \(c_wP_w\) and repeat.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Lyndon.lean\#L537}{\lean{purity}}, \href{\proofroot/Flow21123/Lyndon.lean\#L212}{\lean{Tree.Std.leading}}, \href{\proofroot/Flow21123/Lyndon.lean\#L273}{\lean{std\_bracket}}}
+
+\begin{prop}\label{prop:bch}
+There are \(r\in\cL_{1,2}\) and \(r'\in\cL_{2,3}\) in two letters \(X,Y\) with
+\begin{align}
+ \log\big(e(X)e(Y)\big)&\equiv X+Y+r(X,Y), \label{bch}\\
+ \log\big(e(X)e(Y)e(-X)e(-Y)\big)&\equiv[X,Y]+r'(X,Y). \label{com}
+\end{align}
+\end{prop}
+\begin{proof}
+By \eqref{explog}, \(e(X)e(Y)-1\in\cA_1\), and the left side of \eqref{bch} belongs to \(\cA_1\). By the
+formal Baker--Campbell--Hausdorff identity over \(\Q\), each homogeneous part of degree
+less than \(N\) is a Lie polynomial, with linear part \(X+Y\). Here is the argument, also
+giving a direct way of checking this use of the identity. Give the free associative algebra the
+coproduct \(\Delta X=X\otimes1+1\otimes X\), and similarly for \(Y\), working modulo total degree
+\(N\). Each exponential is group-like, since the two summands in the coproduct commute.
+Thus their product \(g\) is group-like. The logarithm of
+\((g\otimes1)(1\otimes g)\) splits as a sum, so \(\log g\) is primitive in each retained degree.
+If \(S\) is signed reversal and \(D\) multiplies a word by its length, the operator
+\(\mathrm{mult}\,(D\otimes S)\Delta\) takes a nonempty word to its right-normed bracket.
+Indeed it fixes each letter, and prepending a letter \(X\) to a nonempty word gives
+the commutator with \(X\) by expansion of the coproduct and
+\(\mathrm{mult}\,(1\otimes S)\Delta(w)=0\) for nonempty \(w\), the latter by induction
+with \(1\) denoting the identity map. On a homogeneous primitive element of degree \(d\)
+the same operator acts by \(d\). Division by \(d\) here takes place in \(\Q\), before
+Proposition~\ref{prop:purity} is applied. For \eqref{com} use
+\[
+ e(X)e(Y)e(-X)e(-Y)-1\equiv[e(X)-1,e(Y)-1]\,e(-X)e(-Y)\in\cA_2 .
+\]
+Keep degrees below \(N\) in this identity. The truncated logarithm is in
+\(\cA_2\) by \eqref{explog}, is Lie by the same argument and has quadratic part
+\([X,Y]\) when \(N>2\). Apply Proposition~\ref{prop:purity} to the retained remainders.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/BCH.lean\#L128}{\lean{bch\_formal}}, \href{\proofroot/Flow21123/BCH.lean\#L152}{\lean{com\_formal}}}\newpage
+
+\noindent
+Thus the denominator \(p^s\) occurs in \(r\) only for brackets of length at least \((p-1)s+1\), and in
+\(r'\) only for length at least \((p-1)s+2\). For the Baker--Campbell--Hausdorff series such bounds are
+classical (Bourbaki 1972, II, \S8).
+
+\endgroup
+\section{From Lie rings to groups}\label{sec:lietogroup}
+\subsection{Division of brackets}
+\begin{lem}\label{lem:balance}
+If \(3m\le p+1\), \(2m\le p-1\) and \(s\ge1\), then \(m(2s+1)\le(p-1)s+2\).
+\end{lem}
+\begin{proof}
+For \(s=1\) this is \(3m\le p+1\). When \(s\) increases by one, the left side grows by \(2m\) and the
+right side by \(p-1\).
+\end{proof}
+
+\begin{lem}[Division under outer brackets]\label{lem:sandwich}
+Let \(\psi\in\cE_{ms}\) and suppose \(\ev\psi=p^sQ\) with \(Q\in\End(M)\). Let \(X_1,\dots,X_k\) be letters with
+\(k+1\ge m(s+1)\). Then \(p^{-s}[X_1,[\dots,[X_k,\psi]]]\in\cE_0\) and
+\[
+ \ev{p^{-s}[X_1,[\dots,[X_k,\psi]]]}=[E(X_1),[\dots,[E(X_k),Q]]].
+\]
+\end{lem}
+\begin{proof}
+Expanding the brackets, it suffices to show \(\ev{p^{-s}u\psi v}=E(u)QE(v)\) for words with
+\(|u|+|v|=k\). There are \(l,r\ge0\) with \(l+r=s\), \(ml\le|u|\) and \(mr\le|v|\). If \(|v|\ge ms\) take
+\(r=s\). Otherwise take \(r=\lfloor|v|/m\rfloor<s\). Then \(|v|\le mr+m-1\) and
+\(|u|\ge m(s+1)-1-(mr+m-1)=m(s-r)\). For \(x\in M\) write \(E(v)x=p^ry\). By
+Proposition~\ref{prop:eval}(d),
+\[
+ \ev{p^{-r}\psi v}x=\ev\psi y=p^sQy=p^lQE(v)x .
+\]
+Since \(p^{-r}\psi v\in\cE_{ml}\), the same proposition applied to \(u\) and \(p^{-r}\psi v\) gives
+\(\ev{p^{-l}u\,p^{-r}\psi v}x=E(u)QE(v)x\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Sandwich.lean\#L92}{\lean{System.sandwich}}, \href{\proofroot/Flow21123/Calculus.lean\#L50}{\lean{Base.balance}}}
+
+\begin{defn}\label{def:liefamily}
+A \emph{Lie family} is an additive subgroup \(\cH\subseteq\End(M)\) which is closed under commutators, such
+that products of \(m\) elements of \(\cH\) map \(M\) into \(pM\) and kill \(M[p]\), and such that
+\begin{equation}\label{saturated}
+ U\in\cH,\ UM\subseteq p^sM\quad\Longrightarrow\quad U=p^sQ\text{ for some }Q\in\cH .
+\end{equation}
+\end{defn}
+
+\begin{prop}\label{prop:closed}
+Let \(\cH\) be a Lie family and \(3m\le p+1\), \(2m\le p-1\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt]
+\item If the letters act by elements of \(\cH\) and \(f\in\cL_{1,1}\), then \(\ev f\in\cH\).
+\item The set \(\{\Exp(U):U\in\cH\}\) is a subgroup of \(\operatorname{Aut}(M)\).
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) It suffices to consider \(p^{-s}\br w\) with \(|w|\ge(p-1)s+1\), since \(\Zp\) acts on \(\cH\) through
+\(\Z\). For \(s=0\) the claim is closure under commutators. For \(s\ge1\) write \(w=uv\) with \(|v|=ms\).
+Then \(\ev{\br v}\in\cH\) maps \(M\) into \(p^sM\), so \(\ev{\br v}=p^sQ\) with \(Q\in\cH\) by
+\eqref{saturated}. By Lemma~\ref{lem:balance}, \(|u|+1\ge(p-1)s+2-ms\ge m(s+1)\), and
+Lemma~\ref{lem:sandwich} shows that \(\ev{p^{-s}\br w}\) is an iterated commutator of elements of \(\cH\)
+with innermost entry \(Q\).
+
+(b) Let \(U,V\in\cH\) and let \(X,Y\) act by \(U,V\). By \eqref{bch} and (a),
+\(\Log(\Exp(U)\Exp(V))=U+V+\ev r\in\cH\). Moreover \(\Exp(U)\Exp(-U)=1\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/LieToGroup.lean\#L123}{\lean{Base.lie\_value}}, \href{\proofroot/Flow21123/LieToGroup.lean\#L185}{\lean{Base.exp\_closed}}}
+
+\subsection{The affine operators}
+Let \(A\) be a pre-Lie ring with \(p^nA=0\) and \(\C m\). Put \(M=\Z/p^n\oplus A\), \(\unit=(1,0)\) and
+\begin{equation}\label{affine}
+ \Lambda_a(c,x)=(0,ca+L_ax)\qquad(a\in A).
+\end{equation}
+
+\begin{lem}\label{lem:affine}
+\(\{\Lambda_a:a\in A\}\) is a Lie family, and \([\Lambda_a,\Lambda_b]=\Lambda_{a\cdot b-b\cdot a}\).
+\end{lem}
+\begin{proof}
+The map \(a\mapsto\Lambda_a\) is additive, and the formula for the commutator is \eqref{prelie} on \(A\) and
+clear on \(\unit\). A product \(\Lambda_{a_1}\cdots\Lambda_{a_m}\) sends \((c,x)\) to
+\((0,L_{a_1}\cdots L_{a_{m-1}}(ca_m+L_{a_m}x))\in pM\) by \eqref{range}. If \(p(c,x)=0\), then the part with \(x\)
+vanishes by \eqref{torsion}, and the part with \(c\) is \(c\) times an element of \(pM\), hence zero. If
+\(\Lambda_aM\subseteq p^sM\), then \(a\in p^sA\) by evaluation at \(\unit\), say \(a=p^sb\), and
+\(\Lambda_a=p^s\Lambda_b\).
+\end{proof}
+
+Let \(2m\le p-1\). Put \(H_a=\Exp(\Lambda_a)\). On \(\unit\) and on \((0,b)\) the first multiplication gives
+\((0,a)\) and \((0,a\cdot b)\), and afterwards \(\Lambda_a\) acts as \(L_a\). Comparing \eqref{term} with the
+last statement of Lemma~\ref{lem:exp} we get
+\begin{equation}\label{Hact}
+ H_a\unit=\unit+(0,W(a)),\qquad H_a(0,b)=(0,b+V(a,b)).
+\end{equation}
+
+\begin{thm}[Theorem~\ref{B}(a)]\label{thm:group}
+Let \(3m\le p+1\) and \(2m\le p-1\). Then \(W\) is bijective and \eqref{law} defines a left brace.
+\end{thm}
+\begin{proof}
+By Proposition~\ref{prop:closed}, \(\{H_a:a\in A\}\) is a group. An element \(H_a\) with \(H_a\unit=\unit\)
+satisfies \(\Lambda_a\unit=0\) by \eqref{fix}, so \(a=0\). If \(W(a)=W(b)\), then \(H_b^{-1}H_a\) fixes
+\(\unit\) and is therefore the identity, so \(\Lambda_a=\Log H_a=\Log H_b=\Lambda_b\) and \(a=b\).
+
+For surjectivity let the letter \(X_a\) act by \(\Lambda_a\). For \(i\ge1\) let \(A_i\) be the set of \(z\in A\)
+with \((0,z)=\ev f\unit\) for some \(f\in\cE_1\) without words of length less than \(i\). Then \(A_1=A\) and
+\(A_i=0\) for \(i\ge2mn\). We show by descending induction on \(i\) that every \(z\in A_i\) belongs to
+\(W(A)\). Let \(z\in A_i\) and \(f\) be as above, and write \(X=X_z\). Since \(\ev X\unit=(0,z)=\ev f\unit\),
+\[
+ H_{-z}(1,z)=\ev{e(-X)(1+f)}\unit=\unit+\ev{(e(-X)-1+X)+(e(-X)-1)f}\unit .
+\]
+Here \(e(-X)-1+X=G(X)X\) with \(G(X)=\sum_{k\ge2}(-1)^kX^{k-1}/k!\in\cA_0\) by \eqref{legendre}, and
+\(\ev{G(X)X}\unit=\ev{G(X)f}\unit\). Both \(G(X)f\) and \((e(-X)-1)f\) have no words of length less than
+\(i+1\). Hence \(H_{-z}(1,z)=(1,z')\) with \(z'\in A_{i+1}\). By induction \((1,z')=H_b\unit\), and
+\((1,z)=H_zH_b\unit=H_c\unit\) for some \(c\), so \(z=W(c)\).
+
+Let \(\Omega=W^{-1}\) and \(\Phi_a=H_{\Omega(a)}\). This is the unique element of the group with
+\(\Phi_a\unit=(1,a)\). By \eqref{Hact}, \(\Phi_a\Phi_b\unit=\Phi_a(1,b)=(1,a+b+V(\Omega(a),b))\). Hence
+\(\Phi_{a\circ b}=\Phi_a\Phi_b\), and \(\circ\) is a group law with neutral element \(0\). Finally
+\(b\mapsto a\circ b-a\) is the additive map given by \(\Phi_a\) on \(0\oplus A\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Group.lean\#L206}{\lean{Setup.W\_inj}}, \href{\proofroot/Flow21123/Group.lean\#L218}{\lean{Setup.W\_surj}}, \href{\proofroot/Flow21123/Group.lean\#L275}{\lean{Setup.brace}}, \href{\proofroot/Flow21123/Main.lean\#L61}{\lean{group\_of\_flows}}}
+
+\noindent
+If \(p>2\) and \(3m\le p+1\), then \(2m\le p-1\). This is clear for \(p=3\) and \(m=1\), and for \(p\ge5\) it
+follows from \(2(p+1)/3\le p-1\). For \(m\ge2\) the inequality \(3m\le p+1\) forces \(p\ge5\). For \(m=1\)
+condition \eqref{range} gives \(A=pA=0\). This completes the proof of Theorem~\ref{B}(a), and
+Theorem~\ref{A} follows with Propositions~\ref{prop:defined} and \ref{prop:rho}, since
+\(3\lfloor(p-1)/4\rfloor\le p+1\) and \(\lfloor(p-1)/4\rfloor\ge1\) for \(p>3\).
+
+\section{From groups to Lie rings}\label{sec:grouptolie}
+\subsection{Groups of operators}
+Let \(M\) be as in Section~\ref{sec:words}, \(3m\le p+1\) and \(2m\le p-1\).
+
+\begin{defn}\label{def:groupfamily}
+A \emph{group family} is a homomorphism \(\rho\colon\Gamma\to\operatorname{Aut}(M)\) from a group such that
+products of \(m\) operators \(\rho(g)-1\) map \(M\) into \(pM\) and kill \(M[p]\), and such that
+\begin{equation}\label{roots}
+ (\rho(g)-1)M\subseteq p^sM\quad\Longrightarrow\quad\rho(g)=\rho(h)^{p^s}\text{ for some }h\in\Gamma .
+\end{equation}
+\end{defn}
+
+Put \(\Lg_g=\Log\rho(g)\). By Proposition~\ref{prop:eval}(e) letters \(X_g\) acting by \(\Lg_g\) satisfy
+\eqref{letters}. For \(k\ge1\) let \(\mathfrak L_k\subseteq\End(M)\) be the additive group generated by all
+commutators \(\ev{\br w}\) with \(|w|\ge k\). By Proposition~\ref{prop:eval}(b), \(\mathfrak L_k=0\) for
+\(k\ge2mn\).
+
+\begin{lem}\label{lem:leading}
+Let \(w\) be a word of length \(k\ge1\) in the letters \(X_g\). There are \(c\in\Gamma\) and
+\(r\in\cL_{k,k+1}\) with \(\Lg_c=\ev{\br w-r}\).
+\end{lem}
+\begin{proof}
+For \(k=1\) take \(w=X_c\) and \(r=0\). Let \(w=X_gv\) and suppose \(\Lg_c=\ev\varphi\) with
+\(\varphi=\br v-r\), \(r\in\cL_{k,k+1}\). Then \(\varphi\in\cL_{k,k}\), and \eqref{com} gives
+\[
+ \Lg_{gcg^{-1}c^{-1}}=\ev{[X_g,\varphi]+r'(X_g,\varphi)} .
+\]
+Every bracket in \(r'\) has length \(l\ge\max(3,(p-1)s+2)\), where \(p^s\) is its denominator, and contains
+\(Y\) whenever nonzero. After the substitution \(Y=\varphi\) and an application of the Jacobi identity it is a sum of brackets
+\(\br{w'}\) of length at least \(l-1+k\) whose denominators satisfy \eqref{adm} with \(i=k+1\). Hence \(r'(X_g,\varphi)\in\cL_{k+1,k+2}\), and
+\([X_g,\varphi]=\br w-[X_g,r]\) with \([X_g,r]\in\cL_{k+1,k+2}\).
+\end{proof}
+
+\begin{lem}\label{lem:divided}
+Let \(s,i\ge1\) and let \(w\) be a word in the letters \(X_g\) with \(|w|\ge(p-1)s+i\). Then
+\(\ev{p^{-s}\br w}\in\mathfrak L_{i+1}\).
+\end{lem}
+\begin{proof}
+We use descending induction on \(|w|\). For \(|w|\ge2mn\) the value is zero. Write \(w=uv\) with
+\(|v|=ms\), and let \(\Lg_c=\ev\psi\), \(\psi=\br v-r\), \(r\in\cL_{ms,ms+1}\), by Lemma~\ref{lem:leading}. Since
+\(\psi\in\cE_{ms}\), \(\Lg_cM\subseteq p^sM\). As \(\rho(c)-1=Z\Lg_c\) for some \(Z\), \eqref{roots} gives
+\(\rho(c)=\rho(h)^{p^s}\), and \(\Lg_c=p^s\Lg_h\) by Lemma~\ref{lem:exp}. By Lemma~\ref{lem:balance},
+\(|u|+1\ge(p-1)s+2-ms\ge m(s+1)\). If \([u,\varphi]\) denotes the iterated commutator of the letters of \(u\)
+with \(\varphi\), Lemma~\ref{lem:sandwich} gives
+\[
+ \ev{p^{-s}\br w}=[u,\Lg_h]+\ev{p^{-s}[u,r]} .
+\]
+The first summand is a commutator with \(|u|+1\ge(p-1)s+i-ms+1\ge i+1\) entries. The second is a sum of
+values \(\ev{qp^{-s}\br{uw'}}\) with \(|w'|\ge(p-1)t+ms\), \(|w'|>ms\) and \(p^tq\in\Zp\). Here \(|uw'|>|w|\) and
+\(|uw'|\ge(p-1)(s+t)+i\), so these values belong to \(\mathfrak L_{i+1}\) by induction.
+\end{proof}
+
+\begin{prop}\label{prop:absorb}
+The set \(\{\Lg_g:g\in\Gamma\}\) is an additive subgroup of \(\End(M)\) and is closed under commutators.
+\end{prop}
+\begin{proof}
+We show by descending induction on \(k\ge1\) that for \(g\in\Gamma\) and \(D\in\mathfrak L_k\) there is
+\(h\in\Gamma\) with \(\Lg_g+D=\Lg_h\). For \(k\ge2mn\) this is clear. Since \(-D=(p^n-1)D\), it suffices to
+treat the generators and to iterate. Let \(D=\ev{\br w}\). If \(|w|>k\), use the induction hypothesis. If
+\(|w|=k\), take \(c\) and \(\varphi=\br w-r\) from Lemma~\ref{lem:leading}. By \eqref{bch},
+\[
+ \Lg_{gc}=\Lg_g+\Lg_c+\ev{r_0(X_g,\varphi)},\qquad D=\Lg_c+\ev r ,
+\]
+where \(r_0\in\cL_{1,2}\) is the remainder in \eqref{bch}. As in Lemma~\ref{lem:leading},
+\(r_0(X_g,\varphi)\in\cL_{k,k+1}\). Values of elements of \(\cL_{k,k+1}\) belong to \(\mathfrak L_{k+1}\) by
+Lemma~\ref{lem:divided}. Hence \(\Lg_g+D=\Lg_{gc}+D'\) with \(D'\in\mathfrak L_{k+1}\), and the induction
+hypothesis applies. For \(k=1\) this gives closure under addition, and with \(g=1\) closure under
+commutators. Finally \(\Lg_{g^{-1}}=-\Lg_g\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/GroupToLie.lean\#L73}{\lean{GroupFamily.leading}}, \href{\proofroot/Flow21123/GroupToLie.lean\#L111}{\lean{GroupFamily.divided}}, \href{\proofroot/Flow21123/GroupToLie.lean\#L234}{\lean{GroupFamily.absorb}},
+\href{\proofroot/Flow21123/GroupToLie.lean\#L304}{\lean{GroupFamily.lg\_add}}, \href{\proofroot/Flow21123/GroupToLie.lean\#L310}{\lean{GroupFamily.lg\_br}}}
+
+\subsection{The pre-Lie ring of a brace}
+Let \((A,+,\circ)\) be a finite left brace with \(p^nA=0\) and \(\C m\). On \(M=\Z/p^n\oplus A\) put
+\begin{equation}\label{rho}
+ \rho(a)(c,x)=(c,\,ca+x+a*x),\qquad\text{so that}\quad\rho(a)(1,x)=(1,a\circ x).
+\end{equation}
+Then \(\rho\) is an injective homomorphism from \((A,\circ)\) to \(\operatorname{Aut}(M)\). As in
+Lemma~\ref{lem:affine}, products of \(m\) operators \(\rho(a)-1\) satisfy \eqref{letters}.
+
+\begin{lem}\label{lem:roots}
+\(\rho\) is a group family.
+\end{lem}
+\begin{proof}
+Only \eqref{roots} is left. If \((\rho(a)-1)M\subseteq p^sM\), then \(a\in p^sA\). We show that every element
+of \(p^sA\) is a \(p^s\)-th power in \((A,\circ)\). Write \(q=p^s\). For \(y\in A\) we have
+\(\rho(y)^q=\Exp(q\Lg_y)\), and \(\Exp(q\Lg_y)-1\) is divisible by \(q\) as an endomorphism, so
+\(y^{\circ q}\in qA\). Suppose \(y^{\circ q}=z^{\circ q}\). Then \(q\Lg_y=q\Lg_z\) by Lemma~\ref{lem:exp}. The map
+\(F(x)=qx\) therefore satisfies \(F\Lg_y=\Lg_zF\), and it intertwines all values of polynomials in \(\Lg_y\)
+and in \(\Lg_z\). In particular \(F(\rho(y)-1)=(\rho(z)-1)F\). Evaluation at \(\unit\) gives \(qy=qz\).
+Choose \(c(t)\in A\) with \(q\,c(t)=t\) for every \(t\in qA\). The map \(t\mapsto c(t)^{\circ q}\) from the finite
+set \(qA\) to itself is injective, hence surjective.
+\end{proof}
+
+\begin{thm}[Theorem~\ref{Cor}]\label{thm:corr}
+Let \(3m\le p+1\) and \(2m\le p-1\), and let \(A\) be a finite abelian group with \(p^nA=0\). For a brace on
+\(A\) with \(\C m\) write \(\Lg_a\unit=(0,\Log a)\). The map \(\Log\colon A\to A\) is bijective, and
+\begin{equation}\label{product}
+ \Lg_a(0,b)=(0,\Log(a)\cdot b)
+\end{equation}
+defines a pre-Lie product on \(A\) with \(\C m\). The brace is the group of flows of this product, and
+\(\Log=\Omega\). Conversely, the group of flows of a pre-Lie ring with \(\C m\) is a brace with \(\C m\), and
+\eqref{product} recovers the product.
+\end{thm}
+\begin{proof}
+By Lemma~\ref{lem:exp}, \(\Lg_a=(\rho(a)-1)Z\) for some \(Z\), so \(\Lg_a\) maps \(M\) into \(0\oplus A\). If
+\(\Log a=\Log b\), then \(\Lg_a-\Lg_b=\Lg_d\) for some \(d\) by Proposition~\ref{prop:absorb}, and
+\(\Lg_d\unit=0\). By \eqref{fix}, \(\rho(d)\unit=\unit\), so \(d=0\), \(\Lg_a=\Lg_b\) and \(a=b\). Hence \(\Log\) is
+bijective. For \(a\in A\) let \(\Lambda_a=\Lg_b\) with \(\Log b=a\). This is the unique element of the Lie ring
+\(\{\Lg_g\}\) with \(\Lambda_a\unit=(0,a)\), so \(\Lambda_{a+a'}=\Lambda_a+\Lambda_{a'}\). Thus
+\(\Lambda_a(c,x)=(0,ca+a\cdot x)\) with a biadditive product. By Proposition~\ref{prop:absorb} the commutator
+\([\Lambda_a,\Lambda_b]\) belongs to the Lie ring, and its value at \(\unit\) is \((0,a\cdot b-b\cdot a)\). Hence it
+equals \(\Lambda_{a\cdot b-b\cdot a}\), which is \eqref{prelie}. Products of \(m\) operators \(\Lambda_a\) satisfy
+\eqref{letters} by Proposition~\ref{prop:eval}(e). Evaluation at \(\unit\) and on \(0\oplus A[p]\) gives
+\(\C m\). Finally \(\Exp(\Lambda_{\Log a})=\rho(a)\), and comparison of \eqref{Hact} with \eqref{rho} shows
+\(W(\Log a)=a\) and \(V(\Log a,b)=a*b\).
+
+Conversely let \(A\) be a pre-Lie ring with \(\C m\). Its group of flows has \(\rho(a)=\Phi_a\) and
+\(\rho(a)-1=\Exp(\Lambda_{\Omega(a)})-1\). Again Proposition~\ref{prop:eval}(e) gives \(\C m\) for the brace.
+Moreover \(\Lg_a=\Lambda_{\Omega(a)}\) by Lemma~\ref{lem:exp}. Hence \(\Log=\Omega\), and \eqref{product} is the
+original product.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Correspondence.lean\#L103}{\lean{BraceSetup.recover}}, \href{\proofroot/Flow21123/Correspondence.lean\#L76}{\lean{Setup.recover}}, \href{\proofroot/Flow21123/Correspondence.lean\#L136}{\lean{correspondence}}}
+
+\begin{proof}[Proof of Theorem~\ref{Cor}]
+Part (a) is Theorem~\ref{thm:corr}. Part (b) follows from the last statement of Lemma~\ref{lem:exp} for
+\(\Lg_a=\Log(1+(\rho(a)-1))\), applied to \(\unit\) and to \((0,b)\). In degree \(j\) one performs \(v_p(j)\)
+divisions, followed by at least \(m\,v_p(j)\) multiplications. For (c) let \(f\colon A\to A'\) be additive,
+and use a common \(n\). The map \(F(c,x)=(c,f(x))\) satisfies \(F\Lambda_a=\Lambda_{f(a)}F\) if \(f\) preserves
+the pre-Lie products. Then \(F\) intertwines the roots and hence all values, so \(FH_a=H_{f(a)}F\),
+\(fW=Wf\), \(f\Omega=\Omega f\) and \(f(a\circ b)=f(a)\circ f(b)\). The converse is proved in the same way with
+\(\rho\) and \(\Log\).
+\end{proof}
+
+\subsection{Small rank}
+\begin{lem}\label{lem:rank}
+Let \(A\) be a finite abelian \(p\)-group with \(|A[p]|=p^r\), and let \((T_a)_{a\in A}\) be a family of
+endomorphisms of \(A\) such that all products of \(k\) of them vanish for some \(k\). Then products of \(r\)
+of them map \(A\) into \(pA\) and kill \(A[p]\).
+\end{lem}
+\begin{proof}
+Let \(C\subseteq N\) be subgroups of \(A\) stable under all \(T_a\) with \(|N/C|=p^r\). Let \(N_i\) be the set of
+\(x\in N\) which all products of \(i\) operators map into \(C\). Then \(N_0=C\) and \(N_i\subseteq N_{i+1}\). An
+element \(x\in N\) belongs to \(N_{i+1}\) if and only if \(T_ax\in N_i\) for all \(a\). Hence \(N_i=N_{i+1}\)
+implies \(N_i=N_{i+1}=\cdots=N\). So the chain grows strictly until it reaches \(N\), and \(N_r=N\). Apply this
+to \(pA\subseteq A\) and to \(0\subseteq A[p]\). Both quotients have order \(p^r\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{D}]
+Put \(m=r+1\). Lemma~\ref{lem:rank} gives \(\C m\) for every left nilpotent
+product. Conversely \(\C m\) implies left nilpotency by Lemma~\ref{lem:words}.
+For a brace the maps \(T_a=\lambda_a-1\) form a left nilpotent family.
+Indeed, take the increasing chain of common kernels of all words of length \(i\).
+Each term is invariant under the \(\lambda_a\). On a nonzero quotient by a term,
+the finite \(p\)-group \((A,\circ)\) fixes a nonzero element, by counting its
+orbits. A representative belongs to the next term. Thus the chain reaches \(A\).
+
+Theorem~\ref{Cor} applies if \(3m\le p+1\). Otherwise \(m\ge3\)
+and \(2m\le p-1\) under either alternative of Theorem~\ref{D}.
+Use the affine space
+\(M=\Z/p^{n+1}\oplus A\) with \(p^nA=0\). Every word of length \(m-1\) in the
+affine operators kills \(M[p]\). On \(0\oplus A[p]\) this follows from
+Lemma~\ref{lem:rank}. On the scalar summand, a multiple of \(p^n\) times
+the base point is killed by the first operator. This argument applies equally to
+the affine differences \(\rho(g)-1\) of the brace. It also holds for their logarithms.
+Indeed, a value in \(\cE_i\) annihilates any vector killed by every word of length
+\(i\), by taking the last \(i\) letters as an ordinary right factor in
+Lemma~\ref{lem:cut}(c). Apply this with \(i=m-1\).
+It follows by splitting off blocks of \(m\) letters that
+\[
+ |u|=ml-1,\quad l\ge1\quad\Longrightarrow\quad E(u)M[p^l]=0.
+\]
+
+\emph{The order bound.}
+Suppose \(N+r+1\le p\). Applying the chain argument of Lemma~\ref{lem:rank}
+to \(0\subseteq A\) shows that every word of length \(N\) in the linear
+operators vanishes. Every word of length at least \(N+1\) in the affine
+letters therefore vanishes. This also holds for the logarithms by the
+same right factor argument.
+
+Consider a word \(w\) occurring in a bracket divided by \(p^s\), with
+\(s\ge1\) and \(|w|\ge(p-1)s+1\). Write \(w=uv\), where \(|u|=ms-1\).
+Then
+\[
+ |v|\ge(p-1-m)s+2\ge p+1-m=p-r\ge N+1.
+\]
+Write \(v=Xv'\) with \(X\) a letter. Since \(|v|\ge ms+1\), we can
+apply the ordinary cut between \(uX\) and \(v'\). For \(x\in M\) take
+\(p^sy=E(v')x\). As \(E(v)x=0\), the vector \(E(X)y\) is killed by
+\(p^s\). Thus
+\[
+ \ev{p^{-s}w}x=E(u)E(X)y=0.
+\]
+All divided brackets in Proposition~\ref{prop:closed} and
+Lemma~\ref{lem:divided} vanish. This proves both closure assertions
+in the second alternative.
+
+\emph{The rank bound.}
+It remains to deal with \(3m=p+2\) in the first alternative. In
+Lemma~\ref{lem:sandwich} we may replace \(k+1\ge m(s+1)\) by
+\(k+2\ge m(s+1)\) for these families. In the proof take \(l+r'=s\)
+with \(ml\le |u|+1\), \(mr'\le |v|\) by the same division with remainder,
+using \(|u|+1\) in place of \(|u|\). The only new case has
+\(|u|=ml-1\), hence \(|v|\ge mr'+m-1\).
+As before the polynomial \(g=p^{-r'}\psi v\) has value
+\(p^l Q E(v)\). Now \(g\in\cE_{ml+1}\) since \(\psi\in\cE_{ms}\)
+and \(|v|\ge mr'+1\). For a term \(q w\) of \(g\) with \(p^bq\in\Zp\)
+and \(|w|\ge2mb+ml+1\), write \(w=Xw'\), with \(X\) a letter.
+In \(p^{-l}u q w\) make the cut after \(uX\), of length \(ml\), using
+Proposition~\ref{prop:eval}(d) on \(uX\) and \(qw'\). This produces
+\(E(u)E(X)y\) where \(p^ly=\ev{qw'}x\). Summing gives \(E(u)z\)
+for a root \(p^lz=\ev gx\). By the preceding annihilation it is independent
+of that root. Take \(z=QE(v)x\).
+
+Finally \((p-1)s+3\ge m(2s+1)\) for \(s\ge1\), by the argument of
+Lemma~\ref{lem:balance}. Thus the modified estimate suffices in
+Proposition~\ref{prop:closed} and Lemma~\ref{lem:divided}. All other steps use
+only \(2m\le p-1\). The homomorphism comparison gives the assertion on
+isomorphisms, and gives equality of the two automorphism groups inside
+\(\operatorname{Aut}(A,+)\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Rank.lean\#L137}{\lean{bounds\_and\_kill}}, \href{\proofroot/Flow21123/Rank.lean\#L219}{\lean{brace\_nil}}, \href{\proofroot/Flow21123/Sandwich.lean\#L209}{\lean{System.Room.sandwich}},
+\href{\proofroot/Flow21123/Rank.lean\#L255}{\lean{rank\_capacity}}, \href{\proofroot/Flow21123/RankDomain.lean\#L106}{\lean{rank\_hom}}, \href{\proofroot/Flow21123/Sandwich.lean\#L227}{\lean{System.Ends.divided}},
+\href{\proofroot/Flow21123/JointRank.lean\#L14}{\lean{size\_capacity}}, \href{\proofroot/Flow21123/JointRank.lean\#L39}{\lean{rank\_size}}}
+
+\begin{prop}[Domain in rank \(r\)]\label{prop:domain}
+For an odd prime \(p\), the series with \(m=r+1\) admit all the terms in
+\eqref{term} for all left nilpotent pre-Lie rings on finite abelian \(p\)-groups
+of rank \(r\) if and only if \(2r+3\le p\).
+\end{prop}
+\begin{proof}
+Sufficiency follows from Lemma~\ref{lem:rank} and Proposition~\ref{prop:defined}.
+Otherwise \(p\le2r+1\) and \(r\ge1\). On \(\mathbb F_p^r\) with coordinates
+numbered from zero let \(D\) shift a vector one position to the right, inserting
+zero, and set \(a\cdot b=a_0Db\). The left multiplications commute and products
+have initial coordinate zero, so the pre-Lie identity holds. Every word of
+length \(r\) acts by zero. Take \(a=(1,\dots,1)\). In degree \(p\) we need
+\(py=D^ia\) with \(i+r+1\le p-1\), so \(i<r\). The right side has coordinate
+\(i\) equal to \(1\), which is impossible.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/RankDomain.lean\#L93}{\lean{rank\_domain}}, \href{\proofroot/Flow21123/RankDomain.lean\#L66}{\lean{Shift.no\_term}}}
+
+\noindent
+If \(N\le r+2\) and \(2r+3\le p\), then \(N+r+1\le p\). Thus
+Theorem~\ref{D} gives the correspondence throughout this range, while the
+example above already has \(N=r\). This proves the exact bound for
+\(|pA|\le p^2\).
+\inlean{\href{\proofroot/Flow21123/JointRank.lean\#L29}{\lean{RealizesRank}}, \href{\proofroot/Flow21123/JointRank.lean\#L62}{\lean{rank\_two\_extra}}}
+
+\noindent
+For unrestricted order the largest rank through which the correspondence
+holds uniformly, with these cuts, lies between \(\lfloor(p-1)/3\rfloor\) and
+\(\lfloor(p-3)/2\rfloor\). The bounds agree for \(p=3,5,7\).
+The upper bound concerns availability of the prescribed divisions. It does not
+rule out a different convention on elementary abelian groups. For ranks between
+the two bounds, existence of the series alone does not establish the correspondence.
+For example, at \(p=11\) and \(r=4\), Theorem~\ref{D} covers \(N\le6\).
+The unrestricted-order assertion at this rank remains undecided here.
+
+\subsection{Both coordinate maps throughout the domain}\label{sec:isometry}
+
+Here we drop \(3m\le p+1\). There is no loss of bijectivity at the
+boundary of the correspondence.
+
+\begin{thm}\label{thm:isometry}
+Suppose \(2m\le p-1\) and \(p^n A=0\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt]
+\item On every pre-Lie ring with \(\C m\), the factorial map \(W\) is bijective,
+including when \(A\) is infinite.
+\item On every finite left brace with \(\C m\), the translation
+\(U(a)=(\Log\rho(a)\unit)_2\) is bijective.
+\end{enumerate}
+In either case, writing \(f=W\) or \(f=U\), we have for every \(s\ge0\)
+\begin{equation}\label{isometry}
+ f(b)-f(a)\in p^s A\quad\Longleftrightarrow\quad b-a\in p^s A .
+\end{equation}
+\end{thm}
+\begin{proof}
+We use naturality under projection. The argument for Theorem~\ref{Cor}(c)
+intertwines \(W\) or \(U\) under a homomorphism of pre-Lie rings or braces,
+respectively. This step only requires \(2m\le p-1\), since it concerns
+one series at a time. The exponent can be reduced under projection as well,
+by reducing the scalar summand. We may assume \(n\ge1\).
+
+\emph{The case \(pA=0\).}
+Use \(n=1\). In both closure proofs every Lie term with a denominator
+\(p^s\), \(s\ge1\), has degree at least \((p-1)s+1>2m\). Its value
+is zero by Proposition~\ref{prop:eval}(b). Thus in
+Proposition~\ref{prop:closed} only ordinary brackets with coefficients
+in \(\Zp\) remain. Equivalently, the exponential here is its truncation
+below degree \(p\). The orbit argument of Theorem~\ref{thm:group} gives
+bijectivity of \(W\). In Lemma~\ref{lem:divided} the conclusion now holds
+with value zero. The proof of Proposition~\ref{prop:absorb} gives additive
+closure, so the first part of Theorem~\ref{thm:corr} gives injectivity of
+\(U\). This proves the assertions over elementary abelian groups.
+
+\emph{A divisibility property of braces.}
+Write \(F_a=\rho(a)\), \(T_a=F_a-1\), \(\Lg_a=\Log F_a\).
+Here \(T_a\) acts on the full affine module. Denote by \(J_i\) the
+subgroup of values of \(\cE_i\) in the letters \(\Lg_a\).
+Then \(J_i J_j\subseteq J_{i+j}\), \(J_m M\subseteq pM\),
+\(F_a\in J_0\) and \(T_a\in J_1\). We claim that, with \(q=p^s\),
+\begin{equation}\label{pairdelta}
+ b-a\in qA\quad\Longrightarrow\quad T_b-T_a\in qJ_1 .
+\end{equation}
+Indeed \(a^{-1}\circ b\in qA\), by additivity of the linear part.
+The counting argument of Lemma~\ref{lem:roots} uses only \(2m\le p-1\)
+and yields \(F_b=F_a F_y^q\) for some \(y\). We have
+\[
+ F_y^q-1=q\Lg_y Z,\qquad
+ Z=\sum_{i\ge0}\frac{(q\Lg_y)^i}{(i+1)!}\in J_0 .
+\]
+The last series is evaluated by the word calculus. Indeed
+\(2m\,v_p((i+1)!)\le i\), so the factorization follows by multiplication
+in that calculus, without cancelling \(q\). Multiplication by \(F_a\)
+proves \eqref{pairdelta}. In particular the brace operation descends to
+\(A/pA\). In both settings the quotient satisfies \(\C m\), since
+\eqref{range} descends and forces all words with \(m-1\) operators to
+vanish on this quotient. By the elementary case, \(f\) induces a
+bijection modulo \(pA\).
+
+\emph{Pairs.}
+In \(A\times A\) take the additive subgroup
+\[
+ B_s=\{(a,b): b-a\in qA\}.
+\]
+With coordinatewise operations it is a pre-Lie ring or a brace. Closure
+in the brace case follows from \eqref{pairdelta}, and finiteness gives
+inverses. We verify \(\C m\) on \(B_s\). The annihilation of \(B_s[p]\)
+by \(m\) operators holds coordinatewise. For \eqref{range}, a product
+of \(m\) elements gives two values in \(pA\). They must differ by an
+element of \(pqA\), for then the two roots can be chosen congruent
+modulo \(qA\). In the pre-Lie case subtract the two products by changing
+one entry at a time. Each difference is \(q\) times another product of
+\(m\) elements. In the brace case the values are second coordinates
+of products of \(m\) affine differences applied to \(\unit\).
+By \eqref{pairdelta} the two operator products differ by an element
+of \(qJ_m\), which sends \(M\) into \(pqM\). This proves the claim.
+
+Naturality gives \(f_{B_s}(a,b)=(f(a),f(b))\), proving the reverse
+implication of \eqref{isometry}. For the forward implication induct
+on \(s\), starting with \(s=0\). If \(f(b)-f(a)\in pqA\), we have
+\((a,b)\in B_s\) by induction. The images of \((a,b)\) and \((a,a)\)
+agree modulo \(pB_s\). By injectivity on the first quotient of \(B_s\)
+these pairs agree modulo \(pB_s\), so \(b-a\in pqA\). At \(s=n\)
+this proves injectivity, hence also bijectivity for finite \(A\).
+
+\emph{Surjectivity without finiteness in (a).}
+Given \(y\in A\), suppose \(y-W(a)\in qA\). This holds initially for
+\(s=0\). Lift the pair \((W(a),y)\) modulo \(pB_s\) under \(W_{B_s}\)
+to a pair \((v,w)\). Then \(v-a\in pA\) by first-quotient injectivity
+on \(A\). Subtracting the diagonal pair \((v-a,v-a)\in pB_s\) gives a
+lift \((a,x)\) with the same image modulo \(pB_s\). Hence
+\((0,y-W(x))\in pB_s\), so \(y-W(x)\in pqA\). After \(n\) steps we
+have an actual preimage.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/FirstLayer.lean\#L23}{\lean{Defined.elementary}}, \href{\proofroot/Flow21123/Pairs.lean\#L78}{\lean{Pairs.bounds}}, \href{\proofroot/Flow21123/Isometry.lean\#L57}{\lean{Defined.improve}},
+\href{\proofroot/Flow21123/Isometry.lean\#L100}{\lean{orbit\_bijective}}, \href{\proofroot/Flow21123/Logarithm.lean\#L83}{\lean{LogInput.power}}, \href{\proofroot/Flow21123/PowerDiff.lean\#L57}{\lean{LogInput.delta}},
+\href{\proofroot/Flow21123/BracePairs.lean\#L96}{\lean{LogInput.paired\_bounds}}, \href{\proofroot/Flow21123/LogIsometry.lean\#L24}{\lean{LogInput.elementary}},
+\href{\proofroot/Flow21123/LogIsometry.lean\#L156}{\lean{translation\_bijective}}}
+
+\section{The obstruction for \texorpdfstring{\(3m\ge p+2\)}{3m >= p+2}}\label{sec:obstruction}
+In this section \(2m\le p-1\) and \(3m\ge p+2\). Then \(m\ge3\) and \(p\ge7\). Put \(k=m-2\ge1\) and
+\(\nu=p-2m+1\), so that \(2\le\nu\le m-1\).
+
+\subsection{A rational algebra}
+Let \(\mathbb V\) be the rational vector space with basis \(x_i,o_i,y_i,e_i,f_i\) \((i\ge0)\) and the
+following products of basis vectors. All products which are not listed are zero, and
+\(\binom ch=0\) for \(c<h\) or \(c<0\).
+\begin{equation}\label{table}
+\begin{aligned}
+ &x_0\cdot x_i=x_{i+1},\quad x_0\cdot y_i=y_{i+1},\quad x_0\cdot e_i=e_{i+1},\quad
+   x_0\cdot f_i=f_{i+1}\quad(i\ge0),\\
+ &x_0\cdot o_i=o_{i+1},\quad x_i\cdot o_0=o_i\quad(i\ge1),\qquad e_i\cdot o_0=f_i\quad(i\ge0),\\
+ &y_j\cdot x_i=(-1)^{k-i}\tbinom{j-k-1}{k-i}\,e_{j-2k-1+i}\quad(0\le i\le k),\\
+ &y_j\cdot o_i=(-1)^{k-i}\tbinom{j-k-1}{k-i}\,f_{j-2k-1+i}\quad(1\le i\le k),\\
+ &y_j\cdot o_0=(-1)^k\tbinom{j-k-1}{k+1}\,f_{j-2k-2}.
+\end{aligned}
+\end{equation}
+In particular \(x_0\cdot o_0=0\), \(e_0=y_{k+1}\cdot x_k\), and \(L_{y_j}=0\) for \(j\le k\). For \(v\in\mathbb V\)
+let \(v_x(i)\), \(v_o(i)\) and so on be its coordinates.
+
+\begin{lem}\label{lem:defect}
+For \(a,b,c\in\mathbb V\) one has \((a\cdot b)\cdot c-a\cdot(b\cdot c)-(b\cdot a)\cdot c+b\cdot(a\cdot c)=
+\delta(a,b)\,\big(c_x(k)\,e_0+c_o(k)\,f_0\big)\), where
+\(\delta(a,b)=a_x(0)b_y(k)-b_x(0)a_y(k)\).
+\end{lem}
+\begin{proof}
+We compare \(L_{a\cdot b-b\cdot a}\) with \([L_a,L_b]\) for basis vectors \(a,b\). Let \(a=x_0\), \(b=y_j\), and
+put \(t=j-k-1\). On \(x_i\) with \(h=k-i\ge0\), Pascal's rule gives
+\[
+ [L_{x_0},L_{y_j}]x_i=(-1)^h\Big(\tbinom th+\tbinom t{h-1}\Big)e_{t+1-h}=(-1)^h\tbinom{t+1}he_{t+1-h}
+ =y_{j+1}\cdot x_i\qquad(t\ge0),
+\]
+and \((y_j\cdot x_0)\cdot x_i=0\). For \(t=-1\) the left side is zero and the right side is \(e_0\) if \(h=0\)
+and zero otherwise. For \(t<-1\) both are zero. The same calculation applies to \(o_i\) with \(i\ge1\). On
+\(o_0\) we have \(x_0\cdot o_0=0\) and \((y_j\cdot x_0)\cdot o_0=(-1)^k\binom tkf_{t-k}\), and the claim is
+\(\binom t{k+1}=\binom{t+1}{k+1}-\binom tk\). On \(y_i,e_i,f_i\) all terms vanish. For \(a=x_i\), \(b=y_j\) with
+\(i\ge1\) only \(o_0\) matters, where \([L_{x_i},L_{y_j}]o_0=-y_j\cdot o_i=-(y_j\cdot x_i)\cdot o_0\). The pairs
+\((x_0,x_i)\) and \((x_0,e_i)\) are checked on \(o_0\) in the same way. In all remaining cases the operators
+commute and the product \(a\cdot b-b\cdot a\) acts as zero.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Obstruction.lean\#L212}{\lean{Obstruction.act\_symm}}, \href{\proofroot/Flow21123/Obstruction.lean\#L91}{\lean{Obstruction.star\_shift}}}
+
+\subsection{A lattice and an ideal}
+Let \(\Lambda\subseteq\mathbb V\) be the set of vectors whose coordinates satisfy the lower bounds for the
+\(p\)-adic valuation in the following table, and let \(I\) be defined by the bounds in the last row. The
+bounds refer to the ranges \(0\le i\le m-2\) for \(x_i,o_i\), \(0\le i\le p-1\) for \(y_i\), and
+\(0\le i\le\nu\) for \(e_i,f_i\). There is no condition on the coordinates outside these ranges. By \eqref{table} these coordinates of the
+factors have no influence on the coordinates of a product inside the ranges.
+\begin{equation}\label{lattice}
+\begin{array}{@{}l@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c@{}}
+\text{coordinate}&x_i,\ o_i&y_i&e_i&f_i\\[2pt]
+\hline\rule{0pt}{2.8ex}
+\Lambda&0&-\lfloor\frac i{m-1}\rfloor&-2-\lfloor\frac i{m-1}\rfloor&-2-\lfloor\frac{i+1}{m-1}\rfloor\\[4pt]
+I&5&2-\lfloor\frac im\rfloor&0&0
+\end{array}
+\end{equation}
+
+\begin{prop}\label{prop:lattice}
+\(I\) is a two-sided ideal of the ring \(\Lambda\), and \(A=\Lambda/I\) is a finite pre-Lie ring with
+\(p^5A=0\) and \(\C m\).
+\end{prop}
+\begin{proof}
+For \(r\ge0\) let \(\Lambda_r\) be defined by the bounds for \(\Lambda\) with \(i\) replaced by \(i-r\) (for
+\(x_i\) and \(o_i\) use \(-\lfloor(i-r)/(m-1)\rfloor\)). Then \(\Lambda_0=\Lambda\) and
+\(\Lambda_{m-1}=p\Lambda\) up to coordinates outside the ranges. We claim
+\begin{equation}\label{up}
+ \Lambda\cdot\Lambda_r\subseteq\Lambda_{r+1}.
+\end{equation}
+Multiplication by \(x_0\) raises the index by one. For the other products in \eqref{table} the claim
+follows from \(\lfloor\alpha\rfloor+\lfloor\beta\rfloor\le\lfloor\alpha+\beta\rfloor\). For instance the
+coordinate \(e_n\) of \(y_j\cdot x_i\) has \(j=n-1-i+2(m-1)\), and
+\[
+ -\Big\lfloor\frac j{m-1}\Big\rfloor-\Big\lfloor\frac{i-r}{m-1}\Big\rfloor
+ =-2-\Big\lfloor\frac{n-1-i}{m-1}\Big\rfloor-\Big\lfloor\frac{i-r}{m-1}\Big\rfloor
+ \ge-2-\Big\lfloor\frac{n-(r+1)}{m-1}\Big\rfloor .
+\]
+The coordinate \(f_n\) of \(y_j\cdot o_0\) has \(j=n+2(m-1)\), and the other cases are similar. All indices
+\(j\) of \(y_j\) which occur are at most \(\nu+2(m-1)=p-1\). By \eqref{up}, \(\Lambda\) is a ring and products of
+\(m-1\) left multiplications map \(\Lambda\) into \(p\Lambda+I\). This is \eqref{range}.
+
+For \(0\le r\le m\) let \(I_r\) be defined by the bounds
+\[
+ 4-\Big\lfloor\frac{i-r}m\Big\rfloor\ (x_i,o_i),\qquad 1-\Big\lfloor\frac{i-r}m\Big\rfloor\ (y_i),\qquad
+ -1-\Big\lfloor\frac{i-r}m\Big\rfloor\ (e_i,f_i).
+\]
+Since \(\nu\le m-1\), we have \(I_m=I\), and \(I_0\) contains every \(v\) with \(pv\in I\). Moreover
+\(\Lambda\cdot I_r\subseteq I_{r+1}\) for \(r<m\) and \(\Lambda\cdot I\subseteq I\). For the products
+\(x_0\cdot v\) and \(x_i\cdot o_0\) this is clear. In the products of \(y_j\) and \(e_i\) with \(x_i\) and \(o_i\) a coordinate \(x_i\) or \(o_i\) of valuation at least \(4\) is multiplied by a
+coordinate of valuation at least \(-3\), because \(p-1\le3(m-1)\). The result has valuation at least \(1\), and
+the bounds for \(e_i\) and \(f_i\) in \(I_{r+1}\) are at most \(1\). Hence products of \(m\) left
+multiplications send every \(v\in\Lambda\) with \(pv\in I\) into \(I\), which is \eqref{torsion} for \(i=1\). The
+inclusion \(I\cdot\Lambda\subseteq I\) is checked in the same way with \(p-1<3m\).
+
+By Lemma~\ref{lem:defect} the pre-Lie identity holds on \(\Lambda\) up to integral multiples of \(e_0\) and
+\(f_0\), which belong to \(I\). The quotient is finite, since only finitely many coordinates carry
+conditions, and \(p^5\Lambda\subseteq I\). Indeed on \(x,o\) the difference of the two bounds is
+five, while for the remaining coordinates the lower bound for \(\Lambda\) is at least \(-3\)
+and that for \(I\) is at most two.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Levels.lean\#L280}{\lean{Obstruction.model}}, \href{\proofroot/Flow21123/Levels.lean\#L117}{\lean{Obstruction.lat\_step}}, \href{\proofroot/Flow21123/Levels.lean\#L168}{\lean{Obstruction.tor\_step}}}
+
+\noindent
+Each retained coordinate with bounds \(l\le t\) contributes \(p^{t-l}\) classes,
+represented by \(p^l a\) for \(0\le a<p^{t-l}\), since reduction of \(\Zp\) modulo
+\(p^{t-l}\) gives \(\Z/p^{t-l}\Z\). Thus the order is \(p^{\sum(t-l)}\).
+For \(p=7\), \(m=3\), the five contributions to the exponent in column order
+\(x,o,y,e,f\) are \(10,10,18,7,8\), giving \(7^{53}\).
+\inlean{\href{\proofroot/Flow21123/Card.lean\#L102}{\lean{Obstruction.order\_formula}}, \href{\proofroot/Flow21123/Card.lean\#L107}{\lean{Obstruction.order\_seven}}}
+
+\noindent Let \(a,x\in\Lambda\). By \eqref{up}, inside the ranges
+the coordinates of \(L_a^{(m-1)s}x\) are those of an element of \(p^s\Lambda\). Since \(2ms_j\le j-1\), the
+elements \(L_a^{j-1}x/j!\) belong to \(\Lambda\) and induce the admissible terms of \(A\). Therefore \(W\) and
+\(V\) are induced by the usual rational series on \(\Lambda\), truncated in a sufficiently large degree.
+
+\subsection{Failure of associativity}
+Let \(\sum_{i\ge0}g_it^i=te^t/(e^t-1)\). Then \(\frac{e^t-1}t\sum g_it^i=e^t\), that is
+\begin{equation}\label{g}
+ \sum_{j=0}^n\frac{g_{n-j}}{(j+1)!}=\frac1{n!}\qquad(n\ge0).
+\end{equation}
+By induction \(g_i\in\Zp\) for \(i\le p-2\), and then \(g_{p-1}\in-\frac1{p!}+\Zp\). Put
+\begin{equation}\label{c}
+ c=x_0+\sum_{i=0}^{p-1}g_iy_i\in\Lambda .
+\end{equation}
+
+\begin{lem}\label{lem:c}
+In \(A\) one has \(W(c)=W(x_0)+y_0+V(x_0,y_0)\), \(x_0\cdot o_0=y_0\cdot o_0=y_0\cdot y_0=0\) and
+\(c\cdot o_0\ne0\).
+\end{lem}
+\begin{proof}
+The right side of the first equation is \(\sum_jx_j/(j+1)!+\sum_ny_n/n!\). Let \(c'=c-x_0\). Left
+multiplication by \(c'\) kills all \(y_i\) and \(e_i\), so
+\[
+ L_c^jc=x_j+\sum_ig_iy_{i+j}+\sum_{i=0}^{j-1}L_{x_0}^i(c'\cdot x_{j-1-i}) .
+\]
+By \eqref{g} the coordinates of \(W(c)\) at \(y_n\) with \(n\le p-1\) are \(1/n!\). It remains to show that the
+last sum, divided by \((j+1)!\), has integral coordinates at \(e_n\) for \(n\le\nu\). The coordinate of
+\(c'\cdot x_{i'}\) at \(e_n\) involves \(g_q\) with \(q=n+(k-i')+k+1\le\nu+2k+1=p-2\) and is integral. A term with
+index \(i\) contributes to \(e_n\) only if \(i\le n\) and \(j-1-i\le k\). Hence \(j\le\nu+k+1=p-m\), and \((j+1)!\)
+is prime to \(p\).
+
+The products of \(o_0\) with \(x_0\) and \(y_0\) and the square of \(y_0\) vanish by \eqref{table}. Finally the
+coordinate of \(c\cdot o_0\) at \(f_\nu\) is \((-1)^k\binom{p-m}{m-1}g_{p-1}\). The binomial coefficient is
+not divisible by \(p\), and \(m-1\le p-m\). So the valuation is \(-1\), and \(c\cdot o_0\notin I\).
+\end{proof}
+
+\begin{thm}[Theorem~\ref{B}(b)]\label{thm:obstruction}
+On \(A=\Lambda/I\) the map \(W\) is bijective, and \eqref{law} is not associative.
+\end{thm}
+\begin{proof}
+Give \(x_i,y_i\) the weight \(i\), \(o_i\) the weight \(i+1\), \(e_i\) the weight \(i+2k+2\) and \(f_i\) the weight
+\(i+2k+3\). By \eqref{table} the weight of a product is larger than the weight of each factor. If
+\(a,b\in\Lambda\) and \(a-b\) is a sum of terms of weight at least \(d\), then all terms of
+\(W(a)-W(b)-(a-b)\) have weight at least \(d+1\). Suppose \(W(a)-W(b)\in I\). By induction on \(d\), changing
+\(b\) by an element of \(I\) in each step, we find for every \(d\) an element \(\iota\in I\) such that all terms of
+\(a-b-\iota\) have weight at least \(d\). For large \(d\) this gives \(a-b\in I\). So \(W\) is injective on \(A\),
+and bijective since \(A\) is finite.
+
+By \eqref{fix} and \eqref{Hact}, which hold for \(2m\le p-1\), \(V(a,b)=0\) if and only if \(a\cdot b=0\). Since
+\(y_0\cdot y_0=0\), also \(W(y_0)=y_0\) and \(\Omega(y_0)=y_0\). Put \(u=W(x_0)\). By Lemma~\ref{lem:c},
+\(u\circ y_0=u+y_0+V(x_0,y_0)=W(c)\), so
+\[
+ (u\circ y_0)\circ o_0=u+y_0+V(x_0,y_0)+o_0+V(c,o_0).
+\]
+On the other hand \(y_0\circ o_0=y_0+o_0\) and
+\(u\circ(y_0+o_0)=u+y_0+o_0+V(x_0,y_0)+V(x_0,o_0)=u+y_0+o_0+V(x_0,y_0)\). If the operation were associative,
+then \(V(c,o_0)=0\) and \(c\cdot o_0=0\), a contradiction.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Threshold.lean\#L503}{\lean{Obstruction.W\_bij}}, \href{\proofroot/Flow21123/Threshold.lean\#L538}{\lean{Obstruction.not\_associative}}, \href{\proofroot/Flow21123/Main.lean\#L124}{\lean{obstruction}}}
+
+\noindent
+Theorem~\ref{B} is now proved. Its last statement follows from (a), (b), (c), because for a prime \(p\)
+and \(m\ge2\) one of \(3m\le p+1\), \(2m\le p-1<3m-2\), \(2m\ge p+1\) holds. (The case \(p=2m\) is
+excluded for \(m\ge2\).)
+
+\subsection{Sharpness for the inverse construction}
+For any brace satisfying \(\C m\) in the range \(2m\le p-1\), put
+\(F_a(c,x)=(c,ca+\lambda_a x)\), \(T_a=\lambda_a-1\).
+Even without \(3m\le p+1\), the endomorphisms \(F_a-1\) satisfy \eqref{letters}.
+Write
+\[
+ (\Log F_a)\unit=(0,U(a)),\qquad (\Log F_a)(0,b)=(0,J_a(b)).
+\]
+These are precisely the two sums on the right of \eqref{inverse}. In fact use
+\eqref{term} with \(T_a\) in place of \(L_a\), \(v_p(j)\) in place of \(s_j\),
+and the unit \(j/p^{v_p(j)}\) with sign \((-1)^{j-1}\).
+The same argument as in Proposition~\ref{prop:defined} gives existence and
+uniqueness, since \(v_p(j)\le v_p(j!)\). All partial sums through a degree
+at least \(2mn\) have stabilized. For an additive map \(L:A\to\End(A)\),
+the equation \(J_a=L_{U(a)}\) for all \(a\) is equivalent to
+\begin{equation}\label{graph}
+ \text{for every }a\text{ there exists }x\text{ with }\Log F_a(c,b)=(0,cx+L_x b)
+ \quad\text{for all }c,b .
+\end{equation}
+Evaluation at \(\unit\) forces \(x=U(a)\). The first coordinate vanishes by
+factorization of the logarithm, so the two tests at \(\unit\) and on \(0\oplus A\)
+suffice. In particular this criterion does not assume that \(U\) is a permutation.
+\inlean{\href{\proofroot/Flow21123/Series.lean\#L203}{\lean{log\_term}}, \href{\proofroot/Flow21123/LogSeries.lean\#L15}{\lean{log\_series}}, \href{\proofroot/Flow21123/Inverse.lean\#L12}{\lean{LogGraph}}, \href{\proofroot/Flow21123/LogSeries.lean\#L36}{\lean{log\_graph\_iff}}}
+
+\begin{thm}\label{thm:inverse}
+Suppose \(m\ge2\) and \(2m\le p-1\). Every finite left brace of \(p\)-power
+order satisfying \(\C m\) admits a pre-Lie product with \(\C m\) satisfying
+\eqref{inverse} if and only if \(3m\le p+1\). If \(3m\ge p+2\), there is
+such a brace with \(p^5 A=0\) and bijective \(U\) for which \eqref{graph} fails for every additive \(L\).
+\end{thm}
+\begin{proof}
+The positive direction is Theorem~\ref{Cor}. For the converse take precisely
+the ring \(A=\Lambda/I\) of Proposition~\ref{prop:lattice}, and temporarily
+write \(P_a\) for its original left multiplication.
+Use its affine operators \(\Lambda_a\) from \eqref{affine}. We compare
+\[
+ H_a=\Exp(\Lambda_a),\qquad
+ K_a=1+\sum_{j=1}^{p-1}(j!)^{-1}\Lambda_a^j .
+\]
+The difference matters even when ordinary words of length \(p\) vanish.
+
+\smallskip\noindent
+\emph{Vanishing of ordinary words.}
+Assign depth \(i\) to \(x_i,o_i,y_i\) and \(i+k+1\) to \(e_i,f_i\).
+By \eqref{table}, multiplication by an arbitrary element on the left
+raises the depth of the right operand by at least one in each nonzero term.
+For instance, a product with \(y_j\) on the left and \(x_i\) or \(o_i\)
+on the right has output depth at least \(k+1>i\), and
+\(x_i\cdot o_0\) occurs only for \(i\ge1\). Thus a word of length \(p-1\)
+in left multiplications can reach only \(y_{p-1}\) among the retained coordinates.
+On an input \(v\) this coordinate equals
+\[
+ v_y(0)\prod_{\ell=1}^{p-1}(a_\ell)_x(0).
+\]
+For inputs in \(\Lambda\) the coefficient is \(p\)-integral. The bound
+for \(I\) there is \(2-\lfloor(p-1)/m\rfloor=0\).
+So all these words are zero on \(A\), and all affine words of length \(p\)
+are zero on \(M\).
+
+\smallskip\noindent
+\emph{A brace from the shorter exponential.}
+The operators \(\Lambda_a\) form a Lie ring. Modulo words of length \(p\)
+all terms of the exponential and logarithm have denominators prime to \(p\).
+By Proposition~\ref{prop:bch} and purity, the logarithm of the product of
+two such exponentials is a sum of brackets with coefficients in \(\Zp\), since
+in degrees below \(p\), \((p-1)s+1\le |w|\) forces \(s=0\).
+Evaluating these ordinary polynomials gives \(K_aK_b=K_c\) for some \(c\).
+The inverse is \(K_{-a}\), and the degree-\((p-1)\) logarithm recovers
+\(\Lambda_a\). If \(K_a\unit=\unit\) this logarithm annihilates \(\unit\),
+so \(a=0\). The orbit map \(a\mapsto(K_a\unit)_2\) is injective, hence
+bijective by finiteness. Label \(K_a\) by its translation to get a regular
+affine group and thus a brace, as in Section~\ref{sec:lietogroup}.
+The differences \(K_a-1\) are polynomials without constant term in the
+original letters with integral-at-\(p\) coefficients, so their products of
+length \(m\) satisfy \eqref{letters}. Testing those products on \(\unit\)
+and \(0\oplus A[p]\) gives \(\C m\) for this brace.
+
+\smallskip\noindent
+\emph{Agreement on additive generators.}
+If \(a\) has a representative with \(a_x(0)=0\) or \(a_y(0)=0\),
+the terms \(L_a^{j-1}a\) for \(j\ge p\) vanish in the retained
+\emph{rational} coordinates before division, by the depth calculation.
+The same holds for \(L_a^{j-1}(a\cdot b)\) for every \(a,b\), since
+\((a\cdot b)_y(0)=0\). The rational evaluation on the lattice now gives
+\(K_a=H_a\) for all such \(a\). This set generates \(A\) additively,
+as one sees by splitting off the \(y\)-coordinates of a representative.
+
+\smallskip\noindent
+\emph{Contradiction.}
+Assume \eqref{graph} for the brace just constructed. For each of these
+generators, the divided logarithm of \(K_a=H_a\) equals \(\Lambda_a\).
+Its translation is \(a\), hence \(L_a=P_a\) on the generators. Additivity
+implies \(L=P\). Now every affine operator \(F_b\) of this brace satisfies
+\(\Log F_b=\Lambda_x\) for some \(x\). Exponentiation gives \(F_b=H_x\),
+and evaluating at \(\unit\) gives \(W(x)=b\). By Theorem~\ref{thm:obstruction}
+the divided orbit \(W\) is bijective, hence \(F_b=H_{W^{-1}(b)}\).
+By \eqref{Hact} the brace operation would be exactly the nonassociative
+operation of that theorem. This is impossible.
+
+\smallskip\noindent
+\emph{The translation in this example.}
+Write \(W_0(a)=(K_a\unit)_2\), \(\delta(a)=W(a)-W_0(a)\).
+For a representative \(v\in\Lambda\) of \(a\), this difference is represented by
+\[
+ d(v)=\frac{1}{p!}L_v^{p-1}v .
+\]
+Indeed all degrees above \(p\) vanish on retained coordinates and the lower
+terms agree. The only possible retained coordinate of \(d(v)\) is
+\(v_x(0)^{p-1}v_y(0)/p!\) at \(y_{p-1}\).
+In particular \(P_a\delta(a)=0\), and adding \(d(v)\) to \(v\) does
+not change either initial coordinate. Hence
+\(\delta(a+\delta(a))=\delta(a)\).
+
+The two operators \(K_a,H_a\) agree on \(0\oplus A\) for every \(a\), as
+proved above. The restriction \(T\) of \(H_a-1\) to this summand kills
+\(\delta(a)\) by \eqref{fix}. In comparing their divided logarithms at
+\(\unit\), the starting vectors for \eqref{term} differ by \(\delta(a)\).
+For every \(j\ge2\) choose a cut after at least one application of \(T\)
+to these vectors. Such a cut exists. For \(s=v_p(j)>0\) use
+\(i=\max(1,ms-1)\) and \(2ms\le j-1\), and for \(s=0\) use \(i=1\).
+The powers then agree, so the logarithms differ only in the linear term.
+Since \(\Log H_a=\Lambda_a\), we obtain
+\[
+ U(W_0(a))=a-\delta(a).
+\]
+Substitution of \(a+\delta(a)\) in this identity proves surjectivity,
+hence bijectivity on the finite group. The failure of \eqref{graph}
+therefore persists even when the first equation of \eqref{inverse}
+gives a permutation. This also verifies Theorem~\ref{thm:isometry}(b)
+directly on these examples as far as bijectivity is concerned.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Short.lean\#L137}{\lean{Short.closed}}, \href{\proofroot/Flow21123/Orbit.lean\#L187}{\lean{Defined.short\_bounds}}, \href{\proofroot/Flow21123/Dual.lean\#L81}{\lean{Obstruction.stop}},
+\href{\proofroot/Flow21123/Dual.lean\#L133}{\lean{Obstruction.short\_agrees}}, \href{\proofroot/Flow21123/Inverse.lean\#L68}{\lean{Obstruction.dual\_fails}},
+\href{\proofroot/Flow21123/Permutation.lean\#L76}{\lean{Obstruction.log\_param}}, \href{\proofroot/Flow21123/Permutation.lean\#L124}{\lean{inverse\_permutation}}, \href{\proofroot/Flow21123/Inverse.lean\#L118}{\lean{inverse\_threshold}}}
+
+\section{The number of divisions}\label{sec:rigid}
+Let \(r(j),t(j)\ge0\) be given for \(j\ge1\). In this section \(W\) and \(V\) are formed as in \eqref{term} and
+\eqref{WV}, but with \(r(j)\) respectively \(t(j)\) in place of \(s_j\) for the number of divisions. The units
+\(\gamma_j\) are unchanged. Terms need not exist. If they exist for all inputs, then
+\(m\,r(j)\le j-1\) and \(m\,t(j)\le j-1\). Let \(p\ge5\) and \(m\ge2\).
+
+\subsection{Rings of rank two}
+Let \(h,N\ge1\), \(\varepsilon\in\{0,1\}\), \(R=\Z/p^N\Z\) and
+\begin{equation}\label{tests}
+ A=R^2,\qquad a\cdot b=p^ha_1\,(\varepsilon b_1,b_2).
+\end{equation}
+The operators \(L_a\) commute and the first coordinate of \(a\cdot b-b\cdot a\) is zero, so this is a pre-Lie
+ring. It satisfies \(\C2\), and hence \(\C m\), because \(L_aA\subseteq pA\) and \(L_aA[p]=0\). For numbers \(r\) as above put
+\[
+ g_r(x)=\sum_{j=1}^{2N+1}\gamma_j^{-1}p^{h(j-1)-r(j)}x^{j-1},\qquad G_r(x)=x\,g_r(x),\qquad F_r(x)=1+p^hG_r(x)
+\]
+for \(x\in R\). Since \(2r(j)\le j-1\), the exponents are at least \((j-1)/2\).
+
+\begin{lem}\label{lem:tests}
+If the series with \(r,t\) are defined on \eqref{tests}, then
+\[
+ W(a)=(\varepsilon G_r(a_1)+(1-\varepsilon)a_1,\ g_r(a_1)a_2),\qquad
+ V(a,b)=(F_t(a_1)-1)(\varepsilon b_1,b_2).
+\]
+The map \(W\) is bijective. If \(F_t(x)=F_t(y)\), then \(F_{r}(x)=F_{r}(y)\). Finally
+\(F_s(x+y)=F_s(x)F_s(y)\) for \(s(j)=v_p(j!)\).
+\end{lem}
+\begin{proof}
+Put \(\pi b=(\varepsilon b_1,b_2)\). For \(i\ge1\) we have \(L_a^ib=p^{hi}a_1^i\,\pi b\). Let \(j\ge2\) and let
+\(\gamma_jz=L_a^{l}y\) with \(p^{r(j)}y=L_a^{i}b\) and \(l=j-1-i\). If \(r(j)>0\), then \(l\ge2r(j)>0\) and
+\[
+ L_a^ly=p^{hl-r(j)}a_1^l\,\pi\big(p^{r(j)}y\big)=p^{h(j-1)-r(j)}a_1^{j-1}\pi b .
+\]
+The result is the same for \(r(j)=0\). Terms with \(j\ge2N+2\) vanish. This gives the formulas. Each
+\(g_r(x)\) lies in \(1+pR\) and is a unit, and \(G_r(x)-G_r(y)=(x-y)v\) with \(v\in1+pR\), by the factorization of
+\(x^j-y^j\). Hence \(W\) is bijective, and \(F_t(x)=F_t(y)\) is equivalent to \(p^h(x-y)=0\) for every \(t\). The
+last statement is the associativity in Theorem~\ref{thm:group}, applied with \(m=2\) and \(\varepsilon=0\) to
+\(W(x,0)\), \(W(y,0)\) and \((0,1)\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/TestRings.lean\#L207}{\lean{Test.local\_formulas}}, \href{\proofroot/Flow21123/TestRings.lean\#L258}{\lean{Test.orbit\_bij}}, \href{\proofroot/Flow21123/TestRings.lean\#L283}{\lean{Test.F\_mul}}}
+
+\subsection{The rule which tests the index}
+\begin{proof}[Proof of Theorem~\ref{E}(b)]
+Take \(h=1\), \(N=p+1\), \(\varepsilon=0\), and let \(t(j)=v_p(j!)\) if \(p\mid j\) and \(t(j)=0\) otherwise. By
+Lemma~\ref{lem:tests}, \(W\) and hence \(\Omega\) preserve the first coordinate, and
+\(a\circ b=(a_1+b_1,a_2+F_t(a_1)b_2)\). The second coordinate of the associator of \(e,e,z\) is
+\(F_t(2)-F_t(1)^2\). We compare \(t\) with \(s(j)=v_p(j!)\). They differ in degree \(p+1\) for the first time.
+In degrees \(j\ge p+2\) both terms of \(F\) vanish modulo \(p^{p+1}\), since \(j-v_p(j!)\ge p+1\). Therefore
+\[
+ F_s(x)-F_t(x)=\kappa x^{p+1},\qquad\kappa=\gamma_{p+1}^{-1}p^p .
+\]
+Here \(\gamma_{p+1}=(p-1)!\,(p+1)\equiv-1\pmod p\) by Wilson's theorem, so \(\kappa=-p^p\). Since
+\(F_s(2)=F_s(1)^2\), \(F_s(1)\equiv1\pmod p\), \(p\kappa=\kappa^2=0\) and \(2^{p+1}\equiv4\pmod p\),
+\[
+ F_t(2)-F_t(1)^2=-2^{p+1}\kappa+2\kappa F_s(1)-\kappa^2=-2\kappa=2p^p .\qedhere
+\]
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Index.lean\#L139}{\lean{Test.index\_defect}}, \href{\proofroot/Flow21123/Index.lean\#L159}{\lean{Test.index\_exists}}, \href{\proofroot/Flow21123/Readings.lean\#L29}{\lean{mixed\_index}}}
+
+\noindent
+For \(p=11\) this is the ring \((\Z/11^{12}\Z)^2\), with associator \((0,2\cdot11^{11})\). The rule fails
+already for the identity \((e\circ e)\circ z=e\circ(e\circ z)\), so the operation is not even a pseudobrace
+in the sense of Section~\ref{sec:pseudo}.
+
+\subsection{Rigidity}
+For an operation \(\circ\) let \(\ell_X(Y)=X\circ Y\). In a group \(\ell_X^k(0)\) is the \(k\)-th power of \(X\).
+
+\begin{thm}\label{thm:rigid}
+Let \(p\ge5\), \(m\ge2\), and let \(r,t\) be arbitrary. Suppose that for all rings \eqref{tests} with
+\(h\ge2\), \(N\ge1\), \(\varepsilon\in\{0,1\}\) the series are defined and there is a right inverse \(\Omega\) of
+\(W\) such that
+\begin{equation}\label{power}
+ \ell_{\ell_X^p(0)}(Y)=\ell_X^p(Y)\qquad\text{for }X=W(1,0),\ Y=(0,1).
+\end{equation}
+Then \(r(j)=t(j)=v_p(j!)\) for all \(j\ge1\). If \(2m\le p-1\), the converse also holds.
+\end{thm}
+\begin{proof}
+Let \(s(j)=v_p(j!)\). Suppose that \(u(j)\) are numbers with \(2u(j)\le j-1\) and that \(d\) is the first degree
+with \(u(d)\ne s(d)\). Then \(d\ge2\). Take
+\begin{equation}\label{modulus}
+ h=d+3,\qquad N=hd-\max(u(d),s(d))+2 .
+\end{equation}
+For \(j>d\) we have \(hj-u(j)\ge(h-1)j+1\ge hd+3>N\), and the same holds for \(s\). Hence
+\begin{equation}\label{single}
+ F_u(x)-F_s(x)=Cx^d,\qquad C=\gamma_d^{-1}\big(p^{hd-u(d)}-p^{hd-s(d)}\big),\qquad p^2C=0,\quad pC\ne0 .
+\end{equation}
+
+\emph{A recursion.} Let \(v\in\{u,s\}\). We claim that there is no sequence \((S_k)\) in \(R\) with
+\begin{equation}\label{recursion}
+ S_0=1,\qquad S_{k+1}=F_u(1)+F_v(1)(S_k-1),\qquad S_p=F_u(p).
+\end{equation}
+Put \(B_k=F_s(k)=F_s(1)^k\). Then \(B_{k+1}=F_s(1)+F_s(1)(B_k-1)\), and
+\[
+ S_{k+1}-B_{k+1}=C+F_v(1)(S_k-B_k)+(F_v(1)-F_s(1))(B_k-1).
+\]
+Here \(F_v(1)-F_s(1)\in\{0,C\}\), and \(F_v(1)-1\) and \(B_k-1\) are divisible by \(p^2\) and annihilate \(C\). By
+induction \(S_k-B_k=kC\). So \(S_p-B_p=pC\ne0\), whereas \(F_u(p)-F_s(p)=Cp^d=0\). This is a contradiction.
+
+\emph{The action.} Let \(\varepsilon=0\), \(\ell_X^k(0)=(q_k,0)\) and \(z=(\Omega(q_p,0))_1\). The second
+coordinate of \(\ell_X^k(Y)\) is \(F_t(1)^k\), so \eqref{power} says \(F_t(z)=F_t(1)^p\). By
+Lemma~\ref{lem:tests}, \(q_k=k\) and \(z=p\). Hence \(S_k=F_t(1)^k\) satisfies \eqref{recursion} with
+\(u=v=t\), for all \(h\) and \(N\). Therefore \(t=s\).
+
+\emph{The orbit.} Let \(\varepsilon=1\). Now \(q_{k+1}=G_r(1)+F_s(1)q_k\), \(G_r(z)=q_p\) and
+\(F_s(z)=F_s(1)^p=F_s(p)\). By Lemma~\ref{lem:tests}, \(F_r(z)=F_r(p)\). Hence \(S_k=1+p^hq_k\) satisfies
+\eqref{recursion} with \(u=r\), \(v=s\), and \(r=s\).
+
+If \(r=t=s\) and \(2m\le p-1\), then the series are defined for \(\C m\). They agree with the series for
+\(\C2\), because an admissible term for \(m\) is an admissible term for \(2\). By Theorem~\ref{thm:group} with
+\(m=2\) the operation is associative.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Rigidity.lean\#L230}{\lean{prime\_rigidity}}, \href{\proofroot/Flow21123/Main.lean\#L219}{\lean{single\_test}}}
+
+\begin{proof}[Proof of Theorem~\ref{E}(a)]
+If the construction with \(r,t\) is defined and associative for all rings in question, then \eqref{power}
+holds on \eqref{tests}, since \(X\circ0=X\) there. By Theorem~\ref{thm:rigid} the numbers are factorial, and
+\(3m\le p+1\) by Theorem~\ref{B}. The converse is Theorem~\ref{B}(a).
+\end{proof}
+
+\section{Pseudobraces}\label{sec:pseudo}
+We use the sign convention in Smoktunowicz (2025a, M, Definition~7),
+\(a\circ b=a*b+a+b\). This specifies the sign in the corresponding display
+of P, Definition~48. The source calls \((A,+,\circ)\) a \emph{pseudobrace} if
+\((A,+)\) is an abelian group of order \(p^n\), the maps \(b\mapsto a*b=a\circ b-a-b\) are additive,
+\(A^{n+1}=0\) where \(A^1=A\) and \(A^{i+1}=A*A^i\), every \(a\) has an element \(a^{\circ-1}\) with
+\(a\circ a^{\circ-1}=0\), and the powers defined by \(a^{\circ(i+1)}=a\circ a^{\circ i}\) and
+\(a^{\circ-(i+1)}=a^{\circ-1}\circ a^{\circ-i}\) satisfy
+\[
+ a^{\circ i}\circ a^{\circ j}=a^{\circ(i+j)},\qquad
+ (a^{\circ i}\circ a^{\circ j})\circ b=a^{\circ(i+j)}\circ b,\qquad
+ a^{\circ i}\circ b=a\circ(\cdots(a\circ b))
+\]
+for all integers \(i,j\), with \(i>0\) in the last identity. Every brace of order \(p^n\) is a pseudobrace, and
+Question~3 of M asks for the converse.
+
+\begin{thm}\label{thm:pseudo}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt]
+\item Let \(A\) be a finite pre-Lie ring of \(p\)-power order with \(\C m\) and \(2m\le p-1\).
+Then \eqref{law} is a pseudobrace.
+\item For every prime \(p\) there is a pseudobrace of order \(p^2\) which is not a brace.
+\item For \(3m\ge p+2\) and \(2m\le p-1\) there are pseudobraces of the form \eqref{law} which are not braces.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) By Theorem~\ref{thm:isometry} we may write \(a=W(u)\).
+By Lemma~\ref{lem:exp}, \(H_{iu}H_{ju}=H_{(i+j)u}\) for \(u\in A\) and \(i,j\in\Z\). By \eqref{Hact},
+\(H_u(1,b)=(1,W(u)\circ b)\) for all \(b\). It follows that \(a^{\circ i}=W(iu)\), and the
+identities for powers hold. Additivity is clear. The operators \(b\mapsto a*b\) are the restrictions of
+\(\Exp(\Lambda_{\Omega(a)})-1\) to \(0\oplus A\). By Lemma~\ref{lem:kill} below, a product of \(i\) of them kills
+every element which is killed by all products of \(i\) left multiplications. Finally all products of \(n\)
+left multiplications vanish if \(|A|=p^n\), by the argument of Lemma~\ref{lem:rank} for \(0\subseteq A\).
+
+(b) On \(A=(\Z/p)^2\) put \(x\circ y=(x_1+y_1+x_1y_2,\,y_2)\) if \(x_2=0\), and \(x\circ y=x+y\) otherwise. Then
+\(x*y=(x_1y_2,0)\) or \(0\), so \(b\mapsto a*b\) is additive and \(A*(A*A)=0\). For all \(a\) one has
+\((ia)\circ(ja)=(i+j)a\), so \(a^{\circ i}=ia\). If \(a_2=0\), then \((ia)\circ b=(ia_1+b_1+ia_1b_2,b_2)\) is
+obtained by applying \(b\mapsto a\circ b\) \(i\) times. If \(a_2\ne0\), then \((ia)\circ b=ia+b\), also when
+\(p\mid i\). So \(A\) is a pseudobrace. But \((0,1)\circ\big((1,-1)\circ(0,1)\big)=(0,1)\circ(1,0)=(1,1)\) and
+\(\big((0,1)\circ(1,-1)\big)\circ(0,1)=(1,0)\circ(0,1)=(2,1)\).
+
+(c) Apply (a) to the rings of Theorem~\ref{thm:obstruction}.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Main.lean\#L153}{\lean{pseudobraces}}, \href{\proofroot/Flow21123/Isometry.lean\#L106}{\lean{orbit\_pseudo}}, \href{\proofroot/Flow21123/Pseudobrace.lean\#L130}{\lean{Pseudo.example\_of\_order\_sq}}}
+
+\section{Structure of the brace}\label{sec:structure}
+Let \(3m\le p+1\), \(2m\le p-1\), and let \(A\) be a pre-Lie ring with \(p^nA=0\) and \(\C m\), with its group of
+flows. Theorem~\ref{Cor} allows one to translate properties. We record those which hold for each element
+or each subgroup without a change of coordinates.
+
+\begin{lem}\label{lem:kill}
+In the setting of Section~\ref{sec:words} let \(x\in M\) be killed by all words of length \(i\). Then \(\ev fx=0\)
+for all \(f\in\cE_i\).
+\end{lem}
+\begin{proof}
+Let \(2ms+i\le|w|\) and \(w=ab\) with \(|b|=i\). Then \(D_s(w)=D_s(a)E(b)\).
+\end{proof}
+
+\begin{prop}\label{prop:structure}\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt]
+\item \(W(ia)\circ W(ja)=W((i+j)a)\), and \(W(ia)\circ x\) is obtained from \(x\) by \(i\) applications of
+\(y\mapsto W(a)\circ y\), for \(i,j\ge0\).
+\item \(x^{\circ i}=0\) if and only if \(ix=0\). In particular every element has the same order in
+\((A,+)\) and in \((A,\circ)\).
+\item \(a*x=0\) for all \(x\) if and only if \(a\cdot x=0\) for all \(x\).
+\item For every \(i\) an element \(x\) is killed by all products of \(i\) operators \(L_a\) if and only if it is
+killed by all products of \(i\) operators \(b\mapsto a*b\). If \(|A|=p^k\), all products of \(k\) such
+operators vanish.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) follows from \(H_{ia}=H_a^i\) and \eqref{Hact}. For (b) let \(x=W(a)\). Then
+\(x^{\circ i}=W(ia)\) is zero if and only if \(ia=0\), and by \eqref{fix} for the vector \(i\unit\) this is
+equivalent to \(iW(a)=0\). (c) If \(a\cdot x=0\) for all \(x\), then \(W(a)=a\) by \eqref{term}, so
+\(\Omega(a)=a\) and \(a*x=V(a,x)=0\). Conversely let \(a*x=0\) for all \(x\). By \eqref{fix},
+\(\Omega(a)\cdot x=0\) for all \(x\), so \(a=W(\Omega(a))=\Omega(a)\). (d) By Lemma~\ref{lem:kill}, applied to the
+letters \(\Lambda_a\) and to \(\Exp(\Lambda_a)-1\), and conversely to the letters \(\Exp(\Lambda_a)-1\) and their
+logarithms, the two kinds of words of length \(i\) kill the same elements of \(A\). The last statement follows
+as in Lemma~\ref{lem:rank}.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Structure.lean\#L77}{\lean{Setup.powers}}, \href{\proofroot/Flow21123/Structure.lean\#L95}{\lean{Setup.same\_order}}, \href{\proofroot/Flow21123/Structure.lean\#L116}{\lean{Setup.socle}}, \href{\proofroot/Flow21123/Structure.lean\#L52}{\lean{Setup.same\_layers}},
+\href{\proofroot/Flow21123/Main.lean\#L77}{\lean{nilpotency}}}
+
+\begin{prop}\label{prop:quotients}
+Let \(K\) be a two-sided ideal of the pre-Lie ring such that \(A/K\) satisfies \(\C m\). Then \(K\) is an ideal
+of the brace, and \(A/K\) with the induced operations is the group of flows of the pre-Lie ring \(A/K\). This
+applies to \(K=p^iA\) and to \(K=A[p^i]\) for all \(i\ge0\).
+\end{prop}
+\begin{proof}
+The first statement follows from the proof of Theorem~\ref{Cor}(c) for the projection \(A\to A/K\), which
+does not use finiteness in this direction. Condition \eqref{range} passes to quotients. By
+Lemma~\ref{lem:words} it remains to show that a product \(T\) of \(m\) left multiplications sends \(x\) into \(K\)
+if \(px\in K\). For \(K=A[p^i]\) this is \eqref{torsion} for \(i+1\). Let \(K=p^iA\) with \(i\ge1\) and
+\(px=p^iy\). Then \(x-p^{i-1}y\in A[p]\), so \(Tx=p^{i-1}Ty\in p^iA\).
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Quotients.lean\#L138}{\lean{descent}}, \href{\proofroot/Flow21123/Quotients.lean\#L84}{\lean{standard\_bounds}}}
+
+\noindent
+Put \(\lambda_x(y)=x\circ y-x\). By Rump (2007) the map
+\((x,y)\mapsto(z,\lambda_z^{-1}(x))\), \(z=\lambda_x(y)\), is an involutive nondegenerate set-theoretic
+solution of the Yang--Baxter equation. It is therefore attached to every pre-Lie ring in
+Theorem~\ref{B}(a), and the solutions of \(A\) and of its quotients in Proposition~\ref{prop:quotients} are
+compatible. The formalization contains a direct verification for arbitrary left braces
+(\href{\proofroot/Flow21123/YangBaxter.lean\#L141}{\lean{IsBrace.yang\_baxter}}).
+
+\section{The weighted sum on factor braces}\label{sec:factors}
+Question~1 of M refers to Theorem~35. It starts with a brace \(C\)
+and a pre-Lie product on \(C/C[p^{2k}]\). Theorem~2 of M concerns a
+further quotient, identified with \(C/C[p^{4k}]\). A group law on the
+first quotient and recovery of the original operation on the second are
+logically different conclusions. We give a direct computation of the
+sum displayed in M, Theorems~5 and 36. The paragraph preceding Theorem~5
+also describes the product by referring to Theorem~16 of M's reference~[36].
+In the peer-reviewed manuscript of that paper (Smoktunowicz 2025b, Theorem~16),
+each summand uses a pullback by \(p^k\) through the operation \(\odot\).
+M adds the scalar prefactor in \eqref{avg}. The displays in M do not show
+the pullback. We compute the products with and without this operation.
+
+Let \(C\) be a finite brace with \(\C m\), \(p^n C=0\), \(n\ge1\),
+\(p>2\), \(3m\le p+1\). Write \(P_a b\) for the product recovered by
+Theorem~\ref{Cor}, and \(a*b=a\circ b-a-b\). Take \(k\ge1\) with
+\(p^{k(p-1)}C=0\). Put \(u=p^k\), \(q=p-1\). Choose a positive integer
+\(\xi\) with \(\xi^q\equiv1\pmod{p^n}\) whose reduction has order \(q\)
+modulo \(p\). For instance \(\xi=\gamma^{p^{n-1}}\) works if
+\(\gamma\) generates \(\mathbb F_p^\times\), by Euler's theorem and
+Fermat's theorem. Define
+\begin{equation}\label{avg}
+ S(a,b)=-\left(\sum_{h=0}^n p^h\right)
+       \sum_{i=0}^{q-1}\xi^{q-i}\big((u\xi^i a)*b\big).
+\end{equation}
+For \(d\ge0\) let \(\pi_d:C\to C/C[p^d]\) be the projection.
+
+\begin{thm}\label{thm:avg}
+With these hypotheses \(S(a,b)=p^k P_a b\) in \(C\).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt]
+\item On every \(C/C[p^d]\), the formula
+\(\pi_d(a)\cdot\pi_d(b)=\pi_d(S(a,b))\) defines a pre-Lie product
+satisfying \(\C m\). Its flows form a brace. Using the index convention
+on either or both series gives the same operation on this product.
+\item For \(d\ge k\), choose any \(w\) with \(p^k w=S(a,b)\).
+The product \(\pi_d(a)\cdot\pi_d(b)=\pi_d(w)\) is independent of all
+choices and its factorial flows recover the original quotient brace.
+Equivalently one may choose
+\(p^k w_i=(u\xi^i a)*b\) separately in each summand of \eqref{avg}
+and sum the \(w_i\) with the same weights and prefactor. Without the
+prefactor the weighted sum of the \(w_i\) gives the class of \((p-1)P_a b\).
+\item The flows in \textup{(a)} recover the original quotient operation
+if and only if \(p^d P_a b=0\) for all \(a,b\in C\).
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Write \(t_i=u\xi^i\), \(0\le i<q\), and for \(l\ge0\) let \(D_l\)
+be the additive subgroup of \(C^q\) generated by the tuples
+\((t_i^j x)_i\), where \(j\ge l\), \(x\in C\).
+By biadditivity, pointwise products take \(D_l,D_h\) into \(D_{l+h}\).
+Also \(D_q=0\), since \(u^q C=0\).
+
+For \(v\in D_1\), every entry of \(v\) is divisible by \(u\).
+For \(v,w\in D_1\), the terms with \(j<p\) of the series on
+\((v_i,w_i)\) in \eqref{term} are \((j!)^{-1}P_{v_i}^{j-1} w_i\).
+As tuples they belong to \(D_j\), since inverses are integer scalars on
+\(C\). Terms of degree \(j\ge p\) are zero. Indeed for an admissible
+term \(z\) on \((a,x)\), scaling both arguments by \(u\) gives the term
+\(u^j z\), using \(u^{h+1}y\) for a root chosen after \(h\)
+multiplications on \(x\). This proves, with operations on tuples,
+\[
+ W(v)-v\in D_2,\qquad V(v,b)-P_v b\in D_2 ,
+\]
+where \(b\) is constant and the second formula uses \(w_i=P_{v_i}b\).
+The pointwise permutation \(W\) sends \(D_1\) into itself. Finiteness
+makes the restriction surjective. Consequently
+\(\Omega(v)\in D_1\) and \(\Omega(v)-v\in D_2\).
+As \(a*b=V(\Omega(a),b)\), we obtain
+\[
+ \big((t_i a)*b-t_iP_a b\big)_i\in D_2 .
+\]
+The weighted sum \(\sum_i\xi^{q-i}v_i\) kills \(D_2\).
+Indeed for \(2\le j<q\) it contains the factor
+\(\sum_{i=0}^{q-1}(\xi^{j-1})^i=0\) modulo \(p^n\), since
+\(\xi^{j-1}-1\) is a unit. For \(j=1\) the sum gives \(qux\)
+on \((t_i x)_i\), and \(-q\sum_{h=0}^n p^h\equiv1\pmod{p^n}\).
+Thus \(S(a,b)=uP_a b\).
+
+Scaling a pre-Lie product by \(u\) preserves the identity and \(\C m\),
+since its left multiplications are \(P_{ua}\). Apply
+Proposition~\ref{prop:quotients} to that product and to \(P\).
+A root \(w\) differs from \(P_a b\) by an element of \(C[p^k]\),
+which proves the first claim of (b).
+
+We check the extra conditions on the brace that enter the reference
+to Theorem~16. The subgroups \(p^i C\) and \(C[p^i]\) are brace ideals by
+Proposition~\ref{prop:quotients}. In particular \((p^i C)*C\subseteq p^i C\),
+so the individual roots \(w_i\) exist. Also, for \(j\ge i\),
+\[
+ (p^i C)*C[p^j]\subseteq C[p^{j-i}].
+\]
+Indeed \(\Omega(p^i a)=p^i x\) for some \(x\), by naturality of the inverse
+orbit map applied to multiplication by \(p^i\) from the product \(p^iP\)
+to \(P\). For \(p^j b=0\), we have \(P_{p^i x}(p^{j-i}b)=0\), so
+\(V(p^i x,p^{j-i}b)=0\) by \eqref{fix}. This proves the inclusion.
+The weighted sum of the \(w_i\) with the prefactor is itself a root of \(S(a,b)\).
+Multiplying by \(p-1\) removes the prefactor, proving the remaining claims.
+For (c), by Theorem~\ref{Cor}(c) the projection preserves the
+operations precisely when \(\pi_d(P_a b)=p^k\pi_d(P_a b)\).
+The only element fixed by multiplication by \(p^k\) is zero.
+
+For the claim about indices in (a), let \(L_a=p^k P_a\) on the quotient.
+The only differing degrees have \(j\ge p+1\), \(p\nmid j\). Put
+\(s=v_p(j!)\). Then \(j-1\ge p-1+s\). For \(s=1\) this follows from
+\(j\ge p+1\), and for \(s\ge2\) use \(j-1\ge(p-1)s\).
+Thus \(L_a^{j-1}x=0\). For the factorial rule take the cut \(i=s\)
+and the root \(p^{(k-1)s}P_a^s x\), legal since
+\((m+1)s\le2ms\le j-1\). At least \(p-1\) further multiplications
+remain, giving zero as well. This proves equality term by term.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Projection.lean\#L233}{\lean{Samples.project}}, \href{\proofroot/Flow21123/Factors.lean\#L93}{\lean{BraceSetup.factor\_average}}, \href{\proofroot/Flow21123/Pulls.lean\#L55}{\lean{BraceSetup.pulled\_average}},
+\href{\proofroot/Flow21123/Weights.lean\#L29}{\lean{BraceSetup.raw\_pulls}}, \href{\proofroot/Flow21123/Factors.lean\#L66}{\lean{BraceSetup.scaled\_recovery\_iff}}, \href{\proofroot/Flow21123/FactorIndex.lean\#L60}{\lean{factor\_index}}}
+
+\noindent
+For \(p\ge11\) take the factorial brace of \eqref{tests} with
+\(N=p+1\), \(h=1\) and \(\varepsilon=0\). It satisfies the source
+conditions with \(k=2\), since \(p+1\le2(p-1)\). At \(d=4k=8\)
+we have \(p^8P_{(1,0)}(0,1)=(0,p^9)\ne0\).
+Thus with the unnormalized display \eqref{avg} the two operations
+differ even on this further factor. The example concerns the precise
+normalization in \eqref{avg}. The conclusion about existence of a
+group holds for both products at \(d=2k\) and \(d=4k\) under the
+factorial convention.
+\inlean{\href{\proofroot/Flow21123/Readings.lean\#L86}{\lean{factor\_difference}}}
+
+\enlargethispage{6pt}
+\begin{cor}[Normalized factors]\label{cor:normalized}
+Fix \(p\ge11\) and \(c\in\{2,4\}\). Set \(m=\lfloor(p-1)/4\rfloor\).
+Consider only pre-Lie rings obtained by part \textup{(b)} of
+Theorem~\ref{thm:avg} with \(d=ck\), allowing \(C\) and \(k\) to vary.
+With the units \(\gamma_j\) fixed, the series with division counts \(r,t\)
+are defined and give associative operations on all these rings if and only if
+\(r(j)=t(j)=v_p(j!)\) for every \(j\ge1\).
+In particular the index rule in the action fails on such a factor even for
+\(k=2\), with either choice of \(c\).
+\end{cor}
+\begin{proof}
+Sufficiency follows from Theorem~\ref{thm:avg}. For necessity every test
+ring \eqref{tests} occurs. Given \(N,h,\varepsilon\), choose \(k=N\),
+\(d=ck\), and take \(C\) to be the factorial brace on the same test ring
+with \(N+d\) in place of \(N\). Its order is \(p^{2(N+d)}\) and it satisfies
+\(\C m\) by Theorem~\ref{Cor}. We have \(N+d=(1+c)k\le(p-1)k\).
+Coordinate reduction modulo \(p^N\) is onto, with kernel \(C[p^d]\),
+and preserves the original pre-Lie product. By part \textup{(b)} it
+identifies the normalized product with \eqref{tests}. The single
+power test in Theorem~\ref{thm:rigid} now gives the claim.
+
+For the last assertion take \(N=p+1\), \(h=1\), \(\varepsilon=0\),
+\(k=2\) and \(d=4\) or \(8\). The same argument works because
+\(p+1+d\le 2(p-1)\). Thus the nonzero associator of Theorem~\ref{E}(b)
+occurs on an actual normalized factor of a brace with all the required
+bounds. For \(p=11\) the two input braces have additive groups
+\((\Z/11^{16}\Z)^2\) and \((\Z/11^{20}\Z)^2\), respectively.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/FactorRigidity.lean\#L21}{\lean{NormalizedFactor.bounds}}, \href{\proofroot/Flow21123/FactorRigidity.lean\#L49}{\lean{test\_as\_factor}},
+\href{\proofroot/Flow21123/FactorRigidity.lean\#L74}{\lean{factor\_rigidity}}, \href{\proofroot/Flow21123/QuotientTest.lean\#L52}{\lean{normalized\_index}}}
+
+\noindent
+Thus the distinction between the two prescriptions survives the
+restriction in M, Question~1, when the product includes the pullback.
+For the display without the pullback the two prescriptions agree by
+Theorem~\ref{thm:avg}(a). In either case legal divisions are understood
+as in Section~\ref{sec:reading}.
+
+\subsection*{An additional nilpotency condition}
+The condition \(p^{k(p-1)}C=0\) in M is on the additive exponent.
+Even if one imposes \emph{also} \(C^{k(p-1)}=0\), where \(C^1=C\) and
+\(C^{i+1}=C*C^i\), the equivalence of Corollary~\ref{cor:normalized}
+still holds. Indeed, put \(M=N+ck\) in the test above. Each left
+multiplication on the pre-Lie ring has image in \(pC\), so a word of
+length \(M\) vanishes. The same holds in the brace by
+Proposition~\ref{prop:structure}. Thus \(M<k(p-1)\) suffices for both
+conditions. It holds for the entire family with \(k=N\), proving
+necessity again. For the explicit nonzero associator with \(N=p+1\)
+take \(k=3\), since \(p+1+3c<3(p-1)\) for \(p\ge11\).
+\inlean{\href{\proofroot/Flow21123/PowerFactor.lean\#L33}{\lean{PowerFactor}}, \href{\proofroot/Flow21123/PowerFactor.lean\#L24}{\lean{Test.left\_series}}, \href{\proofroot/Flow21123/PowerFactor.lean\#L46}{\lean{power\_presentation}},
+\href{\proofroot/Flow21123/PowerFactor.lean\#L73}{\lean{power\_rigidity}}, \href{\proofroot/Flow21123/PowerFactor.lean\#L64}{\lean{power\_index}}}
+
+\subsection*{Consecutive divisions on these factors}
+Even when the input comes from a brace, the domain restriction in
+Proposition~\ref{prop:rho}(c) cannot be dropped. For \(p\ge11\), take
+\(k=2p\), \(c=2\) or \(4\), \(d=ck\). Give
+\[
+ C=\Z/p^{1+d}\Z\oplus\Z/p^{2p+d}\Z
+ \qquad\text{the product}\qquad
+ x\cdot y=(0,p\,x_2y_2).
+\]
+It is associative and satisfies \(\C2\). Use its factorial brace.
+Since \(2p+d=(1+c)k\le(p-1)k\), Theorem~\ref{thm:avg}(b) applies.
+Reduction of both coordinates by \(d\) powers of \(p\) has kernel \(C[p^d]\)
+and exhibits exactly the ring of Proposition~\ref{prop:rho}(c) as the
+normalized factor \(A\). On \(A\), the map there fixes zero, so its
+\(k\)-fold iterate exists on \(p^k A=0\). Yet the two consecutive
+pullbacks in degree \(2p\) fail on a nonzero argument and the admissible
+term is nonzero. This separates a requirement at one fixed \(k\) from
+the simultaneous condition used in Proposition~\ref{prop:rho}(b).
+The choice of map on the factor for the series is independent of the
+pullbacks defining its product.
+\inlean{\href{\proofroot/Flow21123/MixedFactor.lean\#L67}{\lean{Mixed.presentation}}, \href{\proofroot/Flow21123/MixedFactor.lean\#L103}{\lean{Mixed.factor\_failure}}}
+
+\section{Lifting beyond the universal range}\label{sec:lift}
+The bound \(3m\le p+1\) is uniform over a class of rings. The following
+criterion works throughout the domain of the series for an individual ring.
+
+\begin{thm}\label{thm:lift}
+Let \(A\) be a pre-Lie ring with \(\C m\), \(p^n A=0\) and \(2m\le p-1\).
+Suppose there is a surjective homomorphism \(f:B\to A\) of pre-Lie rings
+such that
+\[
+ B\text{ satisfies }\C m,\qquad p^{2n}B=0,\qquad f(B[p^n])=0.
+\]
+Then \(W\) is bijective and the factorial group of flows is a left brace.
+This holds also if \(A\) is a quotient of a pre-Lie ring without
+\(p\)-torsion satisfying \eqref{range}. No finiteness is required.
+\end{thm}
+\begin{proof}
+Choose a lift of each letter to \(B\). The map
+\(F:\Z/p^{2n}\oplus B\to\Z/p^n\oplus A\) given by reduction and \(f\)
+is onto and kills the \(p^n\)-torsion of its source. It intertwines
+the affine letters and hence the divided values by the cut formula.
+It suffices to verify part (a) of Proposition~\ref{prop:closed}
+for the affine Lie family downstairs.
+
+Take a generator \(q\br w\) with \(p^s q\in\Zp\),
+\(|w|\ge(p-1)s+1\). For \(s\ge n\) its value downstairs vanishes
+by Proposition~\ref{prop:eval}(b). Otherwise let \(U\) be its value
+upstairs. The operator \(p^sU\) lies in the affine Lie family there,
+by ordinary commutator closure and integrality of the coefficient
+\(p^s q\). Its image lies in \(p^s(\Z/p^{2n}\oplus B)\), so by
+\eqref{saturated} we have \(p^s U=p^s\Lambda_b\) for some \(b\in B\).
+Thus \(U-\Lambda_b\) has image in the \(p^s\)-torsion and
+\(FU=F\Lambda_b=\Lambda_{f(b)}F\). Surjectivity gives the required
+value downstairs. The product formula and the orbit argument of
+Section~\ref{sec:lietogroup} now apply.
+
+For a lift \(B_0\) without \(p\)-torsion, \eqref{range} implies
+\(\C m\) by Lemma~\ref{lem:words}. Pass to \(B=B_0/p^{2n}B_0\)
+using the proof of the bounds in Proposition~\ref{prop:quotients},
+which only uses \(\C m\). The map to \(A\) factors through \(B\).
+If \(p^nx\in p^{2n}B_0\), cancellation gives \(x\in p^nB_0\),
+so its image in \(A\) is zero.
+\end{proof}
+\inlean{\href{\proofroot/Flow21123/Lift.lean\#L33}{\lean{Defined.lifted\_lie}}, \href{\proofroot/Flow21123/Lift.lean\#L122}{\lean{Defined.lift\_twice}}, \href{\proofroot/Flow21123/Lift.lean\#L129}{\lean{Defined.lift\_free}}}
+
+\noindent
+In particular the rings of Theorem~\ref{thm:obstruction} admit no such
+lift. The argument only uses finite precision. No completeness of a
+torsion-free ring, or convergence in that ring, is needed.
+\inlean{\href{\proofroot/Flow21123/Terms.lean\#L54}{\lean{Obstruction.no\_lift}}}
+
+\section{The formal verification}\label{sec:lean}
+The project \href{\proofroot/Flow21123.lean}{\lean{Flow21123}} uses Lean 4.24.0 and Mathlib v4.24.0. The file \href{\proofroot/Statements.lean}{\lean{Statements.lean}} lists the statements from the imported modules. They are proved without \lean{sorry} and depend only on the axioms
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The table gives a selection.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.6\linewidth}@{}}
+\toprule
+Statement&Lean declarations\\
+\midrule
+Theorem~\ref{A}&\href{\proofroot/Flow21123/Main.lean\#L91}{\lean{answer}}\\
+Theorem~\ref{B}&\href{\proofroot/Flow21123/Main.lean\#L61}{\lean{group\_of\_flows}}, \href{\proofroot/Flow21123/Main.lean\#L124}{\lean{obstruction}}, \href{\proofroot/Flow21123/Main.lean\#L140}{\lean{undefined}}, \href{\proofroot/Flow21123/Main.lean\#L176}{\lean{threshold}}\\
+Theorem~\ref{Cor}&\href{\proofroot/Flow21123/Main.lean\#L250}{\lean{flowEquiv}}, \href{\proofroot/Flow21123/Main.lean\#L256}{\lean{flowEquiv\_spec}}, \href{\proofroot/Flow21123/Main.lean\#L285}{\lean{flow\_hom}}\\
+Theorem~\ref{D}, Proposition~\ref{prop:domain}&\href{\proofroot/Flow21123/JointRank.lean\#L39}{\lean{rank\_size}}, \href{\proofroot/Flow21123/JointRank.lean\#L62}{\lean{rank\_two\_extra}}, \href{\proofroot/Flow21123/RankDomain.lean\#L93}{\lean{rank\_domain}}\\
+Theorem~\ref{thm:isometry}&\href{\proofroot/Flow21123/Isometry.lean\#L100}{\lean{orbit\_bijective}}, \href{\proofroot/Flow21123/LogIsometry.lean\#L156}{\lean{translation\_bijective}}\\
+Theorem~\ref{thm:inverse}&\href{\proofroot/Flow21123/Inverse.lean\#L118}{\lean{inverse\_threshold}}, \href{\proofroot/Flow21123/Permutation.lean\#L124}{\lean{inverse\_permutation}}, \href{\proofroot/Flow21123/LogSeries.lean\#L36}{\lean{log\_graph\_iff}}, \href{\proofroot/Flow21123/LogSeries.lean\#L15}{\lean{log\_series}}\\
+Theorem~\ref{E}, Theorem~\ref{thm:rigid}&\href{\proofroot/Flow21123/Main.lean\#L202}{\lean{classification}}, \href{\proofroot/Flow21123/Main.lean\#L235}{\lean{index\_rule}}, \href{\proofroot/Flow21123/Main.lean\#L219}{\lean{single\_test}},
+\href{\proofroot/Flow21123/Rigidity.lean\#L230}{\lean{prime\_rigidity}}\\
+Theorem~\ref{thm:pseudo}&\href{\proofroot/Flow21123/Main.lean\#L153}{\lean{pseudobraces}}, \href{\proofroot/Flow21123/Isometry.lean\#L106}{\lean{orbit\_pseudo}}\\
+Proposition~\ref{prop:rho}(c)&\href{\proofroot/Flow21123/Main.lean\#L112}{\lean{consecutive\_failure}}\\
+Propositions~\ref{prop:structure}, \ref{prop:quotients}&fields of \href{\proofroot/Flow21123/Main.lean\#L38}{\lean{Conclusions}}, \href{\proofroot/Flow21123/Main.lean\#L77}{\lean{nilpotency}},
+\href{\proofroot/Flow21123/Quotients.lean\#L138}{\lean{descent}}, \href{\proofroot/Flow21123/Quotients.lean\#L84}{\lean{standard\_bounds}}\\
+Proposition~\ref{prop:purity}&\href{\proofroot/Flow21123/Lyndon.lean\#L537}{\lean{purity}}\\
+Theorem~\ref{thm:avg}&\href{\proofroot/Flow21123/Projection.lean\#L233}{\lean{Samples.project}}, \href{\proofroot/Flow21123/Factors.lean\#L93}{\lean{BraceSetup.factor\_average}}, \href{\proofroot/Flow21123/FactorIndex.lean\#L60}{\lean{factor\_index}}, \href{\proofroot/Flow21123/Readings.lean\#L86}{\lean{factor\_difference}}\\
+Corollary~\ref{cor:normalized}&\href{\proofroot/Flow21123/QuotientTest.lean\#L52}{\lean{normalized\_index}}, \href{\proofroot/Flow21123/FactorRigidity.lean\#L74}{\lean{factor\_rigidity}}\\
+Theorem~\ref{thm:lift}&\href{\proofroot/Flow21123/Lift.lean\#L122}{\lean{Defined.lift\_twice}}, \href{\proofroot/Flow21123/Lift.lean\#L129}{\lean{Defined.lift\_free}}, \href{\proofroot/Flow21123/Terms.lean\#L54}{\lean{Obstruction.no\_lift}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The definitions which are needed to read these statements are short. A \href{\proofroot/Flow21123/Basic.lean\#L19}{\lean{Product}} is an additive map
+\(a\mapsto L_a\) with \eqref{prelie}. The predicate \href{\proofroot/Flow21123/Basic.lean\#L60}{\lean{Bounds p m L}} is \(\C m\), and \href{\proofroot/Flow21123/Basic.lean\#L66}{\lean{Property3}} is
+the case \(m=\lfloor(p-1)/4\rfloor\). \href{\proofroot/Flow21123/Series.lean\#L25}{\lean{Allowed}} is \eqref{term}, for an arbitrary function which
+prescribes the number of divisions. \href{\proofroot/Flow21123/Series.lean\#L31}{\lean{Flexible}} says that \(W\) and \(V\) are the sums of admissible terms
+which are chosen separately for each input and each degree. \href{\proofroot/Flow21123/Basic.lean\#L120}{\lean{law}} is \eqref{law}, and \href{\proofroot/Flow21123/Basic.lean\#L112}{\lean{IsBrace}}
+consists of the group axioms and the brace identity. The statement \href{\proofroot/Flow21123/Main.lean\#L91}{\lean{answer}} contains in addition the
+maps \(\rho^{-1}\) on \(pA\) (\href{\proofroot/Flow21123/Source.lean\#L20}{\lean{Pullback}}), legal calculations (\href{\proofroot/Flow21123/Source.lean\#L24}{\lean{Calc}}, \href{\proofroot/Flow21123/Source.lean\#L52}{\lean{Term}}) and the literal
+formula \eqref{source} (\href{\proofroot/Flow21123/Source.lean\#L71}{\lean{Literal}}). In \href{\proofroot/Flow21123/Main.lean\#L176}{\lean{threshold}} and \href{\proofroot/Flow21123/Main.lean\#L202}{\lean{classification}} the quantifier runs over
+all finite pre-Lie rings in the lowest universe. The constructions in Theorems~\ref{A}--\ref{D} are universe-polymorphic.
+
+The file \href{\proofroot/Flow21123/Lyndon.lean}{\lean{Lyndon.lean}} proves the leading-word and spanning statements used for
+purity. The calculation with primitive elements in Proposition~\ref{prop:bch} is in
+\href{\proofroot/Flow21123/Dynkin.lean}{\lean{Dynkin.lean}}. In \href{\proofroot/Flow21123/Short.lean}{\lean{Short.lean}} the integral truncation at degree \(p-1\)
+is evaluated separately. Its product identities require vanishing of ordinary words of
+length \(p\). It is never identified with the divided exponential merely from this vanishing.
+
+The project includes a program which replays the logical declarations through the Lean kernel
+over the imported external modules and lists the axioms used. The transcript separates compiler
+implementations of recursion and auxiliary statements already present in those imports.
+The independent numerical checks are written in Python. They
+test the rings of Section~\ref{sec:obstruction} for all admissible \(m\) with \(7\le p\le19\), the
+associator in Theorem~\ref{E}(b) for \(5\le p\le13\), and Theorem~\ref{Cor} for the rings \(p\,M_2(\Z/p^N)\) with
+the matrix product, where \(a\circ b=a+b+ab\). They also check the logarithmic permutation in Section~\ref{sec:obstruction} and both normalizations in Section~\ref{sec:factors}. The proofs do not depend on these tests.
+
+\medskip
+\noindent\textit{Code and data availability.} The Lean sources, verification scripts and transcript
+are available in \href{https://github.com/natanaelwf/Solving-Open-Problems/tree/3fbd59aad6051d43a9f77dd4e165efbff3a858c2/lean/kourovka-21-123}{\texttt{natanaelwf/Solving-Open-Problems}} on GitHub,
+directory \texttt{lean/kourovka-21-123}, commit \href{https://github.com/natanaelwf/Solving-Open-Problems/tree/3fbd59aad6051d43a9f77dd4e165efbff3a858c2/lean/kourovka-21-123}{\texttt{3fbd59aad605}}.
+Declaration names in the text link to this revision. The kernel checks the statements as encoded.
+The \href{https://github.com/natanaelwf/Solving-Open-Problems/blob/main/kourovka-21-123/sources.md}{source register} identifies the
+texts compared and the relevant passages. No empirical data were used.
+
+\smallskip
+\noindent\textit{Use of AI systems.} OpenAI Codex and Anthropic Claude assisted with proof development,
+Lean formalization and drafting. The author takes responsibility for the manuscript.
+
+\smallskip
+\noindent\textit{Conflicts of interest.} The author declares no conflicts of interest.
+
+\section*{References}
+\begingroup\small\raggedright
+\newcommand{\bibentry}[1]{\par\smallskip\noindent\hangindent=1.45em\hangafter=1 #1\par}
+\bibentry{Agrachev, A.~A., and R.~V. Gamkrelidze (1981). Chronological algebras and nonstationary vector
+fields. \emph{Journal of Soviet Mathematics} \textbf{17}(1), 1650--1675. \href{https://doi.org/10.1007/BF01084595}{doi:10.1007/BF01084595}.}
+\bibentry{Bourbaki, N. (1972). \emph{Groupes et alg\`ebres de Lie}, Chapitres 2 et 3. Hermann, Paris.}
+\bibentry{Browder, W., and J. Pakianathan (2000). Cohomology of uniformly powerful \(p\)-groups.
+\emph{Transactions of the American Mathematical Society} \textbf{352}, 2659--2688.
+\href{https://doi.org/10.1090/S0002-9947-99-02470-8}{doi:10.1090/S0002-9947-99-02470-8}.}
+\bibentry{Codex gpt-6-astra, M. Kinyon and J. Urban (2026). \href{https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf}{\emph{Results on problems from the Kourovka
+Notebook}}. Mathematical edition, version 4, 19 September, \S3.36, pp.~50--51.}
+\bibentry{Fraga, N.~W. (2026). Protected \(p\)-division and the extended Agrachev--Gamkrelidze construction for
+finite pre-Lie rings. \emph{Preprints.org}, version 1, 28 August.
+\href{https://doi.org/10.20944/preprints202608.2109.v1}{doi:10.20944/preprints202608.2109.v1}.}
+\bibentry{Khukhro, E.~I., and V.~D. Mazurov, eds. (2026). \emph{Unsolved problems in group theory. The Kourovka
+Notebook}, 21st issue. Sobolev Institute of Mathematics, Novosibirsk.
+\href{https://arxiv.org/abs/1401.0300v52}{arXiv:1401.0300v52}.}
+\bibentry{Lazard, M. (1954). Sur les groupes nilpotents et les anneaux de Lie. \emph{Annales scientifiques de
+l'\'Ecole Normale Sup\'erieure} (3) \textbf{71}, 101--190.
+\href{https://doi.org/10.24033/asens.1021}{doi:10.24033/asens.1021}.}
+\bibentry{Lothaire, M. (1997). \emph{Combinatorics on words}. Cambridge Mathematical Library. Cambridge
+University Press.}
+\bibentry{Reutenauer, C. (1993). \emph{Free Lie algebras}. London Mathematical Society Monographs, New
+Series~7. Oxford University Press.}
+\bibentry{Rump, W. (2007). Braces, radical rings, and the quantum Yang--Baxter equation. \emph{Journal of
+Algebra} \textbf{307}, 153--170.
+\href{https://doi.org/10.1016/j.jalgebra.2006.03.040}{doi:10.1016/j.jalgebra.2006.03.040}.}
+\bibentry{Shalev, A., and A. Smoktunowicz (2024). From braces to pre-Lie rings. \emph{Proceedings of the American
+Mathematical Society} \textbf{152}(4), 1545--1559. \href{https://doi.org/10.1090/proc/16693}{doi:10.1090/proc/16693}.}
+\bibentry{Smoktunowicz, A. (2022). On the passage from finite braces to pre-Lie rings. \emph{Advances in
+Mathematics} \textbf{409}, 108683.
+\href{https://doi.org/10.1016/j.aim.2022.108683}{doi:10.1016/j.aim.2022.108683}.}
+\bibentry{Smoktunowicz, A. (2025a). An extension of the group of flows method for finite pre-Lie rings.
+\emph{Journal of Pure and Applied Algebra} \textbf{229}(12), 108128.
+\href{https://doi.org/10.1016/j.jpaa.2025.108128}{doi:10.1016/j.jpaa.2025.108128}. Peer-reviewed manuscript, Edinburgh Research Explorer (M).
+See also Part~II of \emph{On some
+connections between braces and pre-Lie rings outside of the context of Lazard's correspondence},
+\href{https://arxiv.org/abs/2410.20440v2}{arXiv:2410.20440v2} (P).}
+\bibentry{Smoktunowicz, A. (2025b). An interconnection between pre-Lie rings, braces and associative rings.
+\emph{Journal of Algebra} \textbf{683}, 576--603.
+\href{https://doi.org/10.1016/j.jalgebra.2025.07.002}{doi:10.1016/j.jalgebra.2025.07.002}.
+Peer-reviewed manuscript, Edinburgh Research Explorer.}
+\bibentry{Trappeniers, S. (2024). A Lazard correspondence for post-Lie rings and skew braces.
+\href{https://arxiv.org/abs/2406.02475v3}{arXiv:2406.02475v3}.}
+\endgroup
+\end{document}
